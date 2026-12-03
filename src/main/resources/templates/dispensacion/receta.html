@@ -10,7 +10,7 @@
         <div>
             <div class="migas"><a th:href="@{/dispensacion/recetas}">Consultar Receta Médica</a> › Detalle</div>
             <h1>Receta <span th:text="${receta.codigoReceta}"></span>
-                <span th:class="${@fmt.clase(receta.estado)}" th:text="${@fmt.estado(receta.estado)}"></span> <span class="cus">CUS-14</span></h1>
+                <span th:class="${@fmt.clase(receta.estado)}" th:text="${@fmt.estado(receta.estado)}"></span></h1>
         </div>
         <div class="acciones no-print">
             <form th:if="${receta.estado.name() == 'EMITIDA'}" th:action="@{/dispensacion/recetas/{id}/validar(id=${receta.id})}" method="post">

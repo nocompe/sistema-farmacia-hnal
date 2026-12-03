@@ -10,7 +10,7 @@
         <div>
             <div class="migas"><a th:href="@{/compras/informes}">Consultar Informe de Compra</a> › Detalle</div>
             <h1>Informe <span th:text="${informe.numeroInforme}">IC</span>
-                <span th:class="${@fmt.clase(informe.estado)}" th:text="${@fmt.estado(informe.estado)}">estado</span> <span class="cus">CUS-01</span></h1>
+                <span th:class="${@fmt.clase(informe.estado)}" th:text="${@fmt.estado(informe.estado)}">estado</span></h1>
         </div>
         <div class="acciones no-print">
             <a class="btn sec" th:if="${informe.editable}" th:href="@{/compras/informes/{id}/editar(id=${informe.id})}">Editar Informe de Compra</a>

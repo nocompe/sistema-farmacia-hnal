@@ -16,7 +16,7 @@
           1: ingresarYSolicitarRecuperacion() → 1.1 UsuarioController.SolicitarCodigo(correo) → 1.1.1 validarCorreoYProcesar()
         -->
         <div class="caja">
-            <h2>Recuperar Contraseña <span class="cus">CUS-21</span></h2>
+            <h2>Recuperar Contraseña</h2>
             <p class="muted">Ingrese su correo electrónico. Le enviaremos un código de verificación para restablecer su contraseña.</p>
             <div class="msg error" th:if="${error}" th:text="${error}"></div>
             <form th:action="@{/recuperar}" method="post">

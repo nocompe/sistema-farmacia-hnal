@@ -10,7 +10,7 @@
 -->
 <div id="contenido">
     <div class="tarjeta prototipo">
-        <header class="proto-cab"><h1>Enviar Documento de Costo y Presupuesto <span class="cus">CUS-08</span></h1><p class="sub">Permite remitir el documento de costo y presupuesto a su destinatario.</p></header>
+        <header class="proto-cab"><h1>Enviar Documento de Costo y Presupuesto</h1><p class="sub">Permite remitir el documento de costo y presupuesto a su destinatario.</p></header>
         <form th:action="@{/compras/documentos/{id}/enviar(id=${doc.id})}" th:object="${envio}" method="post">
             <div class="campos">
                 <div>

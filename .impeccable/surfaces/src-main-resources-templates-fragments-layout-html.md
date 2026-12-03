@@ -7,7 +7,9 @@ related_targets: ["src/main/resources/static/css/app.css"]
 
 # Superficie: aplicación completa del Sistema de Farmacia HNAL (todas las pantallas Thymeleaf)
 
-Modo: Operate. Audiencia: los seis roles internos y, en la exposición, el profesor (proyector y laptop). Tarea: completar cada CUS con los campos y botones de su prototipo del Word y mostrar a qué CUS corresponde.
+Modo: Operate. Audiencia: los seis roles internos y, en la exposición, el profesor (proyector y laptop). Tarea: completar cada CUS con los campos y botones de su prototipo del Word.
+
+**Decisión del usuario (2026-12-03):** se retiró el zócalo de 23 losetas, las insignias «CUS-NN», los números del menú y los códigos del inicio: "no sirven y estorban". No volver a mostrar números de CUS en pantalla. La trazabilidad queda en docs/TRAZABILIDAD.md y en la descripción de la especificación bajo cada título. Lo que sigue sobre el zócalo es histórico.
 Restricciones: los campos, los botones `<Acción>`/`Cancelar`, las URLs y los nombres de controlador y servicio no cambian. Thymeleaf con CSS y JS propios.
 
 ## Direction contract

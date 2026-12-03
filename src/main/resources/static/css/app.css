@@ -70,13 +70,10 @@ b, strong { font-weight: 700; }
 .marca small { display: block; font-size: var(--t-meta); color: var(--caoba-tenue); line-height: 1.35; }
 
 .menu { padding: .5rem 0 1rem; flex: 1; }
-.menu .grupo { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ocre); padding: 1.1rem 1rem .4rem; }
-.menu a { display: flex; align-items: center; gap: .6rem; padding: .5rem 1rem; color: var(--caoba-texto); font-size: .9375rem; line-height: 1.3; text-decoration: none; transition: background-color .15s var(--ease); }
+.menu .grupo { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ocre); padding: 1.1rem 1.25rem .4rem; }
+.menu a { display: flex; align-items: center; padding: .55rem 1.25rem; color: var(--caoba-texto); font-size: .9375rem; line-height: 1.3; text-decoration: none; transition: background-color .15s var(--ease); }
 .menu a:hover { background: var(--caoba-2); color: #fff; }
 .menu a.activo { background: var(--cobalto); color: #fff; }
-.menu .ico { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border: 1px solid #6B5140; font: 600 .75rem/1 var(--mono); color: var(--caoba-tenue); }
-.menu .ico.aux { border-color: var(--caoba-filete); }
-.menu a.activo .ico { background: #fff; border-color: #fff; color: var(--cobalto); }
 .perfil { padding: 1rem 1.25rem 1.15rem; border-top: 1px solid var(--caoba-filete); font-size: .9375rem; }
 .perfil b { display: block; color: #fff; }
 .perfil span { color: var(--caoba-tenue); font-size: var(--t-meta); }
@@ -84,32 +81,12 @@ b, strong { font-weight: 700; }
 .columna { display: flex; flex-direction: column; min-width: 0; }
 .contenido { padding: 1.75rem 2rem 3rem; width: 100%; max-width: 1280px; }
 
-/* ------------------------------------------------------------------ zócalo de casos de uso */
-.zocalo { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.5rem; padding: .8rem 2rem; background: var(--blanco); border-bottom: 1px solid var(--filete); position: sticky; top: 0; z-index: 2; }
-.zocalo .modulo { display: flex; align-items: center; gap: .55rem; }
-.mod-nombre { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--texto-2); }
-.losetas { display: flex; gap: 3px; list-style: none; margin: 0; padding: 0; }
-.loseta { width: 28px; height: 28px; display: grid; place-items: center; font: 600 .75rem/1 var(--mono); color: var(--cobalto); text-decoration: none; border: 1px solid #9DB0DA;
-  background:
-    linear-gradient(45deg, transparent 46%, var(--azulejo) 46% 54%, transparent 54%),
-    linear-gradient(-45deg, transparent 46%, var(--azulejo) 46% 54%, transparent 54%),
-    var(--blanco);
-  transition: background-color .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease), outline-color .35s var(--ease);
-  outline: 2px solid transparent; outline-offset: 1px; }
-a.loseta:hover { background: var(--cobalto-100); border-color: var(--cobalto); color: var(--cobalto-700); }
-.loseta.ajena { color: #77706A; border-color: var(--filete);
-  background: linear-gradient(45deg, transparent 46%, #ECEAE4 46% 54%, transparent 54%), linear-gradient(-45deg, transparent 46%, #ECEAE4 46% 54%, transparent 54%), var(--cal-2); }
-.loseta.actual { background: var(--cobalto); border-color: var(--cobalto); color: #fff; outline-color: var(--ocre); }
-.traza { margin: 0 0 0 auto; font-size: var(--t-cuerpo); color: var(--texto); }
-.traza b { color: var(--cobalto); font-family: var(--mono); font-weight: 600; }
-
 /* ------------------------------------------------------------------ encabezados */
 .cabecera { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
 .cabecera h1 { margin-bottom: .2rem; }
 .cabecera .sub, .sub { color: var(--texto-2); margin: 0; }
 .migas { font-size: var(--t-meta); color: var(--texto-2); margin-bottom: .35rem; }
 .migas a { color: var(--texto-2); }
-.cus { display: inline-block; vertical-align: .2em; margin-left: .5rem; padding: .15rem .45rem; font: 600 .75rem/1.2 var(--mono); letter-spacing: .02em; color: var(--cobalto); background: var(--blanco); border: 1px solid var(--cobalto); }
 
 /* ------------------------------------------------------------------ paneles */
 .tarjeta { background: var(--blanco); border: 1px solid var(--filete); padding: 1.25rem 1.625rem; margin-bottom: 1.25rem; }
@@ -134,13 +111,12 @@ a.loseta:hover { background: var(--cobalto-100); border-color: var(--cobalto); c
 /* Bandeja de trabajo del inicio: filas, no tarjetas */
 .bandeja { list-style: none; margin: 0 0 1.25rem; padding: 0; background: var(--blanco); border: 1px solid var(--filete); }
 .bandeja li + li { border-top: 1px solid var(--filete-suave); }
-.bandeja a { display: grid; grid-template-columns: 4.5rem 1fr auto auto; align-items: center; gap: 1rem; padding: .85rem 1.25rem; color: var(--texto); text-decoration: none; transition: background-color .15s var(--ease); }
+.bandeja a { display: grid; grid-template-columns: 3rem 1fr auto; align-items: center; gap: 1rem; padding: .85rem 1.25rem; color: var(--texto); text-decoration: none; transition: background-color .15s var(--ease); }
 .bandeja a:hover { background: var(--cobalto-50); }
 .bandeja .n { font: 700 1.625rem/1 var(--sans); font-variant-numeric: tabular-nums; color: var(--cobalto); }
 .bandeja .n.cero { color: #8E857B; }
 .bandeja .que { font-weight: 600; }
 .bandeja .que small { display: block; font-weight: 400; }
-.bandeja .cod { font: 600 .75rem/1.2 var(--mono); color: var(--texto-2); padding: .15rem .45rem; border: 1px solid var(--filete); }
 .bandeja .ir { font-size: var(--t-meta); font-weight: 700; color: var(--cobalto); }
 .bandeja .alerta .n { color: var(--rojo); }
 .bandeja .aviso .n { color: var(--ocre-texto); }
@@ -242,14 +218,9 @@ details.panel[open] summary { margin-bottom: .8rem; }
 .auth .lado { background: var(--caoba); color: var(--caoba-texto); padding: 2.75rem 3rem; display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; }
 .auth .lado .marca { padding: 0; border: 0; }
 .auth .lado h1 { color: #fff; font-size: 1.625rem; line-height: 1.15; max-width: 30rem; margin-bottom: 1.5rem; }
-.auth .zocalo-login { display: grid; gap: 1rem; max-width: 34rem; }
-.auth .zocalo-login .fila-mod { display: grid; grid-template-columns: 8.5rem 1fr; gap: .9rem; align-items: start; }
-.auth .zocalo-login .mod-nombre { color: var(--ocre); padding-top: .35rem; }
-.auth .zocalo-login .losetas { flex-wrap: wrap; }
-.auth .zocalo-login p { grid-column: 2; margin: .1rem 0 0; font-size: var(--t-meta); color: var(--caoba-tenue); }
-.auth .zocalo-login .loseta { border-color: #8A6F5C; color: var(--caoba-texto);
-  background: linear-gradient(45deg, transparent 46%, #4A3528 46% 54%, transparent 54%), linear-gradient(-45deg, transparent 46%, #4A3528 46% 54%, transparent 54%), transparent; }
-.auth .zocalo-login .loseta.actual { background: var(--cobalto); border-color: var(--cobalto); color: #fff; }
+.auth .modulos-login { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; max-width: 32rem; }
+.auth .modulos-login li { display: grid; grid-template-columns: 8.5rem 1fr; gap: .9rem; font-size: var(--t-meta); color: var(--caoba-tenue); line-height: 1.5; }
+.auth .modulos-login b { font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ocre); }
 .auth .lado small { color: var(--caoba-tenue); }
 .auth .form { display: grid; place-items: center; padding: 2rem; background: var(--cal); }
 .auth .caja { width: 100%; max-width: 400px; background: var(--blanco); border: 1px solid var(--filete); padding: 1.75rem 1.75rem 1.5rem; }
@@ -271,27 +242,21 @@ details.panel[open] summary { margin-bottom: .8rem; }
 
 /* ------------------------------------------------------------------ adaptación */
 @media (max-width: 960px) {
-  .app { grid-template-columns: minmax(0, 1fr); background: none; }
+  .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; background: none; }
   .riel { position: static; height: auto; overflow: visible; }
   .marca { padding: .9rem 1rem; }
   .menu { display: flex; gap: .25rem; overflow-x: auto; padding: .5rem .75rem .75rem; scrollbar-width: thin; }
   .menu .grupo { display: none; }
   .menu a { flex: none; padding: .45rem .7rem; border: 1px solid var(--caoba-filete); }
   .perfil { display: none; }
-  .zocalo { position: static; padding: .75rem 1rem; gap: .5rem; }
-  .zocalo .modulo { flex-wrap: wrap; gap: .35rem .55rem; }
-  .zocalo .mod-nombre { flex-basis: 100%; }
-  .losetas { flex-wrap: wrap; }
-  .traza { margin-left: 0; flex-basis: 100%; }
   .g2, .g3, .g4 { grid-template-columns: 1fr; }
   .auth { grid-template-columns: 1fr; }
   .auth .lado { padding: 1.75rem 1.5rem; }
-  .auth .zocalo-login .fila-mod { grid-template-columns: 1fr; gap: .4rem; }
-  .auth .zocalo-login p { grid-column: 1; }
   .contenido { padding: 1.25rem 1rem 2.5rem; }
   .bandeja a { grid-template-columns: 3.25rem 1fr; }
+  .auth .modulos-login li { grid-template-columns: 1fr; gap: .2rem; }
   td.nom { white-space: nowrap; }
-  .bandeja .cod, .bandeja .ir { display: none; }
+  .bandeja .ir { display: none; }
 }
 @media (max-width: 700px) { .campos { grid-template-columns: 1fr; } }
 
@@ -300,7 +265,7 @@ details.panel[open] summary { margin-bottom: .8rem; }
 }
 
 @media print {
-  .riel, .zocalo, .no-print, .msg, .saltar { display: none !important; }
+  .riel, .no-print, .msg, .saltar { display: none !important; }
   .app { display: block; }
   body { background: #fff; }
   .tarjeta { border: 0; padding: 0; }

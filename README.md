@@ -30,11 +30,9 @@ View (Thymeleaf)  →  Controller  →  Model (Servicio* + entidades)  →  post
 - **Model**: `model/servicio/Servicio*.java`, una clase por CUS con el método del mensaje 1.1.1. Las entidades JPA están en `model/`.
 - **Base de datos**: las tablas conservan el nombre del modelo físico (`tblUsuario`, `tblRecetaMedica`, `tblComprobantePago`…).
 
-## Interfaz: el «zócalo» de casos de uso
+## Interfaz
 
-En la parte superior de cada pantalla hay una fila de 23 losetas, una por CUS, agrupadas por módulo. La loseta del caso de uso que se está ejecutando aparece encendida. A su lado, una línea indica dónde está ese CUS en el documento: especificación 3.5.x, actividades, secuencia 4.5.x y componentes 4.6.x. Las losetas del rol del usuario llevan a su pantalla, y las de otros roles aparecen atenuadas.
-
-Cada pantalla conserva los campos y botones de su prototipo del Word, y bajo el título muestra la descripción de su especificación. El sistema de diseño (colores, tipografía, estados) está documentado en [DESIGN.md](DESIGN.md). Las fuentes se sirven desde el propio proyecto, así que la aplicación funciona sin internet.
+Cada pantalla corresponde a un CUS y conserva los campos y botones de su prototipo del Word. Bajo el título muestra la descripción de su especificación. Los números de CUS no aparecen en pantalla: la relación de cada pantalla con su especificación y sus diagramas está en [docs/TRAZABILIDAD.md](docs/TRAZABILIDAD.md). El sistema de diseño (colores, tipografía, estados) está documentado en [DESIGN.md](DESIGN.md). Las fuentes se sirven desde el propio proyecto, así que la aplicación funciona sin internet.
 
 La pantalla «Simular receta del consultorio» (solo Administrador) no es un CUS. En el Word, la receta llega desde el consultorio y la farmacia solo la consulta y valida (CUS-14). Esa pantalla sirve para cargar recetas de prueba.
 
