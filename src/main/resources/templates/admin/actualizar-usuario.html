@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::#contenido})}">
+<head><title>Actualizar Usuario · Farmacia HNAL</title></head>
+<body>
+<!--
+  CUS-20 Actualizar Usuario (especificación 3.5.20, prototipo, actividades 4.4.1.3)
+  View "actualizarUsuarioView" (secuencia 4.5.20) — componentes ModuloDatos / ActualizarDatos / ConfirmacionDatos / ConfirmacionView (4.6.20)
+  1: ingresarDatosActualizados() → 1.1 UsuarioController.actualizarUsuario(Usuario usu)
+-->
+<div id="contenido">
+    <div class="tarjeta prototipo" style="max-width:760px">
+        <h2>Actualizar Usuario <span class="cus">CUS-20</span></h2>
+        <form th:action="@{/admin/usuarios/{id}/editar(id=${form.id})}" th:object="${form}" method="post">
+            <input type="hidden" th:field="*{dni}">
+            <div class="campos">
+                <div>
+                    <label>Código de usuario</label>
+                    <input th:value="${'USU-' + #numbers.formatInteger(form.id, 4) + ' · DNI ' + form.dni}" readonly>
+                </div>
+                <div>
+                    <label for="correo">Correo</label>
+                    <input id="correo" type="email" th:field="*{correo}" maxlength="120" required>
+                    <div class="campo-error" th:errors="*{correo}"></div>
+                </div>
+                <div>
+                    <label for="rol">Rol</label>
+                    <select id="rol" th:field="*{rol}" required>
+                        <option th:each="r : ${roles}" th:value="${r.nombre}" th:text="${@roles.etiqueta(r.nombre)}"></option>
+                    </select>
+                </div>
+                <div>
+                    <label for="estado">Estado</label>
+                    <select id="estado" th:field="*{estado}">
+                        <option th:each="e : ${estados}" th:value="${e}" th:text="${@fmt.estado(e)}"></option>
+                    </select>
+                </div>
+                <div>
+                    <label for="nombres">Nombres</label>
+                    <input id="nombres" th:field="*{nombres}" maxlength="80" required>
+                    <div class="campo-error" th:errors="*{nombres}"></div>
+                </div>
+                <div>
+                    <label for="apellidos">Apellidos</label>
+                    <input id="apellidos" th:field="*{apellidos}" maxlength="80" required>
+                    <div class="campo-error" th:errors="*{apellidos}"></div>
+                </div>
+                <div>
+                    <label for="telefono">Teléfono</label>
+                    <input id="telefono" th:field="*{telefono}" maxlength="15">
+                    <div class="campo-error" th:errors="*{telefono}"></div>
+                </div>
+            </div>
+            <div class="pie">
+                <button class="btn" type="submit">Guardar cambios</button>
+                <a class="btn sec" th:href="@{/admin/usuarios}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

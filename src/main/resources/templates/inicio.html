@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::#contenido})}">
+<head><title>Inicio · Farmacia HNAL</title></head>
+<body>
+<!-- CUS-18 Iniciar Sesión, paso 4: "el sistema valida las credenciales y muestra el menú según el rol" -->
+<div id="contenido">
+    <div class="cabecera">
+        <div>
+            <h1 th:text="'Bienvenido(a), ' + ${usuarioActual.nombreCompleto}">Bienvenido</h1>
+            <p class="sub" th:text="${@roles.etiqueta(usuarioActual.rol)} + ' · Departamento de Farmacia del HNAL'">Rol</p>
+        </div>
+    </div>
+
+    <th:block sec:authorize="hasRole('JEFE_COMPRAS')">
+        <h2>Compras de productos farmacéuticos</h2>
+        <div class="grid g3" style="margin-bottom:1.2rem">
+            <a class="kpi aviso" th:href="@{/compras/documentos(estado='ELABORADO')}"><div class="valor" th:text="${docsElaborados}">0</div><div class="etq">Documentos por enviar (elaborados u observados)</div></a>
+            <a class="kpi" th:href="@{/compras/documentos(estado='ENVIADO')}"><div class="valor" th:text="${docsEnviados}">0</div><div class="etq">Documentos en revisión</div></a>
+            <a class="kpi alerta" th:href="@{/dispensacion/faltantes}"><div class="valor" th:text="${stockBajo}">0</div><div class="etq">Productos con stock bajo o agotados</div></a>
+        </div>
+        <div class="acciones"><a class="btn" th:href="@{/compras/documentos/nuevo}">Guardar Documento</a><a class="btn sec" th:href="@{/compras/documentos}">Consultar Documento de Costo y Presupuesto</a></div>
+    </th:block>
+
+    <th:block sec:authorize="hasRole('JEFE_FARMACIA')">
+        <h2>Departamento de Farmacia</h2>
+        <div class="grid g4" style="margin-bottom:1.2rem">
+            <a class="kpi aviso" th:href="@{/compras/documentos(estado='ENVIADO')}"><div class="valor" th:text="${docsEnviados}">0</div><div class="etq">Documentos por revisar</div></a>
+            <a class="kpi" th:href="@{/compras/informes}"><div class="valor" th:text="${docsSinInforme}">0</div><div class="etq">Documentos aprobados sin informe</div></a>
+            <a class="kpi aviso" th:href="@{/compras/informes(estado='ELABORADO')}"><div class="valor" th:text="${informesPorAprobar}">0</div><div class="etq">Informes por aprobar</div></a>
+            <a class="kpi alerta" th:href="@{/dispensacion/faltantes}"><div class="valor" th:text="${stockBajo}">0</div><div class="etq">Productos con stock bajo o agotados</div></a>
+        </div>
+        <div class="acciones"><a class="btn" th:href="@{/compras/informes/nuevo}">Guardar Informe de Compra</a><a class="btn sec" th:href="@{/compras/informes}">Consultar Informe de Compra</a></div>
+    </th:block>
+
+    <th:block sec:authorize="hasRole('FARMACEUTICO')">
+        <h2>Dispensación</h2>
+        <div class="grid g4" style="margin-bottom:1.2rem">
+            <a class="kpi aviso" th:href="@{/dispensacion/recetas(estado='EMITIDA')}"><div class="valor" th:text="${recetasEmitidas}">0</div><div class="etq">Recetas por validar</div></a>
+            <a class="kpi" th:href="@{/dispensacion/recetas(estado='VALIDADA')}"><div class="valor" th:text="${recetasValidadas}">0</div><div class="etq">Recetas validadas por atender</div></a>
+            <a class="kpi ok" th:href="@{/dispensacion/comprobantes(estado='GENERADO')}"><div class="valor" th:text="${porEntregar}">0</div><div class="etq">Comprobantes listos para entregar</div></a>
+            <a class="kpi alerta" th:href="@{/dispensacion/faltantes}"><div class="valor" th:text="${stockBajo}">0</div><div class="etq">Medicamentos con alerta de stock</div></a>
+        </div>
+        <div class="acciones"><a class="btn" th:href="@{/dispensacion/recetas}">Consultar Receta Médica</a><a class="btn sec" th:href="@{/dispensacion/comprobantes}">Comprobantes de Dispensación</a></div>
+    </th:block>
+
+    <th:block sec:authorize="hasRole('CAJA')">
+        <h2>Caja</h2>
+        <div class="grid g3" style="margin-bottom:1.2rem">
+            <a class="kpi aviso" th:href="@{/caja}"><div class="valor" th:text="${pendientesPago}">0</div><div class="etq">Atenciones pendientes de pago</div></a>
+            <a class="kpi ok" th:href="@{/caja/comprobantes}"><div class="valor" th:text="${porEntregar}">0</div><div class="etq">Pagadas, por recoger en farmacia</div></a>
+            <a class="kpi" th:href="@{/caja/reporte}"><div class="valor" th:text="${atendidas}">0</div><div class="etq">Dispensaciones atendidas</div></a>
+        </div>
+        <div class="acciones"><a class="btn" th:href="@{/caja}">Registrar Comprobante de Pago</a><a class="btn sec" th:href="@{/caja/reporte}">Reporte Comprobante de Pago</a></div>
+    </th:block>
+
+    <th:block sec:authorize="hasRole('ADMIN')">
+        <h2>Administración del sistema</h2>
+        <div class="grid g3" style="margin-bottom:1.2rem">
+            <a class="kpi" th:href="@{/admin/usuarios}"><div class="valor" th:text="${totalUsuarios}">0</div><div class="etq">Usuarios registrados</div></a>
+            <a class="kpi aviso" th:href="@{/admin/recetas/nueva}"><div class="valor" th:text="${recetasEmitidas}">0</div><div class="etq">Recetas emitidas sin validar</div></a>
+            <div class="kpi alerta"><div class="valor" th:text="${stockBajo}">0</div><div class="etq">Productos con stock bajo</div></div>
+        </div>
+        <div class="acciones"><a class="btn" th:href="@{/admin/usuarios/nuevo}">Registrar Usuario</a><a class="btn sec" th:href="@{/admin/usuarios}">Usuarios</a></div>
+    </th:block>
+</div>
+</body>
+</html>

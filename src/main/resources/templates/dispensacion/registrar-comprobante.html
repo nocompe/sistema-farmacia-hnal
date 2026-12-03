@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::#contenido})}">
+<head><title>Registrar Comprobante de Dispensación · Farmacia HNAL</title></head>
+<body>
+<!--
+  CUS-10 Registrar Comprobante de Dispensación (especificación 3.5.10, prototipo, actividades 4.3.1.3)
+  View "RegistrarCompView" (secuencia 4.5.10) — componentes RegistrarComprobanteD / VerificarDatos.view / Registrar / RegistroCompleto.view (4.6.10)
+  1: seleccionarOpcionRegistrarComprobante() → 1.1 AdministradorController.registrarComprobante(datosEntrega)
+-->
+<div id="contenido">
+    <div class="tarjeta prototipo" style="max-width:1000px">
+        <h2>Registrar Comprobante de Dispensación <span class="cus">CUS-10</span></h2>
+        <div class="msg aviso" th:if="${c.dispensacion.estado.name() == 'PENDIENTE_PAGO'}">
+            Entrega incompleta: el comprobante tiene un pago pendiente en Caja (RN-06). No puede registrarse todavía.
+        </div>
+        <form th:action="@{/dispensacion/comprobantes/{id}/registrar(id=${c.id})}" method="post"
+              data-confirmar="¿Confirma que entregó los medicamentos al paciente? Se descontará el stock.">
+            <div class="campos">
+                <div><label>N.º de comprobante</label><input th:value="${c.numeroComprobante}" readonly></div>
+                <div><label>Receta médica</label><input th:value="${c.dispensacion.receta.codigoReceta + ' · ' + @fmt.estado(c.dispensacion.receta.estado)}" readonly></div>
+                <div><label>Paciente</label><input th:value="${c.dispensacion.receta.paciente.nombreCompleto + ' · DNI ' + c.dispensacion.receta.paciente.dni}" readonly></div>
+                <div><label>Estado del comprobante</label><input th:value="${@fmt.estado(c.estado)}" readonly></div>
+            </div>
+            <h3 style="margin-top:1.2rem">Medicamentos entregados</h3>
+            <table>
+                <thead><tr><th>Medicamento</th><th class="num">Cantidad</th><th class="num">Stock actual</th><th>Cobertura</th></tr></thead>
+                <tbody>
+                <tr th:each="d : ${c.dispensacion.detalles}">
+                    <td th:text="${d.producto.descripcion}"></td>
+                    <td class="num" th:text="${d.cantidad}"></td>
+                    <td class="num" th:text="${d.producto.stockActual}"></td>
+                    <td><span th:if="${d.cubiertoSis}" class="badge b-sis">SIS</span><span th:unless="${d.cubiertoSis}" class="badge b-pagado">Pagado</span></td>
+                </tr>
+                </tbody>
+            </table>
+            <div class="pie">
+                <button class="btn verde" type="submit" th:disabled="${c.dispensacion.estado.name() != 'POR_ENTREGAR'}">Registrar</button>
+                <a class="btn sec" th:href="@{/dispensacion/comprobantes/{id}(id=${c.id})}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

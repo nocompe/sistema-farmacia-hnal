@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::#contenido})}">
+<head><title>Consultar Comprobante de Dispensación · Farmacia HNAL</title></head>
+<body>
+<!--
+  CUS-13 Consultar Comprobante de Dispensación (especificación 3.5.13, prototipo, actividades 4.3.1.2) — vista del farmacéutico.
+  View "ConsultarCompDispensacionView" (secuencia 4.5.13)
+  1: SeleccionarConsultarComprobante() → 1.1 AdministradorController.consultarComprobante(criterios)
+-->
+<div id="contenido">
+    <div class="tarjeta prototipo">
+        <h2>Consultar Comprobante de Dispensación <span class="cus">CUS-13</span></h2>
+        <form th:action="@{/dispensacion/comprobantes}" method="get">
+            <div class="campos">
+                <div>
+                    <label for="criterio">N.º comprobante / Paciente / Receta</label>
+                    <input id="criterio" name="criterio" th:value="${criterio}" placeholder="CD-2026-00001">
+                </div>
+                <div>
+                    <label for="estado">Estado</label>
+                    <select id="estado" name="estado">
+                        <option value="">Todos</option>
+                        <option th:each="e : ${estados}" th:value="${e}" th:text="${@fmt.estado(e)}" th:selected="${e == estado}"></option>
+                    </select>
+                </div>
+                <div>
+                    <label for="desde">Fecha de entrega desde</label>
+                    <input id="desde" name="desde" type="date" th:value="${desde}">
+                </div>
+                <div>
+                    <label for="hasta">Fecha de entrega hasta</label>
+                    <input id="hasta" name="hasta" type="date" th:value="${hasta}">
+                </div>
+            </div>
+            <div class="pie">
+                <button class="btn" type="submit">Buscar</button>
+                <a class="btn sec" th:href="@{/dispensacion/comprobantes}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="tarjeta">
+        <h2>Comprobantes de dispensación</h2>
+        <div class="tabla-wrap">
+            <table>
+                <thead><tr><th>N.º comprobante</th><th>Receta</th><th>Paciente</th><th>Fecha</th><th class="num">A pagar</th><th>Estado</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="c : ${comprobantes}">
+                    <td><b th:text="${c.numeroComprobante}"></b></td>
+                    <td th:text="${c.dispensacion.receta.codigoReceta}"></td>
+                    <td th:text="${c.dispensacion.receta.paciente.nombreCompleto}"></td>
+                    <td th:text="${@fmt.fecha(c.fechaEmision)}"></td>
+                    <td class="num" th:text="${@fmt.soles(c.dispensacion.montoAPagar)}"></td>
+                    <td><span th:class="${@fmt.clase(c.estado)}" th:text="${@fmt.estado(c.estado)}"></span></td>
+                    <td><a class="btn sec peq" th:href="@{/dispensacion/comprobantes/{id}(id=${c.id})}">Ver</a></td>
+                </tr>
+                <tr th:if="${comprobantes == null or #lists.isEmpty(comprobantes)}"><td colspan="7" class="vacio">No se encontraron comprobantes.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

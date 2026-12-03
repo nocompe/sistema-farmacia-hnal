@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::#contenido})}">
+<head><title>Consultar Comprobante de Pago · Farmacia HNAL</title></head>
+<body>
+<!--
+  CUS-15 Consultar Comprobante de Pago (especificación 3.5.15, prototipo, actividades 4.3.1.6) — búsqueda de Caja.
+  View "ConsultarCompPagoView" (secuencia 4.5.15) — componentes ConsultarComprobanteP / Filtros / Buscar / ComprobanteP.view (4.6.15)
+  1: ingresarReferenciaYBuscar → 1.1 AdministradorController.consultarComprobantePago()
+-->
+<div id="contenido">
+    <div class="tarjeta prototipo">
+        <h2>Consultar Comprobante de Pago <span class="cus">CUS-15</span></h2>
+        <form th:action="@{/caja/comprobantes}" method="get">
+            <div class="campos">
+                <div>
+                    <label for="criterio">N.º comprobante / Paciente / Referencia</label>
+                    <input id="criterio" name="criterio" th:value="${criterio}" placeholder="CP-2026-00001">
+                </div>
+                <div>
+                    <label for="metodo">Medio de pago</label>
+                    <select id="metodo" name="metodo">
+                        <option value="">Todos</option>
+                        <option th:each="m : ${metodos}" th:value="${m}" th:text="${@fmt.estado(m)}" th:selected="${m == metodo}"></option>
+                    </select>
+                </div>
+                <div>
+                    <label for="estado">Estado</label>
+                    <select id="estado" name="estado">
+                        <option value="">Todos</option>
+                        <option th:each="e : ${estados}" th:value="${e}" th:text="${@fmt.estado(e)}" th:selected="${e == estado}"></option>
+                    </select>
+                </div>
+                <div>
+                    <label>Fecha (desde – hasta)</label>
+                    <div style="display:flex;gap:.5rem">
+                        <input name="desde" type="date" th:value="${desde}" aria-label="Desde">
+                        <input name="hasta" type="date" th:value="${hasta}" aria-label="Hasta">
+                    </div>
+                </div>
+            </div>
+            <div class="pie">
+                <button class="btn" type="submit">Buscar</button>
+                <a class="btn sec" th:href="@{/caja/comprobantes}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="tarjeta">
+        <h2>Comprobantes de pago</h2>
+        <div class="tabla-wrap">
+            <table>
+                <thead><tr><th>N.º comprobante</th><th>Paciente</th><th>Fecha</th><th>Medio de pago</th><th>Referencia</th><th class="num">Importe</th><th>Estado</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="p : ${pagos}">
+                    <td><b th:text="${p.numeroComprobante}"></b></td>
+                    <td th:text="${p.dispensacion.receta.paciente.nombreCompleto}"></td>
+                    <td th:text="${@fmt.fecha(p.fechaEmision)}"></td>
+                    <td th:text="${@fmt.estado(p.metodoPago)}"></td>
+                    <td th:text="${p.referenciaOperacion ?: '—'}"></td>
+                    <td class="num" th:text="${@fmt.soles(p.montoTotal)}"></td>
+                    <td><span th:class="${@fmt.clase(p.estado)}" th:text="${@fmt.estado(p.estado)}"></span></td>
+                    <td><a class="btn sec peq" th:href="@{/caja/comprobantes/{id}(id=${p.id})}">Ver</a></td>
+                </tr>
+                <tr th:if="${pagos == null or #lists.isEmpty(pagos)}"><td colspan="8" class="vacio">No existe el comprobante buscado.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

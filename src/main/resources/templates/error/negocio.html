@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::#contenido})}">
+<head><title>Aviso · Farmacia HNAL</title></head>
+<body>
+<div id="contenido">
+    <div class="tarjeta" style="max-width:640px">
+        <h2>No se pudo completar la operación</h2>
+        <div class="msg aviso" th:text="${mensaje}">Mensaje</div>
+        <div class="acciones">
+            <a class="btn sec" href="javascript:history.back()">Volver</a>
+            <a class="btn" th:href="@{/}">Ir al inicio</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

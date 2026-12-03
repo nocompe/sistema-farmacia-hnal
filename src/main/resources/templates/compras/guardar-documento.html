@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::#contenido})}">
+<head><title>Guardar Documento · Farmacia HNAL</title></head>
+<body>
+<!--
+  CUS-05 Guardar Documento (especificación 3.5.5, prototipo, actividades 4.2.1.5)
+  View "GuardarDocumentoView" (secuencia 4.5.5) — componentes GuardarDocumento / CompletarDatos / Guardar / DocumentoRegistrado.view (4.6.5)
+  1: ingresarDatosDocumento() → 1.1 AdministradorController.guardarDocumento(datos)
+-->
+<div id="contenido">
+    <div class="tarjeta prototipo" style="max-width:1100px">
+        <h2>Guardar Documento <span class="cus">CUS-05</span></h2>
+        <form th:action="@{/compras/documentos/nuevo}" th:object="${form}" method="post">
+            <div class="campos">
+                <div>
+                    <label>Código del documento</label>
+                    <input value="Se asigna al guardar (DCP-AAAA-NNNNN)" readonly>
+                </div>
+                <div>
+                    <label for="areaSolicitante">Área solicitante</label>
+                    <input id="areaSolicitante" th:field="*{areaSolicitante}" maxlength="60" required placeholder="Farmacia de Emergencia">
+                    <div class="campo-error" th:errors="*{areaSolicitante}"></div>
+                </div>
+                <div>
+                    <label for="fecha">Fecha</label>
+                    <input id="fecha" type="date" th:field="*{fecha}" required>
+                    <div class="campo-error" th:errors="*{fecha}"></div>
+                </div>
+                <div>
+                    <label for="observaciones">Observaciones</label>
+                    <input id="observaciones" th:field="*{observaciones}" maxlength="500">
+                </div>
+            </div>
+            <h3 style="margin-top:1.2rem">Partidas (concepto, costo unitario y cantidad)</h3>
+            <th:block th:replace="~{compras/partidas :: tabla('Costo unitario')}"></th:block>
+            <div class="pie">
+                <button class="btn" type="submit">Guardar</button>
+                <a class="btn sec" th:href="@{/compras/documentos}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

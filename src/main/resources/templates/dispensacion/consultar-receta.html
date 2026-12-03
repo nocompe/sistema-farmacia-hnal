@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::#contenido})}">
+<head><title>Consultar Receta Médica · Farmacia HNAL</title></head>
+<body>
+<!--
+  CUS-14 Consultar Receta Médica (especificación 3.5.14, prototipo, actividades 4.3.1.4)
+  View "ConsultarRecetaView" (secuencia 4.5.14) — componentes ConsultarReceta / Filtros / Consultar / Receta.view (4.6.14)
+  1: SeleccionarOpcionConsultarReceta() → 1.1 AdministradorController.consultarReceta(codigo)
+-->
+<div id="contenido">
+    <div class="tarjeta prototipo">
+        <h2>Consultar Receta Médica <span class="cus">CUS-14</span></h2>
+        <form th:action="@{/dispensacion/recetas}" method="get">
+            <div class="campos">
+                <div>
+                    <label for="codigo">Código de receta / Paciente / DNI</label>
+                    <input id="codigo" name="codigo" th:value="${codigo}" placeholder="R2026-00001" autofocus>
+                </div>
+                <div>
+                    <label for="estado">Estado de la receta</label>
+                    <select id="estado" name="estado">
+                        <option value="">Todos</option>
+                        <option th:each="e : ${estados}" th:value="${e}" th:text="${@fmt.estado(e)}" th:selected="${e == estado}"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="pie">
+                <button class="btn" type="submit">Consultar</button>
+                <a class="btn sec" th:href="@{/dispensacion/recetas}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="tarjeta">
+        <h2>Recetas médicas</h2>
+        <div class="tabla-wrap">
+            <table>
+                <thead><tr><th>Código de receta</th><th>Paciente</th><th>Seguro</th><th>Médico tratante</th><th>Emisión</th><th class="num">Medicamentos</th><th>Estado</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="r : ${recetas}">
+                    <td><b th:text="${r.codigoReceta}"></b></td>
+                    <td><span th:text="${r.paciente.nombreCompleto}"></span><br><small th:text="'DNI ' + ${r.paciente.dni}"></small></td>
+                    <td><span th:class="${r.paciente.aseguradoSis} ? 'badge b-sis' : 'badge'" th:text="${@fmt.estado(r.paciente.tipoSeguro)}"></span></td>
+                    <td th:text="${r.medico.nombreCompleto}"></td>
+                    <td th:text="${@fmt.fecha(r.fechaEmision)}"></td>
+                    <td class="num" th:text="${r.detalles.size()}"></td>
+                    <td><span th:class="${@fmt.clase(r.estado)}" th:text="${@fmt.estado(r.estado)}"></span></td>
+                    <td><a class="btn sec peq" th:href="@{/dispensacion/recetas/{id}(id=${r.id})}">Ver receta</a></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(recetas)}"><td colspan="8" class="vacio">La receta no existe o no coincide con el criterio.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

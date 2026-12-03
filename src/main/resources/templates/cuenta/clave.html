@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::#contenido})}">
+<head><title>Cambiar Contraseña · Farmacia HNAL</title></head>
+<body>
+<div id="contenido">
+    <!--
+      CUS-22 Cambiar Contraseña (especificación 3.5.22, prototipo, actividades 4.4.1.5)
+      View "cambiarPasswView" (secuencia 4.5.22) — componentes ModuloDatos / Cambiarcontraseña / Confirmacion / ConfirmacionView (4.6.22)
+      1: solicitarCAmbioYDatos() → 1.1 UsuarioController.solicitarCambioPass(actual, nueva) → 1.1.1 validarRequisitosPass()
+    -->
+    <div class="tarjeta prototipo" style="max-width:560px">
+        <h2>Cambiar Contraseña <span class="cus">CUS-22</span></h2>
+        <form th:action="@{/cuenta/clave}" th:object="${form}" method="post">
+            <div class="campos">
+                <div class="ancho">
+                    <label for="actual">Contraseña actual</label>
+                    <input id="actual" type="password" th:field="*{actual}" required autocomplete="current-password">
+                    <div class="campo-error" th:errors="*{actual}"></div>
+                </div>
+                <div class="ancho">
+                    <label for="nueva">Nueva contraseña</label>
+                    <input id="nueva" type="password" th:field="*{nueva}" required minlength="8" autocomplete="new-password">
+                    <div class="ayuda">Mínimo 8 caracteres, con letras y números.</div>
+                    <div class="campo-error" th:errors="*{nueva}"></div>
+                </div>
+                <div class="ancho">
+                    <label for="confirmacion">Confirmar contraseña</label>
+                    <input id="confirmacion" type="password" th:field="*{confirmacion}" required autocomplete="new-password">
+                    <div class="campo-error" th:errors="*{confirmacion}"></div>
+                </div>
+            </div>
+            <div class="pie">
+                <button class="btn" type="submit">Guardar contraseña</button>
+                <a class="btn sec" th:href="@{/}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::#contenido})}">
+<head><title>Cerrar Sesión · Farmacia HNAL</title></head>
+<body>
+<div id="contenido">
+    <!--
+      CUS-23 Cerrar Sesión (especificación 3.5.23, prototipo, actividades 4.4.1.6)
+      View "CerrarSesionView" (secuencia 4.5.23) — componentes ModuloDatos / CerrarSesion / Confirmacion / ConfirmacionView (4.6.23)
+      1: solicitarCerrarSesion() → 1.1 UsuarioController.cerrarSesion() → 1.1.1 ServicioUsuario.validarYTerminarSesion
+    -->
+    <div class="tarjeta prototipo" style="max-width:520px">
+        <h2>Cerrar Sesión <span class="cus">CUS-23</span></h2>
+        <p style="text-align:center;font-size:1.05rem">¿Desea cerrar la sesión?</p>
+        <p class="muted" style="text-align:center">Se finalizará su acceso a las funcionalidades del sistema y volverá a la pantalla de inicio de sesión.</p>
+        <form th:action="@{/salir}" method="post" class="pie">
+            <button class="btn" type="submit">Cerrar sesión</button>
+            <a class="btn sec" th:href="@{/}">Cancelar</a>
+        </form>
+    </div>
+</div>
+</body>
+</html>

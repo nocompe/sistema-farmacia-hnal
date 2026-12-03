@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- Tabla de partidas del documento de costo y presupuesto (CUS-05 y CUS-06). Etiqueta de costo configurable. -->
+<th:block th:fragment="tabla(etiquetaCosto)">
+    <div class="tabla-wrap">
+        <table id="partidas" class="lineas" data-lineas="fila-partida" data-total="#total">
+            <thead>
+            <tr><th>Producto</th><th>Concepto</th><th class="num">Cantidad</th><th class="num" th:text="${etiquetaCosto}">Costo unitario</th><th class="num">Subtotal</th><th></th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="l, it : ${form.lineas}">
+                <td>
+                    <select data-campo="productoId" th:name="|lineas[${it.index}].productoId|" required>
+                        <option value="">Seleccione…</option>
+                        <option th:each="p : ${productos}" th:value="${p.id}" th:text="${p.descripcion}"
+                                th:attr="data-precio=${p.precioUnitario}" th:selected="${p.id == l.productoId}"></option>
+                    </select>
+                </td>
+                <td><input data-campo="concepto" th:name="|lineas[${it.index}].concepto|" th:value="${l.concepto}" maxlength="120" placeholder="Adquisición de…"></td>
+                <td class="num"><input data-campo="cantidad" th:name="|lineas[${it.index}].cantidad|" th:value="${l.cantidad}" type="number" min="1" step="1" required style="width:90px"></td>
+                <td class="num"><input data-campo="costoUnitario" th:name="|lineas[${it.index}].costoUnitario|" th:value="${l.costoUnitario}" type="number" min="0.01" step="0.01" required style="width:110px"></td>
+                <td class="num subtotal">S/ 0.00</td>
+                <td><button type="button" class="btn rojo peq quitar" title="Quitar partida">✕</button></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <template id="fila-partida">
+        <tr>
+            <td>
+                <select data-campo="productoId" required>
+                    <option value="">Seleccione…</option>
+                    <option th:each="p : ${productos}" th:value="${p.id}" th:text="${p.descripcion}" th:attr="data-precio=${p.precioUnitario}"></option>
+                </select>
+            </td>
+            <td><input data-campo="concepto" maxlength="120" placeholder="Adquisición de…"></td>
+            <td class="num"><input data-campo="cantidad" type="number" min="1" step="1" required style="width:90px"></td>
+            <td class="num"><input data-campo="costoUnitario" type="number" min="0.01" step="0.01" required style="width:110px"></td>
+            <td class="num subtotal">S/ 0.00</td>
+            <td><button type="button" class="btn rojo peq quitar" title="Quitar partida">✕</button></td>
+        </tr>
+    </template>
+    <div class="acciones" style="justify-content:space-between;margin-top:.8rem">
+        <button type="button" class="btn sec peq" data-agregar="partidas">＋ Agregar partida</button>
+        <div>Total presupuestado: <span id="total" class="total-doc">S/ 0.00</span></div>
+    </div>
+</th:block>
+</body>
+</html>

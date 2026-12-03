@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::#contenido})}">
+<head><title>Consultar Estado de Medicamentos Faltantes · Farmacia HNAL</title></head>
+<body>
+<!--
+  CUS-17 Consultar Estado de Medicamentos Faltantes (especificación 3.5.17, prototipo, actividades 4.3.1.9)
+  View "consulEstadoMedicamentoView" (secuencia 4.5.17) — componentes ConsultarEstadoMedicamentos / Filtros / ConsultarEstado / InformacionMedicamento.view (4.6.17)
+  1: ingresarCriteriosMedicamento() → 1.1 AdministradorController.consultarEstadoMedicamento(criterios)
+-->
+<div id="contenido">
+    <div class="tarjeta prototipo">
+        <h2>Consultar Estado de Medicamentos Faltantes <span class="cus">CUS-17</span></h2>
+        <form th:action="@{/dispensacion/faltantes}" method="get">
+            <div class="campos">
+                <div>
+                    <label for="medicamento">Medicamento</label>
+                    <input id="medicamento" name="medicamento" th:value="${medicamento}" placeholder="Nombre o código (MED-0001)">
+                </div>
+                <div>
+                    <label for="estado">Estado</label>
+                    <select id="estado" name="estado">
+                        <option value="alertas" th:selected="${estado == 'alertas'}">Con alerta (stock bajo, agotado o por vencer)</option>
+                        <option value="agotados" th:selected="${estado == 'agotados'}">Agotados</option>
+                        <option value="stock-bajo" th:selected="${estado == 'stock-bajo'}">Stock bajo</option>
+                        <option value="por-vencer" th:selected="${estado == 'por-vencer'}">Por vencer o vencidos</option>
+                        <option value="todos" th:selected="${estado == 'todos'}">Todos</option>
+                    </select>
+                </div>
+            </div>
+            <div class="pie">
+                <button class="btn" type="submit">Consultar estado</button>
+                <a class="btn sec" th:href="@{/dispensacion/faltantes}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="tarjeta">
+        <h2>Existencias y situación</h2>
+        <p class="muted">Cantidad faltante: lo prescrito en recetas pendientes de entrega que el stock actual no cubre.</p>
+        <div class="tabla-wrap">
+            <table>
+                <thead><tr><th>Código</th><th>Medicamento</th><th>Presentación</th><th class="num">Stock</th><th class="num">Mínimo</th><th class="num">Cantidad faltante</th><th>Vencimiento</th><th>Estado actual</th></tr></thead>
+                <tbody>
+                <tr th:each="p : ${productos}">
+                    <td th:text="${p.codigo}"></td>
+                    <td><b th:text="${p.nombre}"></b></td>
+                    <td th:text="${p.presentacion}"></td>
+                    <td class="num" th:text="${p.stockActual}"></td>
+                    <td class="num" th:text="${p.stockMinimo}"></td>
+                    <td class="num" th:text="${faltante.containsKey(p.id) ? faltante.get(p.id) : 0}"></td>
+                    <td th:text="${@fmt.fecha(p.fechaVencimiento)}"></td>
+                    <td><span th:class="${@fmt.clase(p.estadoStock)}" th:text="${p.estadoStock}"></span></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(productos)}"><td colspan="8" class="vacio">No se identificó el producto o no presenta alertas.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

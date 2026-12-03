@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::#contenido})}">
+<head><title>Acceso denegado · Farmacia HNAL</title></head>
+<body>
+<div id="contenido">
+    <div class="tarjeta" style="max-width:640px">
+        <h2>Acceso denegado</h2>
+        <div class="msg error">Su rol no tiene permisos para esta opción del sistema.</div>
+        <a class="btn" th:href="@{/}">Ir al inicio</a>
+    </div>
+</div>
+</body>
+</html>

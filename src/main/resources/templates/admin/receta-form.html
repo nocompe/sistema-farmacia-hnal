@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::#contenido})}">
+<head><title>Registrar receta · Farmacia HNAL</title></head>
+<body>
+<!-- Apoyo (no es un CUS): las recetas se emiten en consultorio (actor externo al sistema).
+     Esta pantalla permite registrarlas para alimentar el módulo de dispensación. -->
+<div id="contenido">
+    <div class="tarjeta prototipo" style="max-width:1000px">
+        <h2>Registrar receta emitida en consultorio</h2>
+        <form th:action="@{/admin/recetas/nueva}" th:object="${form}" method="post">
+            <div class="campos">
+                <div>
+                    <label for="pacienteId">Paciente</label>
+                    <select id="pacienteId" th:field="*{pacienteId}" required>
+                        <option value="">Seleccione…</option>
+                        <option th:each="p : ${pacientes}" th:value="${p.id}" th:text="${p.nombreCompleto + ' · DNI ' + p.dni + ' · ' + @fmt.estado(p.tipoSeguro)}"></option>
+                    </select>
+                </div>
+                <div>
+                    <label for="medicoId">Médico tratante</label>
+                    <select id="medicoId" th:field="*{medicoId}" required>
+                        <option value="">Seleccione…</option>
+                        <option th:each="m : ${medicos}" th:value="${m.id}" th:text="${m.nombreCompleto + ' · ' + m.especialidad}"></option>
+                    </select>
+                </div>
+                <div>
+                    <label for="diagnostico">Diagnóstico</label>
+                    <input id="diagnostico" th:field="*{diagnostico}" maxlength="200" required>
+                    <div class="campo-error" th:errors="*{diagnostico}"></div>
+                </div>
+                <div>
+                    <label for="indicaciones">Indicaciones</label>
+                    <input id="indicaciones" th:field="*{indicaciones}" maxlength="1000">
+                </div>
+            </div>
+            <h3 style="margin-top:1.2rem">Medicamentos</h3>
+            <div class="tabla-wrap">
+                <table id="medicamentos" class="lineas" data-lineas="fila-medicamento">
+                    <thead><tr><th>Medicamento</th><th class="num">Cantidad</th><th>Dosis</th><th></th></tr></thead>
+                    <tbody>
+                    <tr th:each="l, it : ${form.lineas}">
+                        <td><select data-campo="productoId" required>
+                            <option value="">Seleccione…</option>
+                            <option th:each="p : ${productos}" th:value="${p.id}" th:text="${p.descripcion}" th:selected="${p.id == l.productoId}"></option>
+                        </select></td>
+                        <td class="num"><input data-campo="cantidad" type="number" min="1" step="1" required style="width:90px" th:value="${l.cantidad}"></td>
+                        <td><input data-campo="dosis" maxlength="100" placeholder="1 tableta cada 8 horas" th:value="${l.dosis}"></td>
+                        <td><button type="button" class="btn rojo peq quitar">✕</button></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <template id="fila-medicamento">
+                <tr>
+                    <td><select data-campo="productoId" required>
+                        <option value="">Seleccione…</option>
+                        <option th:each="p : ${productos}" th:value="${p.id}" th:text="${p.descripcion}"></option>
+                    </select></td>
+                    <td class="num"><input data-campo="cantidad" type="number" min="1" step="1" required style="width:90px"></td>
+                    <td><input data-campo="dosis" maxlength="100" placeholder="1 tableta cada 8 horas"></td>
+                    <td><button type="button" class="btn rojo peq quitar">✕</button></td>
+                </tr>
+            </template>
+            <button type="button" class="btn sec peq" data-agregar="medicamentos" style="margin-top:.6rem">＋ Agregar medicamento</button>
+            <div class="pie">
+                <button class="btn" type="submit">Registrar receta</button>
+                <a class="btn sec" th:href="@{/}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

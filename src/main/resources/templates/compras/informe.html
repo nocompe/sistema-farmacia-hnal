@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::#contenido})}">
+<head><title>Informe de Compra · Farmacia HNAL</title></head>
+<body>
+<!-- CUS-01 paso 4: "el sistema recupera el informe, sus datos y estado para revisión" (InformeCompra.view, 4.6.1).
+     Desde aquí se extiende a CUS-02 Editar Informe de Compra (relación «extend»). -->
+<div id="contenido">
+    <div class="cabecera">
+        <div>
+            <div class="migas"><a th:href="@{/compras/informes}">Consultar Informe de Compra</a> › Detalle</div>
+            <h1>Informe <span th:text="${informe.numeroInforme}">IC</span>
+                <span th:class="${@fmt.clase(informe.estado)}" th:text="${@fmt.estado(informe.estado)}">estado</span></h1>
+        </div>
+        <div class="acciones no-print">
+            <a class="btn sec" th:if="${informe.editable}" th:href="@{/compras/informes/{id}/editar(id=${informe.id})}">Editar Informe de Compra</a>
+            <form th:if="${informe.editable}" th:action="@{/compras/informes/{id}/aprobar(id=${informe.id})}" method="post"
+                  data-confirmar="¿Aprobar el informe? Los productos comprados se ingresarán al stock y el informe quedará cerrado.">
+                <button class="btn verde" type="submit">Aprobar informe (RN-02)</button>
+            </form>
+            <button class="btn sec" type="button" onclick="window.print()">Imprimir</button>
+        </div>
+    </div>
+
+    <div class="tarjeta">
+        <dl class="datos">
+            <div><dt>N.º de informe</dt><dd th:text="${informe.numeroInforme}"></dd></div>
+            <div><dt>Orden / referencia</dt><dd th:text="${informe.ordenReferencia ?: '—'}"></dd></div>
+            <div><dt>Proveedor</dt><dd th:text="${informe.proveedor}"></dd></div>
+            <div><dt>Fecha de compra</dt><dd th:text="${@fmt.fecha(informe.fechaCompra)}"></dd></div>
+            <div><dt>Elaborado por</dt><dd th:text="${informe.usuario.nombreCompleto}"></dd></div>
+            <div><dt>Documento de costo y presupuesto</dt><dd th:text="${informe.documento.codigo}"></dd></div>
+            <div th:if="${informe.fechaModificacion}"><dt>Última edición</dt><dd th:text="${@fmt.fecha(informe.fechaModificacion)}"></dd></div>
+            <div th:if="${informe.motivoCambio}"><dt>Motivo del cambio</dt><dd th:text="${informe.motivoCambio}"></dd></div>
+            <div th:if="${informe.fechaAprobacion}"><dt>Aprobado el</dt><dd th:text="${@fmt.fecha(informe.fechaAprobacion)}"></dd></div>
+        </dl>
+        <p th:if="${informe.observaciones}" style="margin-top:1rem"><b>Observaciones:</b> <span th:text="${informe.observaciones}"></span></p>
+    </div>
+
+    <div class="tarjeta">
+        <h2>Detalle de compra</h2>
+        <table>
+            <thead><tr><th>Producto</th><th>Concepto</th><th class="num">Cantidad</th><th class="num">Costo unitario</th><th class="num">Subtotal</th></tr></thead>
+            <tbody>
+            <tr th:each="det : ${informe.documento.detalles}">
+                <td th:text="${det.producto.descripcion}"></td>
+                <td th:text="${det.concepto}"></td>
+                <td class="num" th:text="${det.cantidad}"></td>
+                <td class="num" th:text="${@fmt.soles(det.costoUnitario)}"></td>
+                <td class="num" th:text="${@fmt.soles(det.subtotal)}"></td>
+            </tr>
+            </tbody>
+            <tfoot><tr><td colspan="4">Total</td><td class="num" th:text="${@fmt.soles(informe.documento.importeTotal)}"></td></tr></tfoot>
+        </table>
+    </div>
+</div>
+</body>
+</html>

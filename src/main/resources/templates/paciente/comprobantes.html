@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::#contenido})}">
+<head><title>Mis comprobantes · Farmacia HNAL</title></head>
+<body>
+<!--
+  Actor Paciente:
+  CUS-13 Consultar Comprobante de Dispensación (3.5.13, secuencia 4.5.13) → UsuarioController.consultarComprobante(criterios)
+  CUS-15 Consultar Comprobante de Pago (3.5.15, secuencia 4.5.15)          → UsuarioController.consultarComprobantePago()
+  Solo se muestran los comprobantes que corresponden al paciente (flujo alterno: se restringe el acceso).
+-->
+<div id="contenido">
+    <div class="tarjeta prototipo">
+        <h2>Consultar mis comprobantes <span class="cus">CUS-13</span> <span class="cus">CUS-15</span></h2>
+        <form th:action="@{/paciente/comprobantes}" method="get">
+            <div class="campos">
+                <div class="ancho">
+                    <label for="criterio">N.º comprobante / receta / referencia</label>
+                    <input id="criterio" name="criterio" th:value="${criterio}" placeholder="CD-2026-00001 o CP-2026-00001">
+                </div>
+                <div>
+                    <label for="desde">Fecha desde</label>
+                    <input id="desde" name="desde" type="date" th:value="${desde}">
+                </div>
+                <div>
+                    <label for="hasta">Fecha hasta</label>
+                    <input id="hasta" name="hasta" type="date" th:value="${hasta}">
+                </div>
+            </div>
+            <div class="pie">
+                <button class="btn" type="submit">Buscar</button>
+                <a class="btn sec" th:href="@{/paciente/comprobantes}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="tarjeta">
+        <h2>Comprobantes de dispensación <span class="cus">CUS-13</span></h2>
+        <div class="tabla-wrap">
+            <table>
+                <thead><tr><th>N.º comprobante</th><th>Receta</th><th>Fecha de entrega</th><th class="num">Medicamentos</th><th>Estado</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="c : ${dispensaciones}">
+                    <td><b th:text="${c.numeroComprobante}"></b></td>
+                    <td th:text="${c.dispensacion.receta.codigoReceta}"></td>
+                    <td th:text="${@fmt.fecha(c.fechaEmision)}"></td>
+                    <td class="num" th:text="${c.dispensacion.detalles.size()}"></td>
+                    <td><span th:class="${@fmt.clase(c.estado)}" th:text="${@fmt.estado(c.estado)}"></span></td>
+                    <td><a class="btn sec peq" th:href="@{/paciente/dispensacion/{id}(id=${c.id})}">Ver</a></td>
+                </tr>
+                <tr th:if="${dispensaciones == null or #lists.isEmpty(dispensaciones)}"><td colspan="6" class="vacio">No tiene comprobantes de dispensación.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="tarjeta">
+        <h2>Comprobantes de pago <span class="cus">CUS-15</span></h2>
+        <div class="tabla-wrap">
+            <table>
+                <thead><tr><th>N.º comprobante</th><th>Fecha</th><th>Medio de pago</th><th class="num">Importe</th><th>Estado</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="p : ${pagos}">
+                    <td><b th:text="${p.numeroComprobante}"></b></td>
+                    <td th:text="${@fmt.fecha(p.fechaEmision)}"></td>
+                    <td th:text="${@fmt.estado(p.metodoPago)}"></td>
+                    <td class="num" th:text="${@fmt.soles(p.montoTotal)}"></td>
+                    <td><span th:class="${@fmt.clase(p.estado)}" th:text="${@fmt.estado(p.estado)}"></span></td>
+                    <td><a class="btn sec peq" th:href="@{/paciente/pago/{id}(id=${p.id})}">Ver</a></td>
+                </tr>
+                <tr th:if="${pagos == null or #lists.isEmpty(pagos)}"><td colspan="6" class="vacio">No tiene comprobantes de pago.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

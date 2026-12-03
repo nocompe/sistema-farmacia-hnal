@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::#contenido})}">
+<head><title>Registrar Usuario · Farmacia HNAL</title></head>
+<body>
+<!--
+  CUS-19 Registrar Usuario (especificación 3.5.19, prototipo, actividades 4.4.1.2)
+  View "regUsuarioView" (secuencia 4.5.19) — componentes RegistrarUsuario / ConfirmacionDatos / UsuarioCreadoView (4.6.19)
+  1: ingresarDatosUsuario() → 1.1 UsuarioController.registrarUsuario(Usuario usu)
+-->
+<div id="contenido">
+    <div class="tarjeta prototipo" style="max-width:760px">
+        <h2>Registrar Usuario <span class="cus">CUS-19</span></h2>
+        <form th:action="@{/admin/usuarios/nuevo}" th:object="${form}" method="post">
+            <div class="campos">
+                <div>
+                    <label for="nombres">Nombres</label>
+                    <input id="nombres" th:field="*{nombres}" maxlength="80" required>
+                    <div class="campo-error" th:errors="*{nombres}"></div>
+                </div>
+                <div>
+                    <label for="apellidos">Apellidos</label>
+                    <input id="apellidos" th:field="*{apellidos}" maxlength="80" required>
+                    <div class="campo-error" th:errors="*{apellidos}"></div>
+                </div>
+                <div>
+                    <label for="dni">DNI</label>
+                    <input id="dni" th:field="*{dni}" inputmode="numeric" pattern="\d{8}" maxlength="8" required>
+                    <div class="campo-error" th:errors="*{dni}"></div>
+                </div>
+                <div>
+                    <label for="correo">Correo electrónico</label>
+                    <input id="correo" type="email" th:field="*{correo}" maxlength="120" required>
+                    <div class="campo-error" th:errors="*{correo}"></div>
+                </div>
+                <div>
+                    <label for="rol">Rol</label>
+                    <select id="rol" th:field="*{rol}" required>
+                        <option value="">Seleccione…</option>
+                        <option th:each="r : ${roles}" th:value="${r.nombre}" th:text="${@roles.etiqueta(r.nombre)}"></option>
+                    </select>
+                    <div class="campo-error" th:errors="*{rol}"></div>
+                </div>
+                <div>
+                    <label for="telefono">Teléfono</label>
+                    <input id="telefono" th:field="*{telefono}" maxlength="15">
+                    <div class="campo-error" th:errors="*{telefono}"></div>
+                </div>
+                <div>
+                    <label for="contrasenaInicial">Contraseña inicial</label>
+                    <input id="contrasenaInicial" type="password" th:field="*{contrasenaInicial}" minlength="8" required autocomplete="new-password">
+                    <div class="ayuda">Mínimo 8 caracteres, con letras y números.</div>
+                </div>
+            </div>
+            <p class="ayuda">Las cuentas de Paciente se vinculan a una historia clínica existente por su DNI.</p>
+            <div class="pie">
+                <button class="btn" type="submit">Registrar</button>
+                <a class="btn sec" th:href="@{/admin/usuarios}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

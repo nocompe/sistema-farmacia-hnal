@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::#contenido})}">
+<head><title>Editar Informe de Compra · Farmacia HNAL</title></head>
+<body>
+<!--
+  CUS-02 Editar Informe de Compra (especificación 3.5.2, prototipo, actividades 4.2.1.2)
+  View "EditarInformeCompraView" (secuencia 4.5.2) — componentes Editar / Filtrar / Guardar / InformeCompra.view (4.6.2)
+  1: ingresarDatosEdicion() → 1.1 AdministradorController.editarInformeCompra(datos)
+-->
+<div id="contenido">
+    <div class="tarjeta prototipo">
+        <h2>Editar Informe de Compra <span class="cus">CUS-02</span></h2>
+        <form th:action="@{/compras/informes/{id}/editar(id=${informe.id})}" th:object="${form}" method="post">
+            <input type="hidden" th:field="*{numeroInforme}">
+            <input type="hidden" th:field="*{documentoId}">
+            <div class="campos">
+                <div>
+                    <label>N.º de informe</label>
+                    <input th:value="*{numeroInforme}" readonly>
+                </div>
+                <div>
+                    <label for="proveedor">Proveedor</label>
+                    <input id="proveedor" th:field="*{proveedor}" maxlength="120" required>
+                    <div class="campo-error" th:errors="*{proveedor}"></div>
+                </div>
+                <div>
+                    <label for="observaciones">Observaciones</label>
+                    <textarea id="observaciones" th:field="*{observaciones}" maxlength="500"></textarea>
+                </div>
+                <div>
+                    <label for="fechaCompra">Fecha de compra</label>
+                    <input id="fechaCompra" type="date" th:field="*{fechaCompra}" required>
+                    <div class="campo-error" th:errors="*{fechaCompra}"></div>
+                    <label for="ordenReferencia" style="margin-top:.8rem">Orden / referencia</label>
+                    <input id="ordenReferencia" th:field="*{ordenReferencia}" maxlength="40">
+                </div>
+                <div class="ancho">
+                    <label for="motivoCambio">Motivo de cambio</label>
+                    <input id="motivoCambio" th:field="*{motivoCambio}" maxlength="300" required
+                           placeholder="Ej.: corrección del nombre del proveedor según factura">
+                </div>
+            </div>
+            <div class="pie">
+                <button class="btn" type="submit">Guardar cambios</button>
+                <a class="btn sec" th:href="@{/compras/informes/{id}(id=${informe.id})}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

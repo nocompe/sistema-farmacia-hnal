@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::#contenido})}">
+<head><title>Comprobante de Pago · Farmacia HNAL</title></head>
+<body>
+<!-- CUS-15 paso 4 (ComprobanteP.view, 4.6.15): fecha, importe, medio de pago y estado. Para el paciente es de solo lectura. -->
+<div id="contenido">
+    <div class="cabecera no-print">
+        <div class="migas" th:unless="${soloLectura}"><a th:href="@{/caja/comprobantes}">Consultar Comprobante de Pago</a> › Detalle</div>
+        <div class="migas" th:if="${soloLectura}"><a th:href="@{/paciente/comprobantes}">Mis comprobantes</a> › Comprobante de pago</div>
+        <button class="btn sec" type="button" onclick="window.print()">Imprimir</button>
+    </div>
+
+    <div class="msg error" th:if="${p.estado.name() == 'ANULADO'}"><b>Comprobante anulado.</b> Motivo: <span th:text="${p.motivoAnulacion}"></span></div>
+
+    <div class="tarjeta comprobante">
+        <div class="encab">
+            <div>
+                <b>Hospital Nacional Arzobispo Loayza</b><br>
+                <small>Caja · Av. Alfonso Ugarte 848, Lima</small>
+                <h2 style="margin-top:.6rem">Comprobante de Pago</h2>
+            </div>
+            <div class="nro">
+                <b th:text="${p.numeroComprobante}">CP</b>
+                <span th:class="${@fmt.clase(p.estado)}" th:text="${@fmt.estado(p.estado)}"></span><br>
+                <small th:text="${@fmt.fecha(p.fechaEmision)}"></small>
+            </div>
+        </div>
+        <dl class="datos">
+            <div><dt>Paciente</dt><dd th:text="${p.dispensacion.receta.paciente.nombreCompleto}"></dd></div>
+            <div><dt>DNI</dt><dd th:text="${p.dispensacion.receta.paciente.dni}"></dd></div>
+            <div><dt>Receta</dt><dd th:text="${p.dispensacion.receta.codigoReceta}"></dd></div>
+            <div><dt>Medio de pago</dt><dd th:text="${@fmt.estado(p.metodoPago)}"></dd></div>
+            <div><dt>Referencia</dt><dd th:text="${p.referenciaOperacion ?: '—'}"></dd></div>
+            <div><dt>Cajero</dt><dd th:text="${p.cajero.nombreCompleto}"></dd></div>
+        </dl>
+        <table style="margin-top:1rem">
+            <thead><tr><th>Concepto</th><th class="num">Cantidad</th><th class="num">P. unitario</th><th class="num">Importe</th></tr></thead>
+            <tbody>
+            <tr th:each="d : ${p.dispensacion.detalles}" th:unless="${d.cubiertoSis}">
+                <td th:text="${d.producto.descripcion}"></td>
+                <td class="num" th:text="${d.cantidad}"></td>
+                <td class="num" th:text="${@fmt.soles(d.precioUnitario)}"></td>
+                <td class="num" th:text="${@fmt.soles(d.subtotal)}"></td>
+            </tr>
+            </tbody>
+            <tfoot><tr><td colspan="3">Importe total</td><td class="num" th:text="${@fmt.soles(p.montoTotal)}"></td></tr></tfoot>
+        </table>
+    </div>
+
+    <div class="tarjeta prototipo no-print" th:if="${soloLectura != true and p.estado.name() == 'PAGADO' and p.dispensacion.estado.name() != 'ATENDIDA'}">
+        <details class="panel">
+            <summary>Anular comprobante de pago</summary>
+            <form th:action="@{/caja/comprobantes/{id}/anular(id=${p.id})}" method="post"
+                  data-confirmar="¿Anular el pago? La atención volverá a quedar pendiente de pago.">
+                <label for="motivo">Motivo de anulación</label>
+                <input id="motivo" name="motivo" required maxlength="300">
+                <div class="pie"><button class="btn rojo" type="submit">Anular pago</button></div>
+            </form>
+        </details>
+    </div>
+</div>
+</body>
+</html>

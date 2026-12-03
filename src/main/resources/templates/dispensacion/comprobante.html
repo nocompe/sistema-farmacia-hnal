@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::#contenido})}">
+<head><title>Comprobante de Dispensación · Farmacia HNAL</title></head>
+<body>
+<!-- Comprobante de dispensación (ComprobanteGenerado.view / RegistroCompleto.view). CUS-13 paso 4: datos de la dispensación y su estado.
+     Para el farmacéutico extiende a CUS-10 Registrar y CUS-11 Actualizar; para el paciente es de solo lectura. -->
+<div id="contenido">
+    <div class="cabecera no-print">
+        <div class="migas" th:unless="${soloLectura}"><a th:href="@{/dispensacion/comprobantes}">Consultar Comprobante de Dispensación</a> › Detalle</div>
+        <div class="migas" th:if="${soloLectura}"><a th:href="@{/paciente/comprobantes}">Mis comprobantes</a> › Comprobante de dispensación</div>
+        <div class="acciones">
+            <th:block th:unless="${soloLectura}">
+                <a th:if="${c.dispensacion.estado.name() == 'POR_ENTREGAR'}" class="btn verde"
+                   th:href="@{/dispensacion/comprobantes/{id}/registrar(id=${c.id})}">Registrar Comprobante de Dispensación</a>
+                <a th:if="${c.dispensacion.modificable}" class="btn sec"
+                   th:href="@{/dispensacion/comprobantes/{id}/actualizar(id=${c.id})}">Actualizar Comprobante</a>
+            </th:block>
+            <button class="btn sec" type="button" onclick="window.print()">Imprimir</button>
+        </div>
+    </div>
+
+    <div class="msg aviso" th:if="${c.estado.name() == 'PENDIENTE'}">
+        Pendiente de pago: el paciente debe pagar <b th:text="${@fmt.soles(c.dispensacion.montoAPagar)}"></b> en Caja antes de la entrega (RN-06).
+    </div>
+
+    <div class="tarjeta comprobante">
+        <div class="encab">
+            <div>
+                <b>Hospital Nacional Arzobispo Loayza</b><br>
+                <small>Departamento de Farmacia · Av. Alfonso Ugarte 848, Lima</small>
+                <h2 style="margin-top:.6rem">Comprobante de Dispensación</h2>
+            </div>
+            <div class="nro">
+                <b th:text="${c.numeroComprobante}">CD</b>
+                <span th:class="${@fmt.clase(c.estado)}" th:text="${@fmt.estado(c.estado)}"></span><br>
+                <small th:text="${@fmt.fecha(c.fechaEmision)}"></small>
+            </div>
+        </div>
+        <dl class="datos">
+            <div><dt>Paciente</dt><dd th:text="${c.dispensacion.receta.paciente.nombreCompleto}"></dd></div>
+            <div><dt>DNI</dt><dd th:text="${c.dispensacion.receta.paciente.dni}"></dd></div>
+            <div><dt>Seguro</dt><dd th:text="${@fmt.estado(c.dispensacion.receta.paciente.tipoSeguro)}"></dd></div>
+            <div><dt>Receta médica</dt><dd th:text="${c.dispensacion.receta.codigoReceta}"></dd></div>
+            <div><dt>Médico tratante</dt><dd th:text="${c.dispensacion.receta.medico.nombreCompleto}"></dd></div>
+            <div><dt>Farmacéutico</dt><dd th:text="${c.dispensacion.farmaceutico.nombreCompleto}"></dd></div>
+        </dl>
+        <h3 style="margin-top:1.2rem">Medicamentos entregados</h3>
+        <table>
+            <thead><tr><th>Medicamento</th><th class="num">Cantidad</th><th class="num">P. unitario</th><th>Cobertura</th><th class="num">Subtotal</th></tr></thead>
+            <tbody>
+            <tr th:each="d : ${c.dispensacion.detalles}">
+                <td th:text="${d.producto.descripcion}"></td>
+                <td class="num" th:text="${d.cantidad}"></td>
+                <td class="num" th:text="${@fmt.soles(d.precioUnitario)}"></td>
+                <td><span th:if="${d.cubiertoSis}" class="badge b-sis">SIS</span><span th:unless="${d.cubiertoSis}">Pago</span></td>
+                <td class="num" th:text="${@fmt.soles(d.subtotal)}"></td>
+            </tr>
+            </tbody>
+            <tfoot>
+            <tr><td colspan="4">Total</td><td class="num" th:text="${@fmt.soles(c.dispensacion.montoTotal)}"></td></tr>
+            <tr><td colspan="4">Cubierto por el SIS</td><td class="num" th:text="${@fmt.soles(c.dispensacion.montoCubiertoSis)}"></td></tr>
+            <tr><td colspan="4">A pagar en Caja</td><td class="num" th:text="${@fmt.soles(c.dispensacion.montoAPagar)}"></td></tr>
+            </tfoot>
+        </table>
+        <p th:if="${c.dispensacion.observaciones}" style="margin-top:1rem"><b>Observaciones:</b> <span th:text="${c.dispensacion.observaciones}"></span></p>
+        <p th:if="${c.motivoCorreccion}" class="muted">
+            <b>Última corrección:</b> <span th:text="${c.motivoCorreccion}"></span>
+            <span th:if="${c.responsableCorreccion}" th:text="' — ' + ${c.responsableCorreccion.nombreCompleto} + ', ' + ${@fmt.fecha(c.fechaCorreccion)}"></span>
+        </p>
+    </div>
+
+    <div class="tarjeta" th:unless="${#lists.isEmpty(pagos)}">
+        <h2>Comprobantes de pago asociados</h2>
+        <table>
+            <thead><tr><th>N.º</th><th>Fecha</th><th>Medio de pago</th><th class="num">Importe</th><th>Estado</th></tr></thead>
+            <tbody>
+            <tr th:each="p : ${pagos}">
+                <td th:text="${p.numeroComprobante}"></td>
+                <td th:text="${@fmt.fecha(p.fechaEmision)}"></td>
+                <td th:text="${@fmt.estado(p.metodoPago)}"></td>
+                <td class="num" th:text="${@fmt.soles(p.montoTotal)}"></td>
+                <td><span th:class="${@fmt.clase(p.estado)}" th:text="${@fmt.estado(p.estado)}"></span></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

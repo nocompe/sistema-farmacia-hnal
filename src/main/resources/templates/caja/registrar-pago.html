@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::#contenido})}">
+<head><title>Registrar Comprobante de Pago · Farmacia HNAL</title></head>
+<body>
+<!--
+  CUS-16 Registrar Comprobante de Pago (especificación 3.5.16, prototipo, actividades 4.3.1.8)
+  View "registrarCompPagoView" (secuencia 4.5.16) — componentes RegistrarComprobanteP / RegistrarPago / RegistroCompleto.view (4.6.16)
+  1: ingresarDatosPago() → 1.1 AdministradorController.registrarComprobantePago(datos)
+-->
+<div id="contenido">
+    <div class="tarjeta prototipo">
+        <h2>Registrar Comprobante de Pago <span class="cus">CUS-16</span></h2>
+        <table style="margin-bottom:1rem">
+            <thead><tr><th>Concepto</th><th class="num">Cantidad</th><th class="num">Subtotal</th></tr></thead>
+            <tbody>
+            <tr th:each="det : ${d.detalles}" th:unless="${det.cubiertoSis}">
+                <td th:text="${det.producto.descripcion}"></td>
+                <td class="num" th:text="${det.cantidad}"></td>
+                <td class="num" th:text="${@fmt.soles(det.subtotal)}"></td>
+            </tr>
+            </tbody>
+            <tfoot><tr><td colspan="2">Total a pagar</td><td class="num" th:text="${@fmt.soles(d.montoAPagar)}"></td></tr></tfoot>
+        </table>
+        <form th:action="@{/caja/pagar/{id}(id=${d.id})}" method="post">
+            <div class="campos">
+                <div>
+                    <label>N.º de atención</label>
+                    <input th:value="${comprobante.numeroComprobante + ' · ' + d.receta.paciente.nombreCompleto}" readonly>
+                </div>
+                <div>
+                    <label for="importe">Importe (confirme el monto recibido)</label>
+                    <input id="importe" name="importe" type="number" step="0.01" min="0" required th:placeholder="${d.montoAPagar}">
+                </div>
+                <div>
+                    <label for="metodo">Medio de pago</label>
+                    <select id="metodo" name="metodo" required>
+                        <option value="">Seleccione…</option>
+                        <option th:each="m : ${metodos}" th:value="${m}" th:text="${@fmt.estado(m)}"></option>
+                    </select>
+                </div>
+                <div>
+                    <label for="referencia">Referencia</label>
+                    <input id="referencia" name="referencia" maxlength="40">
+                </div>
+            </div>
+            <div class="pie">
+                <button class="btn verde" type="submit">Registrar pago</button>
+                <a class="btn sec" th:href="@{/caja}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

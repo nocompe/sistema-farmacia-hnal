@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::#contenido})}">
+<head><title>Eliminar Documento · Farmacia HNAL</title></head>
+<body>
+<!--
+  CUS-07 Eliminar Documento (especificación 3.5.7, prototipo, actividades 4.2.1.7)
+  View "EliminarDocView" (secuencia 4.5.7) — componentes EliminarDocumento / SeleccionarDocumento / Eliminar / Advertencia.view (4.6.7)
+  1: ingresarDatosEliminacion() → 1.1 AdministradorController.eliminarDocumento(datosElim)
+-->
+<div id="contenido">
+    <div class="tarjeta prototipo">
+        <h2>Eliminar Documento <span class="cus">CUS-07</span></h2>
+        <div class="msg aviso">
+            La eliminación es lógica: el documento queda <b>anulado</b> y se conserva su registro para trazabilidad.
+            No se eliminan documentos aprobados ni vinculados a un informe de compra.
+        </div>
+        <form th:action="@{/compras/documentos/{id}/eliminar(id=${doc.id})}" method="post"
+              data-confirmar="¿Confirma la eliminación (anulación) del documento?">
+            <div class="campos">
+                <div>
+                    <label>Código del documento</label>
+                    <input th:value="${doc.codigo + ' · ' + doc.areaSolicitante + ' · ' + @fmt.soles(doc.importeTotal)}" readonly>
+                </div>
+                <div>
+                    <label>Estado</label>
+                    <input th:value="${@fmt.estado(doc.estado)}" readonly>
+                </div>
+                <div class="ancho">
+                    <label for="motivo">Motivo de eliminación</label>
+                    <textarea id="motivo" name="motivo" maxlength="300" required></textarea>
+                </div>
+            </div>
+            <div class="pie">
+                <button class="btn rojo" type="submit" th:disabled="${!doc.editable}">Eliminar</button>
+                <a class="btn sec" th:href="@{/compras/documentos/{id}(id=${doc.id})}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::#contenido})}">
+<head><title>Consultar Documento de Costo y Presupuesto · Farmacia HNAL</title></head>
+<body>
+<!--
+  CUS-04 Consultar Documento de Costo y Presupuesto (especificación 3.5.4, prototipo, actividades 4.2.1.4)
+  View "consulDocCostoPresupuestoView" (secuencia 4.5.4)
+  1: IngresarCriteriosConsulta() → 1.1 AdministradorController.consultarDocumento(criterios)
+  Extendido por CUS-05 al CUS-08 (Guardar, Editar, Eliminar y Enviar Documento).
+-->
+<div id="contenido">
+    <div class="tarjeta prototipo">
+        <h2>Consultar Documento de Costo y Presupuesto <span class="cus">CUS-04</span></h2>
+        <form th:action="@{/compras/documentos}" method="get">
+            <div class="campos">
+                <div>
+                    <label for="criterio">N.º documento / Área solicitante</label>
+                    <input id="criterio" name="criterio" th:value="${criterio}" placeholder="DCP-2026-00001">
+                </div>
+                <div>
+                    <label for="estado">Estado</label>
+                    <select id="estado" name="estado">
+                        <option value="">Todos</option>
+                        <option th:each="e : ${estados}" th:value="${e}" th:text="${@fmt.estado(e)}" th:selected="${e == estado}"></option>
+                    </select>
+                </div>
+                <div>
+                    <label for="desde">Fecha desde</label>
+                    <input id="desde" name="desde" type="date" th:value="${desde}">
+                </div>
+                <div>
+                    <label for="hasta">Fecha hasta</label>
+                    <input id="hasta" name="hasta" type="date" th:value="${hasta}">
+                </div>
+            </div>
+            <div class="pie">
+                <button class="btn" type="submit">Consultar</button>
+                <a class="btn sec" th:href="@{/compras/documentos}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="tarjeta">
+        <div class="cabecera" style="margin-bottom:.6rem">
+            <h2>Documentos de costo y presupuesto</h2>
+            <a sec:authorize="hasRole('JEFE_COMPRAS')" class="btn" th:href="@{/compras/documentos/nuevo}">Guardar Documento</a>
+        </div>
+        <div class="tabla-wrap">
+            <table>
+                <thead><tr><th>N.º documento</th><th>Área solicitante</th><th>Fecha</th><th class="num">Partidas</th><th class="num">Costo estimado / Presupuesto</th><th>Estado</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="d : ${documentos}">
+                    <td><b th:text="${d.codigo}">DCP</b></td>
+                    <td th:text="${d.areaSolicitante}"></td>
+                    <td th:text="${@fmt.fecha(d.fecha)}"></td>
+                    <td class="num" th:text="${d.detalles.size()}"></td>
+                    <td class="num" th:text="${@fmt.soles(d.importeTotal)}"></td>
+                    <td><span th:class="${@fmt.clase(d.estado)}" th:text="${@fmt.estado(d.estado)}"></span></td>
+                    <td><a class="btn sec peq" th:href="@{/compras/documentos/{id}(id=${d.id})}">Ver</a></td>
+                </tr>
+                <tr th:if="${documentos == null or #lists.isEmpty(documentos)}"><td colspan="7" class="vacio">No hay coincidencias para los criterios indicados.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

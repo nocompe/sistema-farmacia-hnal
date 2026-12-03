@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Recuperar Contraseña · Farmacia HNAL</title>
+    <link rel="icon" th:href="@{/img/logo.svg}" type="image/svg+xml">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="auth" style="grid-template-columns:1fr">
+    <section class="form">
+        <!--
+          CUS-21 Recuperar Contraseña — paso 3 (código, nueva contraseña y confirmación)
+          3: ingresarCodigoYPass() → 3.1 UsuarioController.validarYRestablecer(codigo, NuevoPass) → 3.1.1 validarCodigoRestablecer()
+        -->
+        <div class="caja" style="max-width:520px">
+            <h2>Recuperar Contraseña <span class="cus">CUS-21</span></h2>
+            <div class="msg error" th:if="${error}" th:text="${error}"></div>
+            <div class="msg info" th:if="${error == null}">
+                Si el correo está registrado y la cuenta está activa, se generó un código de verificación válido por
+                15 minutos.
+            </div>
+            <div class="msg aviso" th:if="${modoDemo and codigoDemo != null}">
+                Modo demostración (sin servidor de correo configurado). Código de verificación:
+                <b th:text="${codigoDemo}">000000</b>
+            </div>
+
+            <form th:action="@{/recuperar/restablecer}" method="post">
+                <div class="campos">
+                    <div>
+                        <label for="correo">Correo electrónico</label>
+                        <input id="correo" name="correo" type="email" th:value="${correo}" readonly>
+                    </div>
+                    <div>
+                        <label for="codigo">Código de verificación</label>
+                        <input id="codigo" name="codigo" inputmode="numeric" maxlength="6" required autofocus>
+                    </div>
+                    <div>
+                        <label for="nueva">Nueva contraseña</label>
+                        <input id="nueva" name="nueva" type="password" minlength="8" required autocomplete="new-password">
+                    </div>
+                    <div>
+                        <label for="confirmacion">Confirmar contraseña</label>
+                        <input id="confirmacion" name="confirmacion" type="password" required autocomplete="new-password">
+                    </div>
+                </div>
+                <div class="ayuda">Mínimo 8 caracteres, con letras y números.</div>
+                <div class="pie">
+                    <button class="btn" type="submit">Restablecer</button>
+                    <a class="btn sec" th:href="@{/login}">Cancelar</a>
+                </div>
+            </form>
+            <form th:action="@{/recuperar}" method="post" style="margin-top:.5rem">
+                <input type="hidden" name="correo" th:value="${correo}">
+                <button class="btn sec peq" type="submit">Solicitar otro código</button>
+            </form>
+        </div>
+    </section>
+</div>
+</body>
+</html>

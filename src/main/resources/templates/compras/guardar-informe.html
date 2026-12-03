@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::#contenido})}">
+<head><title>Guardar Informe de Compra · Farmacia HNAL</title></head>
+<body>
+<!--
+  CUS-03 Guardar Informe de Compra (especificación 3.5.3, prototipo, actividades 4.2.1.3)
+  View "guardarInformeCompraView" (secuencia 4.5.3) — componentes GuardarInforme / CompletarDatos / Guardar / InformeCompra.view (4.6.3)
+  1: ingresarDatosInforme() → 1.1 AdministradorController.guardarInformeCompra(datos)
+-->
+<div id="contenido">
+    <div class="tarjeta prototipo">
+        <h2>Guardar Informe de Compra <span class="cus">CUS-03</span></h2>
+        <div class="msg aviso" th:if="${#lists.isEmpty(documentos)}">
+            No hay documentos de costo y presupuesto aprobados pendientes de informe. Toda compra requiere un documento aprobado (RN-01).
+        </div>
+        <form th:action="@{/compras/informes/nuevo}" th:object="${form}" method="post">
+            <div class="campos">
+                <div>
+                    <label for="numeroInforme">N.º de informe</label>
+                    <input id="numeroInforme" th:field="*{numeroInforme}" maxlength="15" required placeholder="IC-2026-002">
+                    <div class="campo-error" th:errors="*{numeroInforme}"></div>
+                </div>
+                <div>
+                    <label for="proveedor">Proveedor</label>
+                    <input id="proveedor" th:field="*{proveedor}" maxlength="120" required>
+                    <div class="campo-error" th:errors="*{proveedor}"></div>
+                </div>
+                <div>
+                    <label for="fechaCompra">Fecha</label>
+                    <input id="fechaCompra" type="date" th:field="*{fechaCompra}" required>
+                    <div class="campo-error" th:errors="*{fechaCompra}"></div>
+                </div>
+                <div>
+                    <label for="documentoId">Detalle de compra (documento de costo y presupuesto aprobado)</label>
+                    <select id="documentoId" th:field="*{documentoId}" required>
+                        <option value="">Seleccione…</option>
+                        <option th:each="d : ${documentos}" th:value="${d.id}"
+                                th:text="${d.codigo + ' · ' + d.areaSolicitante + ' · ' + @fmt.soles(d.importeTotal)}"></option>
+                    </select>
+                    <div class="campo-error" th:errors="*{documentoId}"></div>
+                </div>
+                <div>
+                    <label for="ordenReferencia">Orden / referencia</label>
+                    <input id="ordenReferencia" th:field="*{ordenReferencia}" maxlength="40" placeholder="OC-2026-0154">
+                </div>
+                <div class="ancho">
+                    <label for="observaciones">Observaciones</label>
+                    <textarea id="observaciones" th:field="*{observaciones}" maxlength="500"></textarea>
+                </div>
+            </div>
+            <div class="pie">
+                <button class="btn" type="submit">Guardar informe</button>
+                <a class="btn sec" th:href="@{/compras/informes}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

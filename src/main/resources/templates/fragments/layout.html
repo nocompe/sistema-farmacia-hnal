@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:fragment="layout(titulo, contenido)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:replace="${titulo}">Farmacia HNAL</title>
+    <link rel="icon" th:href="@{/img/logo.svg}" type="image/svg+xml">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <a class="marca" th:href="@{/}">
+            <div class="logo">+</div>
+            <div><strong>Farmacia HNAL</strong><span>Hospital Nacional Arzobispo Loayza</span></div>
+        </a>
+
+        <nav class="menu">
+            <a th:href="@{/}" data-exacto><span class="ico">⌂</span>Inicio</a>
+
+            <!-- Módulo de Gestión de Productos Farmacéuticos (MS-01) -->
+            <th:block sec:authorize="hasAnyRole('JEFE_FARMACIA')">
+                <div class="grupo">Compras · Informes</div>
+                <a th:href="@{/compras/informes}"><span class="ico">▤</span>Consultar Informe de Compra</a>
+                <a th:href="@{/compras/informes/nuevo}"><span class="ico">＋</span>Guardar Informe de Compra</a>
+            </th:block>
+            <th:block sec:authorize="hasAnyRole('JEFE_COMPRAS','JEFE_FARMACIA')">
+                <div class="grupo">Compras · Costo y presupuesto</div>
+                <a th:href="@{/compras/documentos}"><span class="ico">▤</span>Consultar Documento de Costo y Presupuesto</a>
+            </th:block>
+            <th:block sec:authorize="hasRole('JEFE_COMPRAS')">
+                <a th:href="@{/compras/documentos/nuevo}"><span class="ico">＋</span>Guardar Documento</a>
+            </th:block>
+
+            <!-- Módulo de Dispensación de Productos Farmacéuticos (MS-02) -->
+            <th:block sec:authorize="hasRole('FARMACEUTICO')">
+                <div class="grupo">Dispensación</div>
+                <a th:href="@{/dispensacion/recetas}"><span class="ico">℞</span>Consultar Receta Médica</a>
+                <a th:href="@{/dispensacion/comprobantes}"><span class="ico">▤</span>Comprobantes de Dispensación</a>
+            </th:block>
+            <th:block sec:authorize="hasAnyRole('FARMACEUTICO','JEFE_FARMACIA','JEFE_COMPRAS')">
+                <a th:href="@{/dispensacion/faltantes}"><span class="ico">!</span>Estado de Medicamentos Faltantes</a>
+            </th:block>
+            <th:block sec:authorize="hasRole('CAJA')">
+                <div class="grupo">Caja</div>
+                <a th:href="@{/caja}"><span class="ico">$</span>Registrar Comprobante de Pago</a>
+                <a th:href="@{/caja/comprobantes}"><span class="ico">▤</span>Consultar Comprobantes de Pago</a>
+                <a th:href="@{/caja/reporte}"><span class="ico">▥</span>Reporte Comprobante de Pago</a>
+            </th:block>
+            <th:block sec:authorize="hasRole('PACIENTE')">
+                <div class="grupo">Mis comprobantes</div>
+                <a th:href="@{/paciente/comprobantes}"><span class="ico">▤</span>Comprobantes de Dispensación y Pago</a>
+            </th:block>
+
+            <!-- Módulo de Seguridad (MS-03) -->
+            <th:block sec:authorize="hasRole('ADMIN')">
+                <div class="grupo">Administración</div>
+                <a th:href="@{/admin/usuarios}"><span class="ico">☺</span>Usuarios</a>
+                <a th:href="@{/admin/usuarios/nuevo}"><span class="ico">＋</span>Registrar Usuario</a>
+                <a th:href="@{/admin/recetas/nueva}"><span class="ico">℞</span>Registrar receta (consultorio)</a>
+            </th:block>
+            <div class="grupo">Mi cuenta</div>
+            <a th:href="@{/cuenta/clave}"><span class="ico">✱</span>Cambiar Contraseña</a>
+            <a th:href="@{/salir}"><span class="ico">⏻</span>Cerrar Sesión</a>
+        </nav>
+
+        <div class="perfil" th:if="${usuarioActual != null}">
+            <b th:text="${usuarioActual.nombreCompleto}">Usuario</b>
+            <span class="rol" th:text="${@roles.etiqueta(usuarioActual.rol)}">Rol</span>
+        </div>
+    </aside>
+
+    <main class="contenido">
+        <div class="msg ok" th:if="${ok}" th:text="${ok}" role="status"></div>
+        <div class="msg error" th:if="${error}" th:text="${error}" role="alert"></div>
+        <th:block th:replace="${contenido}"></th:block>
+    </main>
+</div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

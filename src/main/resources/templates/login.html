@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Iniciar Sesión · Farmacia HNAL</title>
+    <link rel="icon" th:href="@{/img/logo.svg}" type="image/svg+xml">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="auth">
+    <section class="lado">
+        <div class="marca" style="border:0;padding:0">
+            <div class="logo">+</div>
+            <div><strong>Farmacia HNAL</strong><span>Hospital Nacional Arzobispo Loayza</span></div>
+        </div>
+        <div>
+            <h1>Sistema de Gestión y Dispensación de Productos Farmacéuticos</h1>
+            <ul>
+                <li>Compras: documentos de costo y presupuesto e informes de compra.</li>
+                <li>Dispensación: recetas médicas, comprobantes de dispensación y de pago.</li>
+                <li>Seguridad: acceso por rol, usuarios y contraseñas.</li>
+            </ul>
+        </div>
+        <small style="color:#c9d9ec">Departamento de Farmacia · Lima, Perú</small>
+    </section>
+
+    <section class="form">
+        <!--
+          CUS-18 Iniciar Sesión (especificación 3.5.18, prototipo, actividades 4.4.1.1)
+          View "IniciarSesionView" (secuencia 4.5.18) — componentes LoginView.html / Login.java (4.6.18)
+          1: ingresarCredenciales() → 1.1 UsuarioController.iniciarSesion() → 1.1.1 ServicioUsuario.validarCredencialesYRol()
+        -->
+        <div class="caja">
+            <h2>Iniciar Sesión <span class="cus">CUS-18</span></h2>
+            <p class="muted">Ingrese con su correo institucional y contraseña.</p>
+
+            <div class="msg error" th:if="${param.error}">Correo o contraseña incorrectos.</div>
+            <div class="msg error" th:if="${param.inactivo}">Su cuenta está inactiva. Comuníquese con el Administrador de Sistema.</div>
+            <div class="msg info" th:if="${param.salida}">La sesión se cerró correctamente.</div>
+            <div class="msg aviso" th:if="${param.expirada}">Su sesión expiró. Vuelva a iniciar sesión.</div>
+            <div class="msg ok" th:if="${ok}" th:text="${ok}"></div>
+
+            <form th:action="@{/login}" method="post">
+                <div class="fila">
+                    <div>
+                        <label for="correo">Correo electrónico</label>
+                        <input id="correo" name="correo" type="email" required autofocus autocomplete="username">
+                    </div>
+                    <div>
+                        <label for="contrasena">Contraseña</label>
+                        <input id="contrasena" name="contrasena" type="password" required autocomplete="current-password">
+                    </div>
+                </div>
+                <div class="pie" style="border:0;padding-top:0">
+                    <button class="btn" type="submit">Iniciar sesión</button>
+                    <button class="btn sec" type="reset">Cancelar</button>
+                </div>
+            </form>
+            <p style="margin-top:1rem"><a th:href="@{/recuperar}">¿Olvidó su contraseña? Recuperar Contraseña</a></p>
+
+            <div class="demo" th:if="${demo}">
+                <b>Usuarios de demostración</b> · contraseña <code th:text="${claveDemo}">Farmacia2026</code>
+                <table>
+                    <tr th:each="u : ${usuariosDemo}">
+                        <td th:text="${u[1]}">Rol</td>
+                        <td><button type="button" th:attr="data-demo=${u[0]},data-clave=${claveDemo}" th:text="${u[0]}">correo</button></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </section>
+</div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

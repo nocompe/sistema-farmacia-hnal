@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::#contenido})}">
+<head><title>Actualizar Comprobante de Dispensación · Farmacia HNAL</title></head>
+<body>
+<!--
+  CUS-11 Actualizar Comprobante de Dispensación (especificación 3.5.11, prototipo, actividades 4.3.1.5)
+  View "actualizarCompView" (secuencia 4.5.11) — componentes ActualizarComprobanteD / ModificarDatos.view / Actualizar / ComprobanteActualizado.view (4.6.11)
+  1: ingresarDatosActualizacion() → 1.1 AdministradorController.actualizarComprobante(datos, motivo)
+-->
+<div id="contenido">
+    <div class="tarjeta prototipo" style="max-width:1000px">
+        <h2>Actualizar Comprobante de Dispensación <span class="cus">CUS-11</span></h2>
+        <div class="msg info" th:if="${pagado}">
+            El pago ya fue registrado: solo pueden corregirse las observaciones. Para cambiar cantidades, Caja debe anular primero el comprobante de pago.
+        </div>
+        <form th:action="@{/dispensacion/comprobantes/{id}/actualizar(id=${c.id})}" method="post">
+            <div class="campos">
+                <div><label>N.º de comprobante</label><input th:value="${c.numeroComprobante + ' · ' + @fmt.estado(c.estado)}" readonly></div>
+                <div><label>Paciente</label><input th:value="${c.dispensacion.receta.paciente.nombreCompleto}" readonly></div>
+            </div>
+            <h3 style="margin-top:1.2rem">Datos por corregir (detalle autorizado)</h3>
+            <table>
+                <thead><tr><th>Medicamento</th><th class="num">Prescrito</th><th class="num">Stock</th><th class="num">Cantidad a entregar</th></tr></thead>
+                <tbody>
+                <tr th:each="d : ${c.dispensacion.receta.detalles}">
+                    <td th:text="${d.producto.descripcion}"></td>
+                    <td class="num" th:text="${d.cantidad}"></td>
+                    <td class="num" th:text="${d.producto.stockActual}"></td>
+                    <td class="num"><input type="number" min="0" th:max="${d.cantidad}" step="1" style="width:90px"
+                                           th:name="|cant_${d.id}|" th:value="${actuales.get(d.id)}" th:readonly="${pagado}"></td>
+                </tr>
+                </tbody>
+            </table>
+            <div class="campos" style="margin-top:1rem">
+                <div>
+                    <label for="observaciones">Observaciones</label>
+                    <input id="observaciones" name="observaciones" maxlength="200" th:value="${c.dispensacion.observaciones}">
+                </div>
+                <div>
+                    <label>Responsable</label>
+                    <input th:value="${usuarioActual.nombreCompleto}" readonly>
+                </div>
+                <div class="ancho">
+                    <label for="motivo">Motivo de corrección</label>
+                    <input id="motivo" name="motivo" maxlength="300" required placeholder="Ej.: el paciente solicitó solo parte del tratamiento">
+                </div>
+            </div>
+            <div class="pie">
+                <button class="btn" type="submit">Guardar cambios</button>
+                <a class="btn sec" th:href="@{/dispensacion/comprobantes/{id}(id=${c.id})}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="tarjeta prototipo" th:unless="${pagado}">
+        <details class="panel">
+            <summary>Anular comprobante de dispensación</summary>
+            <form th:action="@{/dispensacion/comprobantes/{id}/anular(id=${c.id})}" method="post"
+                  data-confirmar="¿Anular el comprobante? La receta volverá a quedar disponible para su atención.">
+                <label for="motivoAnulacion">Motivo de anulación</label>
+                <input id="motivoAnulacion" name="motivo" required maxlength="300">
+                <div class="pie"><button class="btn rojo" type="submit">Anular comprobante</button></div>
+            </form>
+        </details>
+    </div>
+</div>
+</body>
+</html>

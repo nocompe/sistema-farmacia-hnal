@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::#contenido})}">
+<head><title>Usuarios · Farmacia HNAL</title></head>
+<body>
+<!-- Administración de usuarios: acceso a CUS-19 Registrar Usuario y CUS-20 Actualizar Usuario. -->
+<div id="contenido">
+    <div class="cabecera">
+        <div>
+            <h1>Usuarios del sistema</h1>
+            <p class="sub">Cuentas, roles y estado de acceso.</p>
+        </div>
+        <a class="btn" th:href="@{/admin/usuarios/nuevo}">Registrar Usuario</a>
+    </div>
+    <div class="tarjeta">
+        <div class="tabla-wrap">
+            <table>
+                <thead><tr><th>Código</th><th>Nombres y apellidos</th><th>DNI</th><th>Correo</th><th>Rol</th><th>Último acceso</th><th>Estado</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="u : ${usuarios}">
+                    <td th:text="${'USU-' + #numbers.formatInteger(u.id, 4)}"></td>
+                    <td><b th:text="${u.nombreCompleto}"></b></td>
+                    <td th:text="${u.dni}"></td>
+                    <td th:text="${u.correo}"></td>
+                    <td th:text="${@roles.etiqueta(u.rol.nombre)}"></td>
+                    <td th:text="${u.ultimoAcceso != null ? @fmt.fecha(u.ultimoAcceso) : 'Nunca'}"></td>
+                    <td><span th:class="${@fmt.clase(u.estado)}" th:text="${@fmt.estado(u.estado)}"></span></td>
+                    <td><a class="btn sec peq" th:href="@{/admin/usuarios/{id}/editar(id=${u.id})}">Actualizar</a></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

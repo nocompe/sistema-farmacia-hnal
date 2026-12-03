@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::#contenido})}">
+<head><title>Editar Documento · Farmacia HNAL</title></head>
+<body>
+<!--
+  CUS-06 Editar Documento (especificación 3.5.6, prototipo, actividades 4.2.1.6)
+  View "EditarDocView" (secuencia 4.5.6) — componentes Editar / Filtrar / Actualizar / DocumentoActualizado (4.6.6)
+  1: IngresarDatosEdicion → 1.1 AdministradorController.editarDocumento(datos)
+-->
+<div id="contenido">
+    <div class="tarjeta prototipo" style="max-width:1100px">
+        <h2>Editar Documento <span class="cus">CUS-06</span></h2>
+        <div class="msg aviso" th:if="${doc.observacionRevision}">
+            <b>Observación del Jefe de Farmacia:</b> <span th:text="${doc.observacionRevision}"></span>
+        </div>
+        <form th:action="@{/compras/documentos/{id}/editar(id=${doc.id})}" th:object="${form}" method="post">
+            <div class="campos">
+                <div>
+                    <label>Código del documento</label>
+                    <input th:value="${doc.codigo}" readonly>
+                </div>
+                <div>
+                    <label for="areaSolicitante">Área solicitante</label>
+                    <input id="areaSolicitante" th:field="*{areaSolicitante}" maxlength="60" required>
+                    <div class="campo-error" th:errors="*{areaSolicitante}"></div>
+                </div>
+                <div>
+                    <label for="fecha">Fecha</label>
+                    <input id="fecha" type="date" th:field="*{fecha}" required>
+                </div>
+                <div>
+                    <label for="observaciones">Observaciones</label>
+                    <input id="observaciones" th:field="*{observaciones}" maxlength="500">
+                </div>
+            </div>
+            <h3 style="margin-top:1.2rem">Partidas (concepto, nuevo costo y cantidad)</h3>
+            <th:block th:replace="~{compras/partidas :: tabla('Nuevo costo')}"></th:block>
+            <div class="campos" style="margin-top:1rem">
+                <div class="ancho">
+                    <label for="justificacion">Justificación</label>
+                    <input id="justificacion" th:field="*{justificacion}" maxlength="300" required
+                           placeholder="Ej.: actualización de costos según nueva cotización">
+                </div>
+            </div>
+            <div class="pie">
+                <button class="btn" type="submit">Actualizar</button>
+                <a class="btn sec" th:href="@{/compras/documentos/{id}(id=${doc.id})}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

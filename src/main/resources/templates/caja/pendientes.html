@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::#contenido})}">
+<head><title>Atenciones pendientes de pago · Farmacia HNAL</title></head>
+<body>
+<!-- CUS-16 Registrar Comprobante de Pago, paso 3: "Caja revisa la atención" — lista de atenciones con pago pendiente. -->
+<div id="contenido">
+    <div class="cabecera">
+        <div>
+            <h1>Registrar Comprobante de Pago <span class="cus">CUS-16</span></h1>
+            <p class="sub">Seleccione la atención (comprobante de dispensación pendiente) para registrar el pago.</p>
+        </div>
+    </div>
+    <div class="tarjeta">
+        <div class="tabla-wrap">
+            <table>
+                <thead><tr><th>N.º de atención</th><th>Receta</th><th>Paciente</th><th>Generado</th><th class="num">Importe</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="d : ${pendientes}">
+                    <td><b th:text="${'Atención #' + d.id}"></b></td>
+                    <td th:text="${d.receta.codigoReceta}"></td>
+                    <td><span th:text="${d.receta.paciente.nombreCompleto}"></span><br><small th:text="'DNI ' + ${d.receta.paciente.dni}"></small></td>
+                    <td th:text="${@fmt.fecha(d.fechaDispensacion)}"></td>
+                    <td class="num"><b th:text="${@fmt.soles(d.montoAPagar)}"></b></td>
+                    <td><a class="btn peq" th:href="@{/caja/pagar/{id}(id=${d.id})}">Registrar pago</a></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(pendientes)}"><td colspan="6" class="vacio">No hay atenciones pendientes de pago.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

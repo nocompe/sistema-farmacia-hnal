@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::#contenido})}">
+<head><title>Enviar Documento de Costo y Presupuesto · Farmacia HNAL</title></head>
+<body>
+<!--
+  CUS-08 Enviar Documento de Costo y Presupuesto (especificación 3.5.8, prototipo, actividades 4.2.1.8)
+  View "enviarDocCostosyPresView" (secuencia 4.5.8) — componentes ExportarDocumento / Destinatario / Enviar / DocumentoEnviado.view (4.6.8)
+  1: ingresarDatosEnvio() → 1.1 AdministradorController.enviarDocumento(datosEnvio)
+-->
+<div id="contenido">
+    <div class="tarjeta prototipo">
+        <h2>Enviar Documento de Costo y Presupuesto <span class="cus">CUS-08</span></h2>
+        <form th:action="@{/compras/documentos/{id}/enviar(id=${doc.id})}" th:object="${envio}" method="post">
+            <div class="campos">
+                <div>
+                    <label>Documento seleccionado</label>
+                    <input th:value="${doc.codigo + ' · ' + @fmt.soles(doc.importeTotal) + ' · ' + @fmt.estado(doc.estado)}" readonly>
+                </div>
+                <div>
+                    <label for="destinatario">Destinatario</label>
+                    <input id="destinatario" th:field="*{destinatario}" list="destinatarios" maxlength="100" required>
+                    <datalist id="destinatarios">
+                        <option value="Jefe de Departamento de Farmacia"></option>
+                    </datalist>
+                    <div class="campo-error" th:errors="*{destinatario}"></div>
+                </div>
+                <div>
+                    <label for="asunto">Asunto</label>
+                    <input id="asunto" th:field="*{asunto}" maxlength="150" required>
+                    <div class="campo-error" th:errors="*{asunto}"></div>
+                </div>
+                <div>
+                    <label for="observaciones">Mensaje</label>
+                    <textarea id="observaciones" th:field="*{observaciones}" maxlength="500"></textarea>
+                </div>
+            </div>
+            <div class="pie">
+                <button class="btn" type="submit" th:disabled="${!doc.editable}">Enviar</button>
+                <a class="btn sec" th:href="@{/compras/documentos/{id}(id=${doc.id})}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

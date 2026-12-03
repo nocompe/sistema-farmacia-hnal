@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::#contenido})}">
+<head><title>Consultar Informe de Compra · Farmacia HNAL</title></head>
+<body>
+<!--
+  CUS-01 Consultar Informe de Compra (especificación 3.5.1, prototipo, actividades 4.2.1.1)
+  View "ConsulInformeCompraView" (secuencia 4.5.1) — componentes ConsultarInforme / Filtrar / Buscar / InformeCompra.view (4.6.1)
+  1: IngresarCriteriosBusqueda() → 1.1 AdministradorController.consultarInformeCompra(criterios)
+-->
+<div id="contenido">
+    <div class="tarjeta prototipo">
+        <h2>Consultar Informe de Compra <span class="cus">CUS-01</span></h2>
+        <form th:action="@{/compras/informes}" method="get">
+            <div class="campos">
+                <div>
+                    <label for="criterio">N.º de informe / Proveedor</label>
+                    <input id="criterio" name="criterio" th:value="${criterio}" placeholder="IC-2026-001 o nombre del proveedor">
+                </div>
+                <div>
+                    <label for="estado">Estado</label>
+                    <select id="estado" name="estado">
+                        <option value="">Todos</option>
+                        <option th:each="e : ${estados}" th:value="${e}" th:text="${@fmt.estado(e)}" th:selected="${e == estado}"></option>
+                    </select>
+                </div>
+                <div>
+                    <label for="desde">Fecha de compra desde</label>
+                    <input id="desde" name="desde" type="date" th:value="${desde}">
+                </div>
+                <div>
+                    <label for="hasta">Fecha de compra hasta</label>
+                    <input id="hasta" name="hasta" type="date" th:value="${hasta}">
+                </div>
+            </div>
+            <div class="pie">
+                <button class="btn" type="submit">Buscar</button>
+                <a class="btn sec" th:href="@{/compras/informes}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="tarjeta">
+        <div class="cabecera" style="margin-bottom:.6rem">
+            <h2>Informes de compra</h2>
+            <a class="btn" th:href="@{/compras/informes/nuevo}">Guardar Informe de Compra</a>
+        </div>
+        <div class="tabla-wrap">
+            <table>
+                <thead><tr><th>N.º informe</th><th>Documento CyP</th><th>Proveedor</th><th>Fecha de compra</th><th class="num">Importe</th><th>Estado</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="i : ${informes}">
+                    <td><b th:text="${i.numeroInforme}">IC</b></td>
+                    <td th:text="${i.documento.codigo}">DCP</td>
+                    <td th:text="${i.proveedor}">Proveedor</td>
+                    <td th:text="${@fmt.fecha(i.fechaCompra)}">fecha</td>
+                    <td class="num" th:text="${@fmt.soles(i.documento.importeTotal)}">0</td>
+                    <td><span th:class="${@fmt.clase(i.estado)}" th:text="${@fmt.estado(i.estado)}">estado</span></td>
+                    <td><a class="btn sec peq" th:href="@{/compras/informes/{id}(id=${i.id})}">Ver</a></td>
+                </tr>
+                <tr th:if="${informes == null or #lists.isEmpty(informes)}"><td colspan="7" class="vacio">No se encontraron informes con los criterios indicados.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="tarjeta" th:unless="${#lists.isEmpty(pendientes)}">
+        <h2>Documentos de costo y presupuesto aprobados sin informe</h2>
+        <p class="muted">RN-01: toda compra requiere un documento de costo y presupuesto aprobado.</p>
+        <table>
+            <thead><tr><th>Documento</th><th>Área solicitante</th><th>Fecha</th><th class="num">Presupuesto</th><th></th></tr></thead>
+            <tbody>
+            <tr th:each="d : ${pendientes}">
+                <td th:text="${d.codigo}">DCP</td>
+                <td th:text="${d.areaSolicitante}">Área</td>
+                <td th:text="${@fmt.fecha(d.fecha)}">fecha</td>
+                <td class="num" th:text="${@fmt.soles(d.importeTotal)}">0</td>
+                <td><a class="btn peq" th:href="@{/compras/informes/nuevo(documento=${d.id})}">Guardar informe</a></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

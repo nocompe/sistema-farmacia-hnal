@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::#contenido})}">
+<head><title>Generar Comprobante de Dispensación · Farmacia HNAL</title></head>
+<body>
+<!--
+  CUS-09 Generar Comprobante de Dispensación (especificación 3.5.9, prototipo, actividades 4.3.1.1)
+  View "generarComprobanteDispView" (secuencia 4.5.9) — componentes GenerarComprobante / SeleccionarReceta / Generar / ComprobanteGenerado.view (4.6.9)
+  1: seleccionarOpcionGenerarComprobante() → 1.1 AdministradorController.generarComprobante(datosEntrega)
+-->
+<div id="contenido">
+    <div class="tarjeta prototipo" style="max-width:1000px">
+        <h2>Generar Comprobante de Dispensación <span class="cus">CUS-09</span></h2>
+        <form th:action="@{/dispensacion/recetas/{id}/generar(id=${receta.id})}" method="post">
+            <div class="campos">
+                <div>
+                    <label>N.º de receta</label>
+                    <input th:value="${receta.codigoReceta}" readonly>
+                </div>
+                <div>
+                    <label>Paciente</label>
+                    <input th:value="${receta.paciente.nombreCompleto + ' · DNI ' + receta.paciente.dni + ' · ' + @fmt.estado(receta.paciente.tipoSeguro)}" readonly>
+                </div>
+            </div>
+            <h3 style="margin-top:1.2rem">Medicamentos y cantidad a entregar</h3>
+            <div class="tabla-wrap">
+                <table>
+                    <thead><tr><th>Medicamento</th><th>Dosis</th><th class="num">Prescrito</th><th class="num">Stock</th><th>Cobertura</th><th class="num">Cantidad</th></tr></thead>
+                    <tbody>
+                    <tr th:each="d : ${receta.detalles}">
+                        <td th:text="${d.producto.descripcion}"></td>
+                        <td th:text="${d.dosis}"></td>
+                        <td class="num" th:text="${d.cantidad}"></td>
+                        <td class="num"><span th:text="${d.producto.stockActual}"></span>
+                            <span th:if="${d.producto.stockActual < d.cantidad or d.producto.vencido}" th:class="${@fmt.clase(d.producto.estadoStock)}" th:text="${d.producto.estadoStock}"></span></td>
+                        <td><span th:if="${receta.paciente.aseguradoSis and d.producto.cubiertoSis}" class="badge b-sis">SIS</span>
+                            <span th:unless="${receta.paciente.aseguradoSis and d.producto.cubiertoSis}" th:text="${@fmt.soles(d.producto.precioUnitario)} + ' c/u'"></span></td>
+                        <td class="num"><input type="number" min="0" th:max="${d.cantidad}" step="1" style="width:90px"
+                                               th:name="|cant_${d.id}|"
+                                               th:value="${d.producto.vencido ? 0 : (d.producto.stockActual < d.cantidad ? d.producto.stockActual : d.cantidad)}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="campos" style="margin-top:1rem">
+                <div>
+                    <label>Fecha de entrega</label>
+                    <input th:value="${@fmt.fecha(hoy)}" readonly>
+                </div>
+                <div>
+                    <label for="observaciones">Observaciones</label>
+                    <input id="observaciones" name="observaciones" maxlength="200" placeholder="Ej.: entrega parcial por falta de stock">
+                </div>
+            </div>
+            <p class="ayuda">Si el paciente no está asegurado al SIS o el medicamento no tiene cobertura, el comprobante queda pendiente de pago en Caja (RN-06).</p>
+            <div class="pie">
+                <button class="btn" type="submit">Generar</button>
+                <a class="btn sec" th:href="@{/dispensacion/recetas/{id}(id=${receta.id})}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

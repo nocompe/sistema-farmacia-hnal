@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::#contenido})}">
+<head><title>Documento de Costo y Presupuesto · Farmacia HNAL</title></head>
+<body>
+<!-- CUS-04 paso 4: "el sistema muestra el detalle de costos, presupuesto y su estado".
+     Desde aquí se extiende a CUS-06 Editar, CUS-07 Eliminar y CUS-08 Enviar; el Jefe de Farmacia revisa (CUN-01). -->
+<div id="contenido">
+    <div class="cabecera">
+        <div>
+            <div class="migas"><a th:href="@{/compras/documentos}">Consultar Documento de Costo y Presupuesto</a> › Detalle</div>
+            <h1>Documento <span th:text="${doc.codigo}">DCP</span>
+                <span th:class="${@fmt.clase(doc.estado)}" th:text="${@fmt.estado(doc.estado)}">estado</span></h1>
+        </div>
+        <div class="acciones no-print" sec:authorize="hasRole('JEFE_COMPRAS')" th:if="${doc.editable}">
+            <a class="btn sec" th:href="@{/compras/documentos/{id}/editar(id=${doc.id})}">Editar Documento</a>
+            <a class="btn" th:href="@{/compras/documentos/{id}/enviar(id=${doc.id})}">Enviar Documento</a>
+            <a class="btn rojo" th:href="@{/compras/documentos/{id}/eliminar(id=${doc.id})}">Eliminar Documento</a>
+        </div>
+    </div>
+
+    <div class="msg aviso" th:if="${doc.estado.name() == 'RECHAZADO'}">
+        <b>Documento observado (RN-03):</b> <span th:text="${doc.observacionRevision}"></span> — corríjalo y vuelva a enviarlo.
+    </div>
+    <div class="msg error" th:if="${doc.estado.name() == 'ANULADO'}">
+        <b>Documento anulado.</b> Motivo: <span th:text="${doc.motivoAnulacion}"></span>
+    </div>
+
+    <div class="tarjeta">
+        <dl class="datos">
+            <div><dt>Código</dt><dd th:text="${doc.codigo}"></dd></div>
+            <div><dt>Área solicitante</dt><dd th:text="${doc.areaSolicitante}"></dd></div>
+            <div><dt>Fecha</dt><dd th:text="${@fmt.fecha(doc.fecha)}"></dd></div>
+            <div><dt>Elaborado por</dt><dd th:text="${doc.usuario.nombreCompleto}"></dd></div>
+            <div><dt>Presupuesto total</dt><dd class="total-doc" th:text="${@fmt.soles(doc.importeTotal)}"></dd></div>
+            <div th:if="${doc.fechaEnvio}"><dt>Enviado a</dt><dd th:text="${doc.destinatario + ' · ' + @fmt.fecha(doc.fechaEnvio)}"></dd></div>
+            <div th:if="${doc.asunto}"><dt>Asunto</dt><dd th:text="${doc.asunto}"></dd></div>
+            <div th:if="${doc.justificacionCambio}"><dt>Última modificación</dt><dd th:text="${doc.justificacionCambio + ' · ' + @fmt.fecha(doc.fechaModificacion)}"></dd></div>
+            <div th:if="${doc.observacionRevision != null and doc.estado.name() == 'APROBADO'}"><dt>Comentario de aprobación</dt><dd th:text="${doc.observacionRevision}"></dd></div>
+        </dl>
+        <p th:if="${doc.observaciones}" style="margin-top:1rem"><b>Observaciones:</b> <span th:text="${doc.observaciones}"></span></p>
+    </div>
+
+    <div class="tarjeta">
+        <h2>Detalle de costos</h2>
+        <div class="tabla-wrap">
+            <table>
+                <thead><tr><th>Producto</th><th>Concepto / partida</th><th class="num">Cantidad</th><th class="num">Costo unitario</th><th class="num">Subtotal</th></tr></thead>
+                <tbody>
+                <tr th:each="det : ${doc.detalles}">
+                    <td th:text="${det.producto.descripcion}"></td>
+                    <td th:text="${det.concepto}"></td>
+                    <td class="num" th:text="${det.cantidad}"></td>
+                    <td class="num" th:text="${@fmt.soles(det.costoUnitario)}"></td>
+                    <td class="num" th:text="${@fmt.soles(det.subtotal)}"></td>
+                </tr>
+                </tbody>
+                <tfoot><tr><td colspan="4">Total presupuestado</td><td class="num" th:text="${@fmt.soles(doc.importeTotal)}"></td></tr></tfoot>
+            </table>
+        </div>
+    </div>
+
+    <!-- Revisión del Jefe de Departamento de Farmacia (CUN-01 pasos 2-3, FA-1) -->
+    <div class="tarjeta no-print" sec:authorize="hasRole('JEFE_FARMACIA')" th:if="${doc.estado.name() == 'ENVIADO'}">
+        <h2>Revisión del documento</h2>
+        <form th:action="@{/compras/documentos/{id}/revisar(id=${doc.id})}" method="post">
+            <label for="observacion">Observación (obligatoria para observar el documento)</label>
+            <textarea id="observacion" name="observacion" maxlength="500"></textarea>
+            <div class="pie">
+                <button class="btn verde" type="submit" name="aprobar" value="true">Aprobar</button>
+                <button class="btn rojo" type="submit" name="aprobar" value="false">Observar y devolver</button>
+            </div>
+        </form>
+    </div>
+    <div class="acciones no-print" sec:authorize="hasRole('JEFE_FARMACIA')" th:if="${doc.estado.name() == 'APROBADO'}">
+        <a class="btn" th:href="@{/compras/informes/nuevo(documento=${doc.id})}">Guardar Informe de Compra para este documento</a>
+    </div>
+</div>
+</body>
+</html>
