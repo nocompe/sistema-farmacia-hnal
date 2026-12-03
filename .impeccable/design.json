@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T00:00:00Z",
+  "title": "Design System: Farmacia HNAL",
+  "extensions": {
+    "colorMeta": {
+      "cobalto": { "role": "primary", "displayName": "Cobalto vidriado", "canonical": "#1E3A8A", "tonalRamp": ["#0E1C45", "#172E6E", "#1E3A8A", "#3A57A6", "#6F87C4", "#9DB0DA", "#DCE4F5", "#F3F6FC"] },
+      "cobalto-700": { "role": "primary", "displayName": "Cobalto profundo", "canonical": "#172E6E" },
+      "cobalto-100": { "role": "primary", "displayName": "Velo cobalto", "canonical": "#E6ECF8" },
+      "cobalto-50": { "role": "primary", "displayName": "Velo cobalto claro", "canonical": "#F3F6FC" },
+      "azulejo": { "role": "primary", "displayName": "Azulejo", "canonical": "#DCE4F5" },
+      "azulejo-borde": { "role": "primary", "displayName": "Junta de azulejo", "canonical": "#9DB0DA" },
+      "ocre": { "role": "secondary", "displayName": "Ocre de filete", "canonical": "#C98A1B", "tonalRamp": ["#4A3105", "#6B470A", "#7F550B", "#A6700F", "#C98A1B", "#E8CF9B", "#F5E6C4", "#FBF3E2"] },
+      "ocre-texto": { "role": "secondary", "displayName": "Ocre legible", "canonical": "#7F550B" },
+      "ocre-100": { "role": "secondary", "displayName": "Velo ocre", "canonical": "#FBF3E2" },
+      "rojo": { "role": "tertiary", "displayName": "Rojo de observación", "canonical": "#B42318", "tonalRamp": ["#4A0E09", "#8A1C12", "#B42318", "#D2493D", "#E68A80", "#EBB9B3", "#F6D9D5", "#FBEAE8"] },
+      "rojo-100": { "role": "tertiary", "displayName": "Velo rojo", "canonical": "#FBEAE8" },
+      "caoba": { "role": "neutral", "displayName": "Caoba de balcón", "canonical": "#2A1C14", "tonalRamp": ["#1A110C", "#2A1C14", "#3A2A20", "#4A3528", "#6B5140", "#8A6F5C", "#C9B8A6", "#E9DFD3"] },
+      "caoba-2": { "role": "neutral", "displayName": "Caoba encendida", "canonical": "#3A2A20" },
+      "caoba-filete": { "role": "neutral", "displayName": "Filete de caoba", "canonical": "#4A3528" },
+      "caoba-texto": { "role": "neutral", "displayName": "Texto sobre caoba", "canonical": "#E9DFD3" },
+      "caoba-tenue": { "role": "neutral", "displayName": "Texto tenue sobre caoba", "canonical": "#C9B8A6" },
+      "cal": { "role": "neutral", "displayName": "Muro de cal", "canonical": "#F2F3EF", "tonalRamp": ["#5E4E42", "#8E857B", "#BDB6A8", "#D9D6CC", "#E8E5DD", "#F2F3EF", "#F7F7F4", "#FFFFFF"] },
+      "cal-2": { "role": "neutral", "displayName": "Cal clara", "canonical": "#F7F7F4" },
+      "blanco": { "role": "neutral", "displayName": "Blanco", "canonical": "#FFFFFF" },
+      "campo-fondo": { "role": "neutral", "displayName": "Fondo de campo", "canonical": "#FCFCFA" },
+      "texto": { "role": "neutral", "displayName": "Tinta caoba", "canonical": "#2A1C14" },
+      "texto-2": { "role": "neutral", "displayName": "Tinta tenue", "canonical": "#5E4E42" },
+      "filete": { "role": "neutral", "displayName": "Filete", "canonical": "#D9D6CC" },
+      "filete-suave": { "role": "neutral", "displayName": "Filete suave", "canonical": "#E8E5DD" },
+      "campo": { "role": "neutral", "displayName": "Borde de campo", "canonical": "#BDB6A8" }
+    },
+    "typographyMeta": {
+      "titulo": { "displayName": "Título", "purpose": "Título del CUS en la cabecera del prototipo, títulos de página y cifras de la bandeja." },
+      "seccion": { "displayName": "Sección", "purpose": "Títulos de panel (h2) y total de documento." },
+      "cuerpo": { "displayName": "Cuerpo", "purpose": "Texto, celdas, ítems del riel y botones (estos en 700)." },
+      "rotulo": { "displayName": "Rótulo", "purpose": "Etiquetas de campo, cabeceras de tabla, términos de datos; versalitas espaciadas." },
+      "codigo": { "displayName": "Código", "purpose": "Losetas, insignias CUS, números del riel y códigos; JetBrains Mono." }
+    },
+    "shadows": [],
+    "focus": [
+      { "name": "anillo-ocre", "value": "outline: 2px solid #C98A1B; outline-offset: 2px", "purpose": "Foco visible de todo elemento interactivo; en campos el desplazamiento es 1px y el borde pasa a cobalto." }
+    ],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(.16, 1, .3, 1)", "purpose": "Curva única de todas las transiciones de estado." },
+      { "name": "estado", "value": "150ms", "purpose": "Hover de botones, filas, campos e ítems del riel." },
+      { "name": "encendido-loseta", "value": "350ms", "purpose": "Encendido de la loseta actual tras la primera pintura." },
+      { "name": "reducido", "value": "0s", "purpose": "Con prefers-reduced-motion todas las transiciones se anulan." }
+    ],
+    "breakpoints": [
+      { "name": "riel-arriba", "value": "960px" },
+      { "name": "campos-una-columna", "value": "700px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "La acción <Acción> del prototipo, a la derecha del pie.",
+      "html": "<button class=\"ds-btn\">Consultar</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.5rem; padding: .5rem 1.15rem; font: 700 .9375rem/1.2 var(--sans, 'Public Sans', sans-serif); color: #fff; background: var(--cobalto, #1E3A8A); border: 1px solid var(--cobalto, #1E3A8A); border-radius: 0; cursor: pointer; transition: background-color .15s cubic-bezier(.16,1,.3,1), border-color .15s cubic-bezier(.16,1,.3,1); } .ds-btn:hover { background: var(--cobalto-700, #172E6E); border-color: var(--cobalto-700, #172E6E); } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid var(--ocre, #C98A1B); outline-offset: 2px; }"
+    },
+    {
+      "name": "Botón secundario",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Siempre «Cancelar»: contorno cobalto sobre blanco.",
+      "html": "<button class=\"ds-btn-sec\">Cancelar</button>",
+      "css": ".ds-btn-sec { display: inline-flex; align-items: center; justify-content: center; min-height: 2.5rem; padding: .5rem 1.15rem; font: 700 .9375rem/1.2 var(--sans, 'Public Sans', sans-serif); color: var(--cobalto, #1E3A8A); background: #fff; border: 1px solid var(--cobalto, #1E3A8A); border-radius: 0; cursor: pointer; transition: background-color .15s cubic-bezier(.16,1,.3,1); } .ds-btn-sec:hover { background: var(--cobalto-100, #E6ECF8); color: var(--cobalto-700, #172E6E); } .ds-btn-sec:focus-visible { outline: 2px solid var(--ocre, #C98A1B); outline-offset: 2px; }"
+    },
+    {
+      "name": "Botón destructivo",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Anular, observar o eliminar: contorno rojo.",
+      "html": "<button class=\"ds-btn-rojo\">Anular</button>",
+      "css": ".ds-btn-rojo { display: inline-flex; align-items: center; min-height: 2.5rem; padding: .5rem 1.15rem; font: 700 .9375rem/1.2 var(--sans, 'Public Sans', sans-serif); color: var(--rojo, #B42318); background: #fff; border: 1px solid var(--rojo, #B42318); border-radius: 0; cursor: pointer; transition: background-color .15s cubic-bezier(.16,1,.3,1); } .ds-btn-rojo:hover { background: var(--rojo-100, #FBEAE8); } .ds-btn-rojo:focus-visible { outline: 2px solid var(--ocre, #C98A1B); outline-offset: 2px; }"
+    },
+    {
+      "name": "Campo con rótulo",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Etiqueta en versalitas sobre un campo recto; foco ocre y borde cobalto.",
+      "html": "<div><label class=\"ds-label\" for=\"ds-codigo\">Código de receta</label><input class=\"ds-input\" id=\"ds-codigo\" placeholder=\"R2026-00001\"></div>",
+      "css": ".ds-label { display: block; font: 700 .75rem/1.3 var(--sans, 'Public Sans', sans-serif); letter-spacing: .06em; text-transform: uppercase; color: var(--texto-2, #5E4E42); margin-bottom: .35rem; } .ds-input { width: 100%; box-sizing: border-box; font: 400 .9375rem/1.5 var(--sans, 'Public Sans', sans-serif); color: var(--texto, #2A1C14); background: #FCFCFA; border: 1px solid var(--campo, #BDB6A8); border-radius: 0; padding: .55rem .75rem; min-height: 2.5rem; caret-color: var(--cobalto, #1E3A8A); transition: border-color .15s cubic-bezier(.16,1,.3,1), background-color .15s cubic-bezier(.16,1,.3,1); } .ds-input::placeholder { color: #7A6F66; } .ds-input:hover { border-color: #9C9384; } .ds-input:focus { outline: 2px solid var(--ocre, #C98A1B); outline-offset: 1px; border-color: var(--cobalto, #1E3A8A); background: #fff; }"
+    },
+    {
+      "name": "Riel de caoba",
+      "kind": "nav",
+      "refersTo": "riel",
+      "description": "Navegación lateral: grupos ocre, ítems con su número de CUS, activo en cobalto.",
+      "html": "<nav class=\"ds-riel\"><div class=\"ds-grupo\">Dispensación</div><a class=\"ds-item ds-activo\" href=\"#\"><span class=\"ds-ico\">14</span>Consultar Receta Médica</a><a class=\"ds-item\" href=\"#\"><span class=\"ds-ico\">13</span>Comprobantes de Dispensación</a></nav>",
+      "css": ".ds-riel { width: 248px; background: var(--caoba, #2A1C14); padding: .5rem 0 1rem; font-family: var(--sans, 'Public Sans', sans-serif); } .ds-grupo { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ocre, #C98A1B); padding: 1.1rem 1rem .4rem; } .ds-item { display: flex; align-items: center; gap: .6rem; padding: .5rem 1rem; color: var(--caoba-texto, #E9DFD3); font-size: .9375rem; line-height: 1.3; text-decoration: none; transition: background-color .15s cubic-bezier(.16,1,.3,1); } .ds-item:hover { background: var(--caoba-2, #3A2A20); color: #fff; } .ds-item:focus-visible { outline: 2px solid var(--ocre, #C98A1B); outline-offset: -2px; } .ds-ico { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border: 1px solid #6B5140; font: 600 .75rem/1 var(--mono, 'JetBrains Mono', monospace); color: var(--caoba-tenue, #C9B8A6); } .ds-activo { background: var(--cobalto, #1E3A8A); color: #fff; } .ds-activo .ds-ico { background: #fff; border-color: #fff; color: var(--cobalto, #1E3A8A); }"
+    },
+    {
+      "name": "Zócalo de CUS",
+      "kind": "custom",
+      "refersTo": "loseta",
+      "description": "Componente característico: una loseta por CUS; las del rol enlazan, las ajenas se atenúan, la actual se enciende en cobalto con filete ocre.",
+      "html": "<div class=\"ds-zocalo\"><span class=\"ds-mod\">Dispensación</span><ol class=\"ds-losetas\"><li><a class=\"ds-loseta\" href=\"#\">13</a></li><li><a class=\"ds-loseta ds-actual\" href=\"#\">14</a></li><li><span class=\"ds-loseta ds-ajena\">15</span></li></ol><p class=\"ds-traza\"><b>CUS-14</b> · Especificación 3.5.14 · Secuencia 4.5.14 · Componentes 4.6.14</p></div>",
+      "css": ".ds-zocalo { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.5rem; padding: .8rem 2rem; background: #fff; border-bottom: 1px solid var(--filete, #D9D6CC); font-family: var(--sans, 'Public Sans', sans-serif); } .ds-mod { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--texto-2, #5E4E42); } .ds-losetas { display: flex; gap: 3px; list-style: none; margin: 0; padding: 0; } .ds-loseta { width: 28px; height: 28px; display: grid; place-items: center; font: 600 .75rem/1 var(--mono, 'JetBrains Mono', monospace); color: var(--cobalto, #1E3A8A); text-decoration: none; border: 1px solid #9DB0DA; background: linear-gradient(45deg, transparent 46%, #DCE4F5 46% 54%, transparent 54%), linear-gradient(-45deg, transparent 46%, #DCE4F5 46% 54%, transparent 54%), #fff; outline: 2px solid transparent; outline-offset: 1px; transition: background-color .35s cubic-bezier(.16,1,.3,1), color .35s cubic-bezier(.16,1,.3,1), border-color .35s cubic-bezier(.16,1,.3,1), outline-color .35s cubic-bezier(.16,1,.3,1); } a.ds-loseta:hover { background: #E6ECF8; border-color: #1E3A8A; color: #172E6E; } a.ds-loseta:focus-visible { outline-color: #C98A1B; } .ds-ajena { color: #77706A; border-color: #D9D6CC; background: linear-gradient(45deg, transparent 46%, #ECEAE4 46% 54%, transparent 54%), linear-gradient(-45deg, transparent 46%, #ECEAE4 46% 54%, transparent 54%), #F7F7F4; } .ds-actual { background: #1E3A8A; border-color: #1E3A8A; color: #fff; outline-color: #C98A1B; } .ds-traza { margin: 0 0 0 auto; font-size: .9375rem; color: #2A1C14; } .ds-traza b { color: #1E3A8A; font-family: var(--mono, 'JetBrains Mono', monospace); font-weight: 600; }"
+    },
+    {
+      "name": "Insignia CUS y estados",
+      "kind": "chip",
+      "refersTo": "insignia-cus",
+      "description": "Código CUS con contorno cobalto y estados con marcador cuadrado: lleno, medio, hueco, tachado.",
+      "html": "<span class=\"ds-cus\">CUS-14</span> <span class=\"ds-badge ds-lleno\">Atendida</span> <span class=\"ds-badge ds-medio\">Validada</span> <span class=\"ds-badge ds-hueco\">Emitida</span> <span class=\"ds-badge ds-tachado\">Anulada</span>",
+      "css": ".ds-cus { display: inline-block; padding: .15rem .45rem; font: 600 .75rem/1.2 var(--mono, 'JetBrains Mono', monospace); letter-spacing: .02em; color: #1E3A8A; background: #fff; border: 1px solid #1E3A8A; } .ds-badge { display: inline-flex; align-items: center; gap: .45rem; font: 600 .75rem/1.3 var(--sans, 'Public Sans', sans-serif); white-space: nowrap; } .ds-badge::before { content: ''; width: 10px; height: 10px; border: 1.5px solid currentColor; } .ds-lleno, .ds-medio { color: #1E3A8A; } .ds-lleno::before { background: currentColor; } .ds-medio::before { background: linear-gradient(90deg, currentColor 50%, transparent 50%); } .ds-hueco { color: #7F550B; } .ds-tachado { color: #B42318; text-decoration: line-through; text-decoration-thickness: 1.5px; } .ds-tachado::before { background: linear-gradient(45deg, transparent 42%, currentColor 42% 58%, transparent 58%); }"
+    },
+    {
+      "name": "Panel del prototipo",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Panel plano recto: cabecera con título y CUS, campos, pie en cal clara con la acción a la derecha.",
+      "html": "<section class=\"ds-panel\"><header class=\"ds-cab\"><h2>Consultar Receta Médica <span class=\"ds-cus2\">CUS-14</span></h2></header><div class=\"ds-pie\"><button class=\"ds-p-btn\">Consultar</button></div></section>",
+      "css": ".ds-panel { background: #fff; border: 1px solid #D9D6CC; padding: 1.25rem 1.625rem; font-family: var(--sans, 'Public Sans', sans-serif); color: #2A1C14; } .ds-cab { margin: -1.25rem -1.625rem 1.25rem; padding: 1.15rem 1.625rem 1rem; border-bottom: 1px solid #D9D6CC; } .ds-cab h2 { margin: 0; font-size: 1.625rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; } .ds-cus2 { font: 600 .75rem/1.2 var(--mono, 'JetBrains Mono', monospace); color: #1E3A8A; border: 1px solid #1E3A8A; padding: .15rem .45rem; vertical-align: .2em; margin-left: .5rem; } .ds-pie { display: flex; justify-content: flex-end; margin: 1.5rem -1.625rem -1.25rem; padding: .9rem 1.625rem; background: #F7F7F4; border-top: 1px solid #D9D6CC; } .ds-p-btn { min-height: 2.5rem; padding: .5rem 1.15rem; font: 700 .9375rem/1.2 inherit; color: #fff; background: #1E3A8A; border: 1px solid #1E3A8A; border-radius: 0; cursor: pointer; } .ds-p-btn:hover { background: #172E6E; } .ds-p-btn:focus-visible { outline: 2px solid #C98A1B; outline-offset: 2px; }"
+    },
+    {
+      "name": "Bandeja de trabajo",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Inicio en filas, no tarjetas: cifra, tarea, código CUS y acción.",
+      "html": "<ul class=\"ds-bandeja\"><li class=\"ds-aviso\"><a href=\"#\"><span class=\"ds-n\">3</span><span class=\"ds-que\">Recetas por validar<small>Llegadas del consultorio</small></span><span class=\"ds-cod\">CUS-14</span><span class=\"ds-ir\">Consultar</span></a></li><li><a href=\"#\"><span class=\"ds-n\">2</span><span class=\"ds-que\">Recetas validadas por atender</span><span class=\"ds-cod\">CUS-09</span><span class=\"ds-ir\">Atender</span></a></li></ul>",
+      "css": ".ds-bandeja { list-style: none; margin: 0; padding: 0; background: #fff; border: 1px solid #D9D6CC; font-family: var(--sans, 'Public Sans', sans-serif); } .ds-bandeja li + li { border-top: 1px solid #E8E5DD; } .ds-bandeja a { display: grid; grid-template-columns: 4.5rem 1fr auto auto; align-items: center; gap: 1rem; padding: .85rem 1.25rem; color: #2A1C14; text-decoration: none; transition: background-color .15s cubic-bezier(.16,1,.3,1); } .ds-bandeja a:hover { background: #F3F6FC; } .ds-bandeja a:focus-visible { outline: 2px solid #C98A1B; outline-offset: -2px; } .ds-n { font: 700 1.625rem/1 inherit; font-variant-numeric: tabular-nums; color: #1E3A8A; } .ds-aviso .ds-n { color: #7F550B; } .ds-que { font-weight: 600; } .ds-que small { display: block; font-weight: 400; color: #5E4E42; } .ds-cod { font: 600 .75rem/1.2 var(--mono, 'JetBrains Mono', monospace); color: #5E4E42; padding: .15rem .45rem; border: 1px solid #D9D6CC; } .ds-ir { font-size: .75rem; font-weight: 700; color: #1E3A8A; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "El Zócalo del Loayza",
+    "overview": "El sistema se lee como el zócalo de azulejos del edificio del Hospital Loayza: veintitrés losetas, una por caso de uso (CUS) del documento de arquitectura, y la pantalla en curso es la loseta encendida. Todo lo demás es arquitectura de ese mismo edificio: el muro de cal como fondo, el riel de caoba de balcón como navegación, el cobalto vidriado del azulejo como color de acción y de selección, y el ocre como filete de foco. La interfaz no decora; señala dónde está el usuario dentro del documento (CUS, especificación 3.5.x, secuencia 4.5.x, componentes 4.6.x) y qué puede hacer.\n\nLa densidad es de herramienta de trabajo: paneles planos con filetes de 1px, tablas con cabeceras en versalitas espaciadas, formularios en grilla de dos columnas y un pie de acciones. La jerarquía se construye con peso y caja, no con tamaño: solo cuatro tamaños de texto. Las esquinas son siempre rectas, como el borde de una loseta.\n\nSe rechaza explícitamente el panel clínico genérico blanco y azul con tarjetas redondeadas, sombras suaves y pastillas de colores pastel.",
+    "keyCharacteristics": [
+      "Zócalo de 23 losetas como mapa de trazabilidad navegable, presente en todas las pantallas y en el inicio de sesión.",
+      "Riel lateral de caoba (248px) con grupos en ocre e ítems numerados por su CUS.",
+      "Esquinas rectas en todo; un solo grosor de filete (1px).",
+      "Cuatro tamaños de texto (12, 15, 19 y 26px); jerarquía por peso (400 a 800) y por versalitas.",
+      "Estados con un vocabulario de marcador: lleno = hecho, medio = en curso, hueco = pendiente, tachado = anulado.",
+      "Filas vivas: al volver a una lista, la fila del último registro abierto queda marcada."
+    ],
+    "rules": [
+      { "name": "The Un Solo Esmalte Rule", "body": "El cobalto es el único color de acción y de selección. Ningún otro color se usa para botones primarios, ítems activos o enlaces.", "section": "colors" },
+      { "name": "The Ocre Es Filete Rule", "body": "El ocre marca foco, la loseta actual, rótulos de grupo del riel y el aviso de stock; nunca rellena superficies grandes ni botones.", "section": "colors" },
+      { "name": "The Rojo Solo Observa Rule", "body": "El rojo aparece solo en estados negativos (observado, rechazado, anulado, agotado, vencido), errores y acciones destructivas.", "section": "colors" },
+      { "name": "The Cuatro Tamaños Rule", "body": "Solo existen 12, 15, 19 y 26px. La jerarquía se gana con peso, versalitas y color, no con un quinto tamaño.", "section": "typography" },
+      { "name": "The Código Es Mono Rule", "body": "Todo identificador que proviene del documento o de la base (CUS-xx, R2026-00001, número de comprobante) se escribe en JetBrains Mono; el texto corrido nunca.", "section": "typography" },
+      { "name": "The Muro Plano Rule", "body": "Ninguna superficie se levanta del muro. Si algo necesita destacar, cambia de tono o de borde, no gana sombra.", "section": "elevation" },
+      { "name": "The Esquina De Loseta Rule", "body": "Ningún elemento lleva border-radius. Un borde redondeado rompe el azulejo.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do marcar cada pantalla con su insignia CUS junto al título, para que el zócalo encienda la loseta y escriba la traza.",
+      "Do usar cobalto para la única acción principal y el contorno cobalto para \"Cancelar\", con la acción a la derecha del pie.",
+      "Do mantener toda esquina en 0 y todo borde en 1px de filete.",
+      "Do expresar los estados con el marcador cuadrado (lleno, medio, hueco, tachado) además del color.",
+      "Do escribir los códigos (CUS, recetas, comprobantes) en JetBrains Mono y las cifras con números tabulares.",
+      "Do usar el anillo de foco ocre de 2px en todo elemento interactivo."
+    ],
+    "donts": [
+      "Don't usar tarjetas redondeadas, sombras suaves ni pastillas pastel: es el panel clínico genérico que este sistema rechaza.",
+      "Don't agregar un quinto tamaño de texto; la jerarquía va por peso y versalitas.",
+      "Don't usar el ocre como relleno de botones o superficies, ni el rojo fuera de estados negativos, errores y acciones destructivas.",
+      "Don't convertir el inicio en una grilla de tarjetas KPI; es una bandeja de filas.",
+      "Don't imitar logos oficiales del HNAL ni del MINSA."
+    ]
+  }
+}

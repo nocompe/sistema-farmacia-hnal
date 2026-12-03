@@ -7,76 +7,100 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title th:replace="${titulo}">Farmacia HNAL</title>
     <link rel="icon" th:href="@{/img/logo.svg}" type="image/svg+xml">
+    <link rel="preload" th:href="@{/fonts/public-sans.woff2}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
-<body>
+<body th:with="rol=${usuarioActual != null ? usuarioActual.rol : null}">
+<a class="saltar" href="#principal">Saltar al contenido</a>
 <div class="app">
-    <aside class="sidebar">
+    <aside class="riel">
         <a class="marca" th:href="@{/}">
-            <div class="logo">+</div>
-            <div><strong>Farmacia HNAL</strong><span>Hospital Nacional Arzobispo Loayza</span></div>
+            <img src="/img/logo.svg" th:src="@{/img/logo.svg}" alt="" width="36" height="36">
+            <span><strong>Farmacia HNAL</strong><small>Hospital Nacional Arzobispo Loayza</small></span>
         </a>
 
-        <nav class="menu">
-            <a th:href="@{/}" data-exacto><span class="ico">⌂</span>Inicio</a>
+        <nav class="menu" aria-label="Menú principal">
+            <a th:href="@{/}" data-exacto><span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z" fill="currentColor"/></svg></span>Inicio</a>
 
             <!-- Módulo de Gestión de Productos Farmacéuticos (MS-01) -->
-            <th:block sec:authorize="hasAnyRole('JEFE_FARMACIA')">
-                <div class="grupo">Compras · Informes</div>
-                <a th:href="@{/compras/informes}"><span class="ico">▤</span>Consultar Informe de Compra</a>
-                <a th:href="@{/compras/informes/nuevo}"><span class="ico">＋</span>Guardar Informe de Compra</a>
+            <th:block sec:authorize="hasAnyRole('JEFE_COMPRAS','JEFE_FARMACIA')">
+                <div class="grupo">Compras</div>
+            </th:block>
+            <th:block sec:authorize="hasRole('JEFE_FARMACIA')">
+                <a th:href="@{/compras/informes}"><span class="ico" aria-hidden="true">01</span>Consultar Informe de Compra</a>
+                <a th:href="@{/compras/informes/nuevo}"><span class="ico" aria-hidden="true">03</span>Guardar Informe de Compra</a>
             </th:block>
             <th:block sec:authorize="hasAnyRole('JEFE_COMPRAS','JEFE_FARMACIA')">
-                <div class="grupo">Compras · Costo y presupuesto</div>
-                <a th:href="@{/compras/documentos}"><span class="ico">▤</span>Consultar Documento de Costo y Presupuesto</a>
+                <a th:href="@{/compras/documentos}"><span class="ico" aria-hidden="true">04</span>Consultar Documento de Costo y Presupuesto</a>
             </th:block>
             <th:block sec:authorize="hasRole('JEFE_COMPRAS')">
-                <a th:href="@{/compras/documentos/nuevo}"><span class="ico">＋</span>Guardar Documento</a>
+                <a th:href="@{/compras/documentos/nuevo}"><span class="ico" aria-hidden="true">05</span>Guardar Documento</a>
             </th:block>
 
             <!-- Módulo de Dispensación de Productos Farmacéuticos (MS-02) -->
-            <th:block sec:authorize="hasRole('FARMACEUTICO')">
+            <th:block sec:authorize="hasAnyRole('FARMACEUTICO','JEFE_FARMACIA','JEFE_COMPRAS')">
                 <div class="grupo">Dispensación</div>
-                <a th:href="@{/dispensacion/recetas}"><span class="ico">℞</span>Consultar Receta Médica</a>
-                <a th:href="@{/dispensacion/comprobantes}"><span class="ico">▤</span>Comprobantes de Dispensación</a>
+            </th:block>
+            <th:block sec:authorize="hasRole('FARMACEUTICO')">
+                <a th:href="@{/dispensacion/recetas}"><span class="ico" aria-hidden="true">14</span>Consultar Receta Médica</a>
+                <a th:href="@{/dispensacion/comprobantes}"><span class="ico" aria-hidden="true">13</span>Comprobantes de Dispensación</a>
             </th:block>
             <th:block sec:authorize="hasAnyRole('FARMACEUTICO','JEFE_FARMACIA','JEFE_COMPRAS')">
-                <a th:href="@{/dispensacion/faltantes}"><span class="ico">!</span>Estado de Medicamentos Faltantes</a>
+                <a th:href="@{/dispensacion/faltantes}"><span class="ico" aria-hidden="true">17</span>Medicamentos Faltantes</a>
             </th:block>
             <th:block sec:authorize="hasRole('CAJA')">
                 <div class="grupo">Caja</div>
-                <a th:href="@{/caja}"><span class="ico">$</span>Registrar Comprobante de Pago</a>
-                <a th:href="@{/caja/comprobantes}"><span class="ico">▤</span>Consultar Comprobantes de Pago</a>
-                <a th:href="@{/caja/reporte}"><span class="ico">▥</span>Reporte Comprobante de Pago</a>
+                <a th:href="@{/caja}"><span class="ico" aria-hidden="true">16</span>Registrar Comprobante de Pago</a>
+                <a th:href="@{/caja/comprobantes}"><span class="ico" aria-hidden="true">15</span>Consultar Comprobante de Pago</a>
+                <a th:href="@{/caja/reporte}"><span class="ico" aria-hidden="true">12</span>Reporte Comprobante de Pago</a>
             </th:block>
             <th:block sec:authorize="hasRole('PACIENTE')">
                 <div class="grupo">Mis comprobantes</div>
-                <a th:href="@{/paciente/comprobantes}"><span class="ico">▤</span>Comprobantes de Dispensación y Pago</a>
+                <a th:href="@{/paciente/comprobantes}"><span class="ico" aria-hidden="true">13</span>Dispensación y pago</a>
             </th:block>
 
             <!-- Módulo de Seguridad (MS-03) -->
             <th:block sec:authorize="hasRole('ADMIN')">
                 <div class="grupo">Administración</div>
-                <a th:href="@{/admin/usuarios}"><span class="ico">☺</span>Usuarios</a>
-                <a th:href="@{/admin/usuarios/nuevo}"><span class="ico">＋</span>Registrar Usuario</a>
-                <a th:href="@{/admin/recetas/nueva}"><span class="ico">℞</span>Registrar receta (consultorio)</a>
+                <a th:href="@{/admin/usuarios}"><span class="ico" aria-hidden="true">20</span>Usuarios</a>
+                <a th:href="@{/admin/usuarios/nuevo}"><span class="ico" aria-hidden="true">19</span>Registrar Usuario</a>
+                <a th:href="@{/admin/recetas/nueva}"><span class="ico aux" aria-hidden="true"></span>Simular receta del consultorio</a>
             </th:block>
             <div class="grupo">Mi cuenta</div>
-            <a th:href="@{/cuenta/clave}"><span class="ico">✱</span>Cambiar Contraseña</a>
-            <a th:href="@{/salir}"><span class="ico">⏻</span>Cerrar Sesión</a>
+            <a th:href="@{/cuenta/clave}"><span class="ico" aria-hidden="true">22</span>Cambiar Contraseña</a>
+            <a th:href="@{/salir}"><span class="ico" aria-hidden="true">23</span>Cerrar Sesión</a>
         </nav>
 
         <div class="perfil" th:if="${usuarioActual != null}">
             <b th:text="${usuarioActual.nombreCompleto}">Usuario</b>
-            <span class="rol" th:text="${@roles.etiqueta(usuarioActual.rol)}">Rol</span>
+            <span th:text="${@roles.etiqueta(usuarioActual.rol)}">Rol</span>
         </div>
     </aside>
 
-    <main class="contenido">
-        <div class="msg ok" th:if="${ok}" th:text="${ok}" role="status"></div>
-        <div class="msg error" th:if="${error}" th:text="${error}" role="alert"></div>
-        <th:block th:replace="${contenido}"></th:block>
-    </main>
+    <div class="columna">
+        <!-- Zócalo: los 23 CUS del documento; se enciende el de la pantalla actual -->
+        <nav class="zocalo" aria-label="Casos de uso del sistema">
+            <div class="modulo" th:each="m : ${@zocalo.modulos()}">
+                <span class="mod-nombre" th:text="${m.nombre}">Módulo</span>
+                <ol class="losetas">
+                    <li th:each="l : ${m.losetas}"
+                        th:with="url=${@zocalo.enlace(l, rol)}, propia=${@zocalo.delRol(l, rol)}">
+                        <a th:if="${url != null}" class="loseta" th:href="@{${url}}" th:text="${l.codigo}"
+                           th:attr="data-cus=${l.codigo},data-esp=${l.especificacion},data-act=${l.actividades},data-sec=${l.secuencia},data-comp=${l.componentes},title=${l.cus + ' · ' + l.nombre},aria-label=${l.cus + ' ' + l.nombre}">01</a>
+                        <span th:unless="${url != null}" th:class="${propia} ? 'loseta' : 'loseta ajena'" th:text="${l.codigo}"
+                              th:attr="data-cus=${l.codigo},data-esp=${l.especificacion},data-act=${l.actividades},data-sec=${l.secuencia},data-comp=${l.componentes},title=${l.cus + ' · ' + l.nombre + (propia ? '' : ' (otro rol)')}">02</span>
+                    </li>
+                </ol>
+            </div>
+            <p class="traza" id="traza">23 casos de uso del documento de arquitectura</p>
+        </nav>
+
+        <main class="contenido" id="principal">
+            <div class="msg ok" th:if="${ok}" th:text="${ok}" role="status"></div>
+            <div class="msg error" th:if="${error}" th:text="${error}" role="alert"></div>
+            <th:block th:replace="${contenido}"></th:block>
+        </main>
+    </div>
 </div>
 <script th:src="@{/js/app.js}"></script>
 </body>

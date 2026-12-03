@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragments/layout :: layout(~{::title}, ~{::#contenido})}">
-<head><title>Registrar receta · Farmacia HNAL</title></head>
+<head><title>Simular receta del consultorio · Farmacia HNAL</title></head>
 <body>
 <!-- Apoyo (no es un CUS): las recetas se emiten en consultorio (actor externo al sistema).
      Esta pantalla permite registrarlas para alimentar el módulo de dispensación. -->
 <div id="contenido">
     <div class="tarjeta prototipo" style="max-width:1000px">
-        <h2>Registrar receta emitida en consultorio</h2>
+        <header class="proto-cab"><h1>Simular receta del consultorio</h1></header>
+        <p class="msg info">Pantalla de apoyo, no es un caso de uso: en el Word la receta llega desde el consultorio y la farmacia solo la consulta y valida (CUS-14). Sirve para cargar recetas de prueba en la demostración.</p>
         <form th:action="@{/admin/recetas/nueva}" th:object="${form}" method="post">
             <div class="campos">
                 <div>
@@ -46,7 +47,7 @@
                         </select></td>
                         <td class="num"><input data-campo="cantidad" type="number" min="1" step="1" required style="width:90px" th:value="${l.cantidad}"></td>
                         <td><input data-campo="dosis" maxlength="100" placeholder="1 tableta cada 8 horas" th:value="${l.dosis}"></td>
-                        <td><button type="button" class="btn rojo peq quitar">✕</button></td>
+                        <td><button type="button" class="btn rojo peq quitar" aria-label="Quitar fila"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.5"/></svg></button></td>
                     </tr>
                     </tbody>
                 </table>
@@ -59,12 +60,12 @@
                     </select></td>
                     <td class="num"><input data-campo="cantidad" type="number" min="1" step="1" required style="width:90px"></td>
                     <td><input data-campo="dosis" maxlength="100" placeholder="1 tableta cada 8 horas"></td>
-                    <td><button type="button" class="btn rojo peq quitar">✕</button></td>
+                    <td><button type="button" class="btn rojo peq quitar" aria-label="Quitar fila"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.5"/></svg></button></td>
                 </tr>
             </template>
             <button type="button" class="btn sec peq" data-agregar="medicamentos" style="margin-top:.6rem">＋ Agregar medicamento</button>
             <div class="pie">
-                <button class="btn" type="submit">Registrar receta</button>
+                <button class="btn" type="submit">Simular receta</button>
                 <a class="btn sec" th:href="@{/}">Cancelar</a>
             </div>
         </form>

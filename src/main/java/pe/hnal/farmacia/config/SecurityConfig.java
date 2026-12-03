@@ -18,7 +18,7 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http, LoginExitosoHandler loginExitoso) throws Exception {
         http
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/login", "/recuperar/**", "/css/**", "/js/**", "/img/**", "/favicon.ico", "/error").permitAll()
+                .requestMatchers("/login", "/recuperar/**", "/css/**", "/js/**", "/img/**", "/fonts/**", "/favicon.ico", "/error").permitAll()
                 .requestMatchers("/admin/**").hasRole(ADMIN)
                 .requestMatchers("/compras/documentos/**").hasAnyRole(JEFE_COMPRAS, JEFE_FARMACIA)
                 .requestMatchers("/compras/informes/**").hasRole(JEFE_FARMACIA)

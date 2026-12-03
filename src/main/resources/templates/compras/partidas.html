@@ -21,7 +21,7 @@
                 <td class="num"><input data-campo="cantidad" th:name="|lineas[${it.index}].cantidad|" th:value="${l.cantidad}" type="number" min="1" step="1" required style="width:90px"></td>
                 <td class="num"><input data-campo="costoUnitario" th:name="|lineas[${it.index}].costoUnitario|" th:value="${l.costoUnitario}" type="number" min="0.01" step="0.01" required style="width:110px"></td>
                 <td class="num subtotal">S/ 0.00</td>
-                <td><button type="button" class="btn rojo peq quitar" title="Quitar partida">✕</button></td>
+                <td><button type="button" class="btn rojo peq quitar" title="Quitar partida" aria-label="Quitar partida"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.5"/></svg></button></td>
             </tr>
             </tbody>
         </table>
@@ -38,7 +38,7 @@
             <td class="num"><input data-campo="cantidad" type="number" min="1" step="1" required style="width:90px"></td>
             <td class="num"><input data-campo="costoUnitario" type="number" min="0.01" step="0.01" required style="width:110px"></td>
             <td class="num subtotal">S/ 0.00</td>
-            <td><button type="button" class="btn rojo peq quitar" title="Quitar partida">✕</button></td>
+            <td><button type="button" class="btn rojo peq quitar" title="Quitar partida" aria-label="Quitar partida"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.5"/></svg></button></td>
         </tr>
     </template>
     <div class="acciones" style="justify-content:space-between;margin-top:.8rem">

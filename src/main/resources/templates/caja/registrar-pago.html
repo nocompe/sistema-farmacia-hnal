@@ -10,7 +10,7 @@
 -->
 <div id="contenido">
     <div class="tarjeta prototipo">
-        <h2>Registrar Comprobante de Pago <span class="cus">CUS-16</span></h2>
+        <header class="proto-cab"><h1>Registrar Comprobante de Pago <span class="cus">CUS-16</span></h1><p class="sub">Permite registrar un pago y emitir el comprobante correspondiente.</p></header>
         <table style="margin-bottom:1rem">
             <thead><tr><th>Concepto</th><th class="num">Cantidad</th><th class="num">Subtotal</th></tr></thead>
             <tbody>
@@ -45,7 +45,7 @@
                 </div>
             </div>
             <div class="pie">
-                <button class="btn verde" type="submit">Registrar pago</button>
+                <button class="btn" type="submit">Registrar pago</button>
                 <a class="btn sec" th:href="@{/caja}">Cancelar</a>
             </div>
         </form>

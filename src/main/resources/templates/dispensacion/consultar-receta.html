@@ -10,7 +10,7 @@
 -->
 <div id="contenido">
     <div class="tarjeta prototipo">
-        <h2>Consultar Receta Médica <span class="cus">CUS-14</span></h2>
+        <header class="proto-cab"><h1>Consultar Receta Médica <span class="cus">CUS-14</span></h1><p class="sub">Permite revisar los medicamentos y las indicaciones de una receta médica.</p></header>
         <form th:action="@{/dispensacion/recetas}" method="get">
             <div class="campos">
                 <div>
@@ -36,17 +36,17 @@
         <h2>Recetas médicas</h2>
         <div class="tabla-wrap">
             <table>
-                <thead><tr><th>Código de receta</th><th>Paciente</th><th>Seguro</th><th>Médico tratante</th><th>Emisión</th><th class="num">Medicamentos</th><th>Estado</th><th></th></tr></thead>
+                <thead><tr><th>Código de receta</th><th>Paciente</th><th>DNI</th><th>Seguro</th><th>Médico tratante</th><th>Emisión</th><th class="num">Medicamentos</th><th>Estado</th></tr></thead>
                 <tbody>
                 <tr th:each="r : ${recetas}">
-                    <td><b th:text="${r.codigoReceta}"></b></td>
-                    <td><span th:text="${r.paciente.nombreCompleto}"></span><br><small th:text="'DNI ' + ${r.paciente.dni}"></small></td>
+                    <td><a th:href="@{/dispensacion/recetas/{id}(id=${r.id})}" th:title="'Ver receta ' + ${r.codigoReceta}"><b th:text="${r.codigoReceta}"></b></a></td>
+                    <td class="nom" th:text="${r.paciente.nombreCompleto}"></td>
+                    <td th:text="${r.paciente.dni}"></td>
                     <td><span th:class="${r.paciente.aseguradoSis} ? 'badge b-sis' : 'badge'" th:text="${@fmt.estado(r.paciente.tipoSeguro)}"></span></td>
-                    <td th:text="${r.medico.nombreCompleto}"></td>
+                    <td class="nom" th:text="${r.medico.nombreCompleto}"></td>
                     <td th:text="${@fmt.fecha(r.fechaEmision)}"></td>
                     <td class="num" th:text="${r.detalles.size()}"></td>
                     <td><span th:class="${@fmt.clase(r.estado)}" th:text="${@fmt.estado(r.estado)}"></span></td>
-                    <td><a class="btn sec peq" th:href="@{/dispensacion/recetas/{id}(id=${r.id})}">Ver receta</a></td>
                 </tr>
                 <tr th:if="${#lists.isEmpty(recetas)}"><td colspan="8" class="vacio">La receta no existe o no coincide con el criterio.</td></tr>
                 </tbody>

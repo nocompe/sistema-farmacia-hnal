@@ -10,7 +10,7 @@
 -->
 <div id="contenido">
     <div class="tarjeta prototipo">
-        <h2>Editar Informe de Compra <span class="cus">CUS-02</span></h2>
+        <header class="proto-cab"><h1>Editar Informe de Compra <span class="cus">CUS-02</span></h1><p class="sub">Permite modificar los datos autorizados de un informe de compra existente.</p></header>
         <form th:action="@{/compras/informes/{id}/editar(id=${informe.id})}" th:object="${form}" method="post">
             <input type="hidden" th:field="*{numeroInforme}">
             <input type="hidden" th:field="*{documentoId}">

@@ -5,24 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Iniciar Sesión · Farmacia HNAL</title>
     <link rel="icon" th:href="@{/img/logo.svg}" type="image/svg+xml">
+    <link rel="preload" th:href="@{/fonts/public-sans.woff2}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
 <body>
 <div class="auth">
     <section class="lado">
-        <div class="marca" style="border:0;padding:0">
-            <div class="logo">+</div>
-            <div><strong>Farmacia HNAL</strong><span>Hospital Nacional Arzobispo Loayza</span></div>
-        </div>
+        <a class="marca" th:href="@{/login}">
+            <img src="/img/logo.svg" th:src="@{/img/logo.svg}" alt="" width="40" height="40">
+            <span><strong>Farmacia HNAL</strong><small>Hospital Nacional Arzobispo Loayza</small></span>
+        </a>
         <div>
             <h1>Sistema de Gestión y Dispensación de Productos Farmacéuticos</h1>
-            <ul>
-                <li>Compras: documentos de costo y presupuesto e informes de compra.</li>
-                <li>Dispensación: recetas médicas, comprobantes de dispensación y de pago.</li>
-                <li>Seguridad: acceso por rol, usuarios y contraseñas.</li>
-            </ul>
+            <div class="zocalo-login" aria-label="Casos de uso del sistema">
+                <div class="fila-mod" th:each="m : ${@zocalo.modulos()}">
+                    <span class="mod-nombre" th:text="${m.nombre}">Módulo</span>
+                    <ol class="losetas">
+                        <li th:each="l : ${m.losetas}"><span th:class="${l.numero == 18} ? 'loseta actual' : 'loseta'" th:text="${l.codigo}" th:title="${l.cus + ' · ' + l.nombre}">01</span></li>
+                    </ol>
+                    <p th:switch="${m.nombre}">
+                        <span th:case="'Compras'">Documentos de costo y presupuesto e informes de compra.</span>
+                        <span th:case="'Dispensación'">Recetas médicas, comprobantes de dispensación y de pago.</span>
+                        <span th:case="*">Acceso por rol, usuarios y contraseñas.</span>
+                    </p>
+                </div>
+            </div>
         </div>
-        <small style="color:#c9d9ec">Departamento de Farmacia · Lima, Perú</small>
+        <small>Departamento de Farmacia · Lima, Perú</small>
     </section>
 
     <section class="form">
@@ -52,7 +61,7 @@
                         <input id="contrasena" name="contrasena" type="password" required autocomplete="current-password">
                     </div>
                 </div>
-                <div class="pie" style="border:0;padding-top:0">
+                <div class="pie">
                     <button class="btn" type="submit">Iniciar sesión</button>
                     <button class="btn sec" type="reset">Cancelar</button>
                 </div>

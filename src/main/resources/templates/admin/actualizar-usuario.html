@@ -10,7 +10,7 @@
 -->
 <div id="contenido">
     <div class="tarjeta prototipo" style="max-width:760px">
-        <h2>Actualizar Usuario <span class="cus">CUS-20</span></h2>
+        <header class="proto-cab"><h1>Actualizar Usuario <span class="cus">CUS-20</span></h1><p class="sub">Permite modificar datos y roles permitidos de una cuenta.</p></header>
         <form th:action="@{/admin/usuarios/{id}/editar(id=${form.id})}" th:object="${form}" method="post">
             <input type="hidden" th:field="*{dni}">
             <div class="campos">

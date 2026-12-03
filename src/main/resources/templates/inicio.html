@@ -9,59 +9,58 @@
     <div class="cabecera">
         <div>
             <h1 th:text="'Bienvenido(a), ' + ${usuarioActual.nombreCompleto}">Bienvenido</h1>
-            <p class="sub" th:text="${@roles.etiqueta(usuarioActual.rol)} + ' · Departamento de Farmacia del HNAL'">Rol</p>
+            <p class="sub"><span th:text="${@roles.etiqueta(usuarioActual.rol)}">Rol</span> · menú según el rol <span class="cus">CUS-18</span></p>
         </div>
     </div>
 
     <th:block sec:authorize="hasRole('JEFE_COMPRAS')">
-        <h2>Compras de productos farmacéuticos</h2>
-        <div class="grid g3" style="margin-bottom:1.2rem">
-            <a class="kpi aviso" th:href="@{/compras/documentos(estado='ELABORADO')}"><div class="valor" th:text="${docsElaborados}">0</div><div class="etq">Documentos por enviar (elaborados u observados)</div></a>
-            <a class="kpi" th:href="@{/compras/documentos(estado='ENVIADO')}"><div class="valor" th:text="${docsEnviados}">0</div><div class="etq">Documentos en revisión</div></a>
-            <a class="kpi alerta" th:href="@{/dispensacion/faltantes}"><div class="valor" th:text="${stockBajo}">0</div><div class="etq">Productos con stock bajo o agotados</div></a>
-        </div>
+        <h2>Pendientes de Compras</h2>
+        <ul class="bandeja">
+            <li class="aviso"><a th:href="@{/compras/documentos(estado='ELABORADO')}"><span class="n" th:classappend="${docsElaborados == 0} ? 'cero'" th:text="${docsElaborados}">0</span><span class="que">Documentos por enviar<small>Elaborados u observados por el Jefe de Farmacia</small></span><span class="cod">CUS-08</span><span class="ir">Revisar</span></a></li>
+            <li><a th:href="@{/compras/documentos(estado='ENVIADO')}"><span class="n" th:classappend="${docsEnviados == 0} ? 'cero'" th:text="${docsEnviados}">0</span><span class="que">Documentos en revisión<small>Enviados al Jefe de Departamento de Farmacia</small></span><span class="cod">CUS-04</span><span class="ir">Consultar</span></a></li>
+            <li class="alerta"><a th:href="@{/dispensacion/faltantes}"><span class="n" th:classappend="${stockBajo == 0} ? 'cero'" th:text="${stockBajo}">0</span><span class="que">Productos con stock bajo o agotados<small>Base para el siguiente documento de costo y presupuesto</small></span><span class="cod">CUS-17</span><span class="ir">Ver faltantes</span></a></li>
+        </ul>
         <div class="acciones"><a class="btn" th:href="@{/compras/documentos/nuevo}">Guardar Documento</a><a class="btn sec" th:href="@{/compras/documentos}">Consultar Documento de Costo y Presupuesto</a></div>
     </th:block>
 
     <th:block sec:authorize="hasRole('JEFE_FARMACIA')">
-        <h2>Departamento de Farmacia</h2>
-        <div class="grid g4" style="margin-bottom:1.2rem">
-            <a class="kpi aviso" th:href="@{/compras/documentos(estado='ENVIADO')}"><div class="valor" th:text="${docsEnviados}">0</div><div class="etq">Documentos por revisar</div></a>
-            <a class="kpi" th:href="@{/compras/informes}"><div class="valor" th:text="${docsSinInforme}">0</div><div class="etq">Documentos aprobados sin informe</div></a>
-            <a class="kpi aviso" th:href="@{/compras/informes(estado='ELABORADO')}"><div class="valor" th:text="${informesPorAprobar}">0</div><div class="etq">Informes por aprobar</div></a>
-            <a class="kpi alerta" th:href="@{/dispensacion/faltantes}"><div class="valor" th:text="${stockBajo}">0</div><div class="etq">Productos con stock bajo o agotados</div></a>
-        </div>
+        <h2>Pendientes del Departamento de Farmacia</h2>
+        <ul class="bandeja">
+            <li class="aviso"><a th:href="@{/compras/documentos(estado='ENVIADO')}"><span class="n" th:classappend="${docsEnviados == 0} ? 'cero'" th:text="${docsEnviados}">0</span><span class="que">Documentos por revisar<small>Aprobar u observar el costo y presupuesto</small></span><span class="cod">CUS-04</span><span class="ir">Revisar</span></a></li>
+            <li><a th:href="@{/compras/informes/nuevo}"><span class="n" th:classappend="${docsSinInforme == 0} ? 'cero'" th:text="${docsSinInforme}">0</span><span class="que">Documentos aprobados sin informe<small>Listos para registrar la compra</small></span><span class="cod">CUS-03</span><span class="ir">Guardar informe</span></a></li>
+            <li class="aviso"><a th:href="@{/compras/informes(estado='ELABORADO')}"><span class="n" th:classappend="${informesPorAprobar == 0} ? 'cero'" th:text="${informesPorAprobar}">0</span><span class="que">Informes por aprobar<small>Al aprobarlos, los productos ingresan al stock</small></span><span class="cod">CUS-01</span><span class="ir">Consultar</span></a></li>
+            <li class="alerta"><a th:href="@{/dispensacion/faltantes}"><span class="n" th:classappend="${stockBajo == 0} ? 'cero'" th:text="${stockBajo}">0</span><span class="que">Productos con stock bajo o agotados</span><span class="cod">CUS-17</span><span class="ir">Ver faltantes</span></a></li>
+        </ul>
         <div class="acciones"><a class="btn" th:href="@{/compras/informes/nuevo}">Guardar Informe de Compra</a><a class="btn sec" th:href="@{/compras/informes}">Consultar Informe de Compra</a></div>
     </th:block>
 
     <th:block sec:authorize="hasRole('FARMACEUTICO')">
-        <h2>Dispensación</h2>
-        <div class="grid g4" style="margin-bottom:1.2rem">
-            <a class="kpi aviso" th:href="@{/dispensacion/recetas(estado='EMITIDA')}"><div class="valor" th:text="${recetasEmitidas}">0</div><div class="etq">Recetas por validar</div></a>
-            <a class="kpi" th:href="@{/dispensacion/recetas(estado='VALIDADA')}"><div class="valor" th:text="${recetasValidadas}">0</div><div class="etq">Recetas validadas por atender</div></a>
-            <a class="kpi ok" th:href="@{/dispensacion/comprobantes(estado='GENERADO')}"><div class="valor" th:text="${porEntregar}">0</div><div class="etq">Comprobantes listos para entregar</div></a>
-            <a class="kpi alerta" th:href="@{/dispensacion/faltantes}"><div class="valor" th:text="${stockBajo}">0</div><div class="etq">Medicamentos con alerta de stock</div></a>
-        </div>
+        <h2>Pendientes de Dispensación</h2>
+        <ul class="bandeja">
+            <li class="aviso"><a th:href="@{/dispensacion/recetas(estado='EMITIDA')}"><span class="n" th:classappend="${recetasEmitidas == 0} ? 'cero'" th:text="${recetasEmitidas}">0</span><span class="que">Recetas por validar<small>Llegadas del consultorio</small></span><span class="cod">CUS-14</span><span class="ir">Consultar</span></a></li>
+            <li><a th:href="@{/dispensacion/recetas(estado='VALIDADA')}"><span class="n" th:classappend="${recetasValidadas == 0} ? 'cero'" th:text="${recetasValidadas}">0</span><span class="que">Recetas validadas por atender<small>Generar el comprobante de dispensación</small></span><span class="cod">CUS-09</span><span class="ir">Atender</span></a></li>
+            <li><a th:href="@{/dispensacion/comprobantes(estado='GENERADO')}"><span class="n" th:classappend="${porEntregar == 0} ? 'cero'" th:text="${porEntregar}">0</span><span class="que">Comprobantes listos para entregar<small>Pagados o cubiertos por el SIS</small></span><span class="cod">CUS-10</span><span class="ir">Registrar entrega</span></a></li>
+            <li class="alerta"><a th:href="@{/dispensacion/faltantes}"><span class="n" th:classappend="${stockBajo == 0} ? 'cero'" th:text="${stockBajo}">0</span><span class="que">Medicamentos con alerta de stock</span><span class="cod">CUS-17</span><span class="ir">Ver faltantes</span></a></li>
+        </ul>
         <div class="acciones"><a class="btn" th:href="@{/dispensacion/recetas}">Consultar Receta Médica</a><a class="btn sec" th:href="@{/dispensacion/comprobantes}">Comprobantes de Dispensación</a></div>
     </th:block>
 
     <th:block sec:authorize="hasRole('CAJA')">
-        <h2>Caja</h2>
-        <div class="grid g3" style="margin-bottom:1.2rem">
-            <a class="kpi aviso" th:href="@{/caja}"><div class="valor" th:text="${pendientesPago}">0</div><div class="etq">Atenciones pendientes de pago</div></a>
-            <a class="kpi ok" th:href="@{/caja/comprobantes}"><div class="valor" th:text="${porEntregar}">0</div><div class="etq">Pagadas, por recoger en farmacia</div></a>
-            <a class="kpi" th:href="@{/caja/reporte}"><div class="valor" th:text="${atendidas}">0</div><div class="etq">Dispensaciones atendidas</div></a>
-        </div>
+        <h2>Pendientes de Caja</h2>
+        <ul class="bandeja">
+            <li class="aviso"><a th:href="@{/caja}"><span class="n" th:classappend="${pendientesPago == 0} ? 'cero'" th:text="${pendientesPago}">0</span><span class="que">Atenciones pendientes de pago<small>Pacientes particulares con comprobante generado</small></span><span class="cod">CUS-16</span><span class="ir">Cobrar</span></a></li>
+            <li><a th:href="@{/caja/comprobantes}"><span class="n" th:classappend="${porEntregar == 0} ? 'cero'" th:text="${porEntregar}">0</span><span class="que">Pagadas, por recoger en farmacia</span><span class="cod">CUS-15</span><span class="ir">Consultar</span></a></li>
+            <li><a th:href="@{/caja/reporte}"><span class="n" th:classappend="${atendidas == 0} ? 'cero'" th:text="${atendidas}">0</span><span class="que">Dispensaciones atendidas</span><span class="cod">CUS-12</span><span class="ir">Ver reporte</span></a></li>
+        </ul>
         <div class="acciones"><a class="btn" th:href="@{/caja}">Registrar Comprobante de Pago</a><a class="btn sec" th:href="@{/caja/reporte}">Reporte Comprobante de Pago</a></div>
     </th:block>
 
     <th:block sec:authorize="hasRole('ADMIN')">
         <h2>Administración del sistema</h2>
-        <div class="grid g3" style="margin-bottom:1.2rem">
-            <a class="kpi" th:href="@{/admin/usuarios}"><div class="valor" th:text="${totalUsuarios}">0</div><div class="etq">Usuarios registrados</div></a>
-            <a class="kpi aviso" th:href="@{/admin/recetas/nueva}"><div class="valor" th:text="${recetasEmitidas}">0</div><div class="etq">Recetas emitidas sin validar</div></a>
-            <div class="kpi alerta"><div class="valor" th:text="${stockBajo}">0</div><div class="etq">Productos con stock bajo</div></div>
-        </div>
+        <ul class="bandeja">
+            <li><a th:href="@{/admin/usuarios}"><span class="n" th:text="${totalUsuarios}">0</span><span class="que">Usuarios registrados</span><span class="cod">CUS-20</span><span class="ir">Administrar</span></a></li>
+            <li class="aviso"><a th:href="@{/admin/recetas/nueva}"><span class="n" th:classappend="${recetasEmitidas == 0} ? 'cero'" th:text="${recetasEmitidas}">0</span><span class="que">Recetas emitidas sin validar<small>Simular una receta del consultorio para la demostración</small></span><span class="cod">Apoyo</span><span class="ir">Simular receta</span></a></li>
+        </ul>
         <div class="acciones"><a class="btn" th:href="@{/admin/usuarios/nuevo}">Registrar Usuario</a><a class="btn sec" th:href="@{/admin/usuarios}">Usuarios</a></div>
     </th:block>
 </div>

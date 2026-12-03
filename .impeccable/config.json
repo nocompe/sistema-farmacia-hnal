@@ -1,0 +1,98 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "src/main/resources/templates/admin/receta-form.html"
+        ],
+        "createdAt": "2026-12-03T20:14:39.413Z",
+        "reason": "Claude: Thymeleaf template; detector cannot resolve th:href stylesheet/th:replace layout. Rendered h1 26px / h2 19px / body 15px verified in .impeccable/review screenshots"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "src/main/resources/templates/compras/documento.html"
+        ],
+        "createdAt": "2026-12-03T20:14:39.822Z",
+        "reason": "Claude: Thymeleaf template; detector cannot resolve th:href stylesheet/th:replace layout. Rendered h1 26px / h2 19px / body 15px verified in .impeccable/review screenshots"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "src/main/resources/templates/compras/informe.html"
+        ],
+        "createdAt": "2026-12-03T20:14:40.221Z",
+        "reason": "Claude: Thymeleaf template; detector cannot resolve th:href stylesheet/th:replace layout. Rendered h1 26px / h2 19px / body 15px verified in .impeccable/review screenshots"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "src/main/resources/templates/dispensacion/actualizar-comprobante.html"
+        ],
+        "createdAt": "2026-12-03T20:14:40.598Z",
+        "reason": "Claude: Thymeleaf template; detector cannot resolve th:href stylesheet/th:replace layout. Rendered h1 26px / h2 19px / body 15px verified in .impeccable/review screenshots"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "src/main/resources/templates/dispensacion/comprobante.html"
+        ],
+        "createdAt": "2026-12-03T20:14:40.959Z",
+        "reason": "Claude: Thymeleaf template; detector cannot resolve th:href stylesheet/th:replace layout. Rendered h1 26px / h2 19px / body 15px verified in .impeccable/review screenshots"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "src/main/resources/templates/dispensacion/generar-comprobante.html"
+        ],
+        "createdAt": "2026-12-03T20:14:41.379Z",
+        "reason": "Claude: Thymeleaf template; detector cannot resolve th:href stylesheet/th:replace layout. Rendered h1 26px / h2 19px / body 15px verified in .impeccable/review screenshots"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "src/main/resources/templates/dispensacion/receta.html"
+        ],
+        "createdAt": "2026-12-03T20:14:41.785Z",
+        "reason": "Claude: Thymeleaf template; detector cannot resolve th:href stylesheet/th:replace layout. Rendered h1 26px / h2 19px / body 15px verified in .impeccable/review screenshots"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "src/main/resources/templates/dispensacion/registrar-comprobante.html"
+        ],
+        "createdAt": "2026-12-03T20:14:42.224Z",
+        "reason": "Claude: Thymeleaf template; detector cannot resolve th:href stylesheet/th:replace layout. Rendered h1 26px / h2 19px / body 15px verified in .impeccable/review screenshots"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "src/main/resources/templates/inicio.html"
+        ],
+        "createdAt": "2026-12-03T20:14:42.636Z",
+        "reason": "Claude: Thymeleaf template; detector cannot resolve th:href stylesheet/th:replace layout. Rendered h1 26px / h2 19px / body 15px verified in .impeccable/review screenshots"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "src/main/resources/templates/login.html"
+        ],
+        "createdAt": "2026-12-03T20:14:43.062Z",
+        "reason": "Claude: Thymeleaf template; detector cannot resolve th:href stylesheet/th:replace layout. Rendered h1 26px / h2 19px / body 15px verified in .impeccable/review screenshots"
+      }
+    ]
+  }
+}

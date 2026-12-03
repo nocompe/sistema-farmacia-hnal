@@ -1,0 +1,2 @@
+Public Sans (USWDS) y JetBrains Mono (JetBrains), servidas localmente desde Google Fonts (subconjunto latin, fuentes variables).
+Ambas bajo SIL Open Font License 1.1: https://openfontlicense.org

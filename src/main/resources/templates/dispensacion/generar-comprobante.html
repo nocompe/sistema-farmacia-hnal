@@ -10,7 +10,7 @@
 -->
 <div id="contenido">
     <div class="tarjeta prototipo" style="max-width:1000px">
-        <h2>Generar Comprobante de Dispensación <span class="cus">CUS-09</span></h2>
+        <header class="proto-cab"><h1>Generar Comprobante de Dispensación <span class="cus">CUS-09</span></h1><p class="sub">Permite generar el comprobante correspondiente a una entrega de medicamentos.</p></header>
         <form th:action="@{/dispensacion/recetas/{id}/generar(id=${receta.id})}" method="post">
             <div class="campos">
                 <div>

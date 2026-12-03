@@ -11,7 +11,7 @@
         <div>
             <div class="migas"><a th:href="@{/compras/documentos}">Consultar Documento de Costo y Presupuesto</a> › Detalle</div>
             <h1>Documento <span th:text="${doc.codigo}">DCP</span>
-                <span th:class="${@fmt.clase(doc.estado)}" th:text="${@fmt.estado(doc.estado)}">estado</span></h1>
+                <span th:class="${@fmt.clase(doc.estado)}" th:text="${@fmt.estado(doc.estado)}">estado</span> <span class="cus">CUS-04</span></h1>
         </div>
         <div class="acciones no-print" sec:authorize="hasRole('JEFE_COMPRAS')" th:if="${doc.editable}">
             <a class="btn sec" th:href="@{/compras/documentos/{id}/editar(id=${doc.id})}">Editar Documento</a>
@@ -68,7 +68,7 @@
             <label for="observacion">Observación (obligatoria para observar el documento)</label>
             <textarea id="observacion" name="observacion" maxlength="500"></textarea>
             <div class="pie">
-                <button class="btn verde" type="submit" name="aprobar" value="true">Aprobar</button>
+                <button class="btn" type="submit" name="aprobar" value="true">Aprobar</button>
                 <button class="btn rojo" type="submit" name="aprobar" value="false">Observar y devolver</button>
             </div>
         </form>

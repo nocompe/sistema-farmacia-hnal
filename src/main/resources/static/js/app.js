@@ -10,7 +10,43 @@
     const coincide = a.hasAttribute('data-exacto') ? ruta === href : (ruta === href || ruta.startsWith(href + '/'));
     if (coincide && (!mejor || href.length > mejor.getAttribute('href').length)) mejor = a;
   });
-  if (mejor) mejor.classList.add('activo');
+  if (mejor) {
+    mejor.classList.add('activo');
+    mejor.setAttribute('aria-current', 'page');
+  }
+
+  // Zócalo: enciende las losetas de los CUS que indica la pantalla (insignias .cus del contenido)
+  // y escribe su trazabilidad: especificación, actividades, secuencia y componentes.
+  const zocalo = document.querySelector('.zocalo');
+  const contenido = document.getElementById('principal');
+  if (zocalo && contenido) {
+    const codigos = [...new Set([...contenido.querySelectorAll('.cus')]
+      .map(el => (el.textContent.match(/CUS-(\d{2})/) || [])[1]).filter(Boolean))];
+    const losetas = codigos.map(c => zocalo.querySelector('[data-cus="' + c + '"]')).filter(Boolean);
+    const encender = () => losetas.forEach(l => {
+      l.classList.add('actual');
+      if (l.tagName === 'A') l.setAttribute('aria-current', 'page');
+    });
+    // Se enciende después de la primera pintura para que la transición marque la loseta
+    requestAnimationFrame(() => requestAnimationFrame(encender));
+    const traza = document.getElementById('traza');
+    if (traza && losetas.length) {
+      const l = losetas[0].dataset;
+      const otros = codigos.length > 1 ? ' y CUS-' + codigos.slice(1).join(', CUS-') : '';
+      traza.innerHTML = '<b>CUS-' + l.cus + '</b>' + otros + ' · Especificación ' + l.esp + ' · Actividades ' + l.act
+        + ' · Secuencia ' + l.sec + ' · Componentes ' + l.comp;
+    }
+  }
+
+  // Filas vivas: al volver a una lista, queda marcada la fila del último registro abierto
+  try {
+    if (/\/\d+(\/[a-z]+)?$/.test(ruta)) sessionStorage.setItem('ultimaFila', ruta.replace(/\/[a-z]+$/, ''));
+    const ultima = sessionStorage.getItem('ultimaFila');
+    if (ultima) {
+      const enlace = document.querySelector('tbody a[href="' + ultima + '"]');
+      if (enlace) enlace.closest('tr').classList.add('sel');
+    }
+  } catch (e) { /* sin sessionStorage: la lista funciona igual */ }
 
   // Confirmación antes de acciones que modifican estado (data-confirmar="mensaje")
   document.addEventListener('submit', e => {

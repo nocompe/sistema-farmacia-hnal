@@ -10,7 +10,7 @@
 -->
 <div id="contenido">
     <div class="tarjeta prototipo" style="max-width:1000px">
-        <h2>Registrar Comprobante de Dispensación <span class="cus">CUS-10</span></h2>
+        <header class="proto-cab"><h1>Registrar Comprobante de Dispensación <span class="cus">CUS-10</span></h1><p class="sub">Permite registrar el comprobante generado para dejar constancia de la dispensación.</p></header>
         <div class="msg aviso" th:if="${c.dispensacion.estado.name() == 'PENDIENTE_PAGO'}">
             Entrega incompleta: el comprobante tiene un pago pendiente en Caja (RN-06). No puede registrarse todavía.
         </div>
@@ -35,7 +35,7 @@
                 </tbody>
             </table>
             <div class="pie">
-                <button class="btn verde" type="submit" th:disabled="${c.dispensacion.estado.name() != 'POR_ENTREGAR'}">Registrar</button>
+                <button class="btn" type="submit" th:disabled="${c.dispensacion.estado.name() != 'POR_ENTREGAR'}">Registrar</button>
                 <a class="btn sec" th:href="@{/dispensacion/comprobantes/{id}(id=${c.id})}">Cancelar</a>
             </div>
         </form>
