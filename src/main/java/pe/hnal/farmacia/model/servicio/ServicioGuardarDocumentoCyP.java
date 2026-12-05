@@ -9,7 +9,7 @@ import pe.hnal.farmacia.repository.UsuarioRepository;
 
 /**
  * CUS-05 Guardar Documento.
- * Componente Model del diagrama 4.6.5 (en el diagrama: "ServicioGuardarDocuemtoCyP");
+ * Componente Model del diagrama 4.6.5;
  * mensaje 1.1.1 validarYCalcularTotal() del diagrama de secuencia 4.5.5. Accede a tblDocumentoCyP.
  */
 @Service

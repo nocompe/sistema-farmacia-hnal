@@ -13,6 +13,8 @@
     <groupId>pe.hnal</groupId>
     <artifactId>sistema-farmacia-hnal</artifactId>
     <version>1.0.0</version>
+    <!-- se despliega como SistemaFarmaciaHNAL.war en Apache Tomcat 10 (diagrama de despliegue 5.3) -->
+    <packaging>war</packaging>
     <name>Sistema de Gestión y Dispensación de Productos Farmacéuticos - HNAL</name>
     <description>Sistema web para la compra y dispensación de productos farmacéuticos del Hospital Nacional Arzobispo Loayza</description>
 
@@ -50,6 +52,12 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-mail</artifactId>
         </dependency>
+        <!-- Tomcat lo pone el servidor; con "provided" el .war sigue pudiendo ejecutarse con java -jar -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-tomcat</artifactId>
+            <scope>provided</scope>
+        </dependency>
 
         <dependency>
             <groupId>org.postgresql</groupId>
@@ -81,6 +89,7 @@
     </dependencies>
 
     <build>
+        <finalName>SistemaFarmaciaHNAL</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

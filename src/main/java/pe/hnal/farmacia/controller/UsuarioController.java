@@ -34,7 +34,7 @@ public class UsuarioController extends ControladorBase {
 
     private final ServicioUsuario servicioUsuario;
     private final ServicioCorreo servicioCorreo;
-    private final ServicioConsultaComprobanteDispensacion servicioConsultaComprobanteD;
+    private final ServicioConsultaComprobante servicioConsultaComprobante;
     private final ServicioConsultaComprobantePago servicioConsultaPago;
     private final RegistroProductoRepository productos;
     private final RecetaMedicaRepository recetas;
@@ -45,7 +45,7 @@ public class UsuarioController extends ControladorBase {
     private final boolean demo;
 
     public UsuarioController(ServicioUsuario servicioUsuario, ServicioCorreo servicioCorreo,
-                             ServicioConsultaComprobanteDispensacion servicioConsultaComprobanteD,
+                             ServicioConsultaComprobante servicioConsultaComprobante,
                              ServicioConsultaComprobantePago servicioConsultaPago,
                              RegistroProductoRepository productos, RecetaMedicaRepository recetas,
                              DispensacionRepository dispensaciones, DocumentoCostoPresupuestoRepository documentos,
@@ -53,7 +53,7 @@ public class UsuarioController extends ControladorBase {
                              @Value("${app.demo-data:true}") boolean demo) {
         this.servicioUsuario = servicioUsuario;
         this.servicioCorreo = servicioCorreo;
-        this.servicioConsultaComprobanteD = servicioConsultaComprobanteD;
+        this.servicioConsultaComprobante = servicioConsultaComprobante;
         this.servicioConsultaPago = servicioConsultaPago;
         this.productos = productos;
         this.recetas = recetas;
@@ -279,7 +279,7 @@ public class UsuarioController extends ControladorBase {
         model.addAttribute("desde", desde);
         model.addAttribute("hasta", hasta);
         try {
-            model.addAttribute("dispensaciones", servicioConsultaComprobanteD.buscarComprobantes(criterio, null, u.getDni(), desde, hasta));
+            model.addAttribute("dispensaciones", servicioConsultaComprobante.buscarComprobantes(criterio, null, u.getDni(), desde, hasta));
             model.addAttribute("pagos", servicioConsultaPago.buscarComprobantes(criterio, null, null, u.getDni(), desde, hasta));
         } catch (NegocioException e) {
             model.addAttribute("error", e.getMessage());
@@ -291,9 +291,9 @@ public class UsuarioController extends ControladorBase {
     @PreAuthorize("hasRole('PACIENTE')")
     @GetMapping("/paciente/dispensacion/{id}")
     public String consultarComprobante(@PathVariable Long id, @AuthenticationPrincipal UsuarioPrincipal u, Model model) {
-        ComprobanteDispensacion c = servicioConsultaComprobanteD.validarExistenciaYPermisos(id, u.getDni());
+        ComprobanteDispensacion c = servicioConsultaComprobante.validarExistenciaYPermisos(id, u.getDni());
         model.addAttribute("c", c);
-        model.addAttribute("pagos", servicioConsultaComprobanteD.pagosDe(c));
+        model.addAttribute("pagos", servicioConsultaComprobante.pagosDe(c));
         model.addAttribute("soloLectura", true);
         return "dispensacion/comprobante";
     }

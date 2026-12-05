@@ -27,7 +27,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 @Transactional
 class FlujoCompraTest {
 
-    @Autowired ServicioConsultaDocumentoCyP consultaDocumento;
+    @Autowired ServicioConsultarDocumentoCyP consultaDocumento;
     @Autowired ServicioGuardarDocumentoCyP guardarDocumento;
     @Autowired ServicioEditarDocumentoCyP editarDocumento;
     @Autowired ServicioEliminarDocumentoCyP eliminarDocumento;

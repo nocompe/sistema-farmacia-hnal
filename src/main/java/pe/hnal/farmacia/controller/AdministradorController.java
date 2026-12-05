@@ -41,16 +41,16 @@ public class AdministradorController extends ControladorBase {
     private final ServicioConsultaInformeCompra servicioConsultaInforme;
     private final ServicioEditarInformeCompra servicioEditarInforme;
     private final ServicioGuardarInformeCompra servicioGuardarInforme;
-    private final ServicioConsultaDocumentoCyP servicioConsultaDocumento;
+    private final ServicioConsultarDocumentoCyP servicioConsultaDocumento;
     private final ServicioGuardarDocumentoCyP servicioGuardarDocumento;
     private final ServicioEditarDocumentoCyP servicioEditarDocumento;
     private final ServicioEliminarDocumentoCyP servicioEliminarDocumento;
     private final ServicioEnviarDocumentoCyP servicioEnviarDocumento;
     private final ServicioGenerarComprobante servicioGenerarComprobante;
     private final ServicioComprobanteDispensacion servicioComprobanteDispensacion;
-    private final ServicioActualizarComprobanteD servicioActualizarComprobante;
+    private final ServicioActualizarComprobante servicioActualizarComprobante;
     private final ServicioReporteComprobantePago servicioReportePago;
-    private final ServicioConsultaComprobanteDispensacion servicioConsultaComprobanteD;
+    private final ServicioConsultaComprobante servicioConsultaComprobante;
     private final ServicioConsultaReceta servicioConsultaReceta;
     private final ServicioConsultaComprobantePago servicioConsultaPago;
     private final ServicioRegistrarComprobantePago servicioRegistrarPago;
@@ -60,16 +60,16 @@ public class AdministradorController extends ControladorBase {
     public AdministradorController(ServicioConsultaInformeCompra servicioConsultaInforme,
                                    ServicioEditarInformeCompra servicioEditarInforme,
                                    ServicioGuardarInformeCompra servicioGuardarInforme,
-                                   ServicioConsultaDocumentoCyP servicioConsultaDocumento,
+                                   ServicioConsultarDocumentoCyP servicioConsultaDocumento,
                                    ServicioGuardarDocumentoCyP servicioGuardarDocumento,
                                    ServicioEditarDocumentoCyP servicioEditarDocumento,
                                    ServicioEliminarDocumentoCyP servicioEliminarDocumento,
                                    ServicioEnviarDocumentoCyP servicioEnviarDocumento,
                                    ServicioGenerarComprobante servicioGenerarComprobante,
                                    ServicioComprobanteDispensacion servicioComprobanteDispensacion,
-                                   ServicioActualizarComprobanteD servicioActualizarComprobante,
+                                   ServicioActualizarComprobante servicioActualizarComprobante,
                                    ServicioReporteComprobantePago servicioReportePago,
-                                   ServicioConsultaComprobanteDispensacion servicioConsultaComprobanteD,
+                                   ServicioConsultaComprobante servicioConsultaComprobante,
                                    ServicioConsultaReceta servicioConsultaReceta,
                                    ServicioConsultaComprobantePago servicioConsultaPago,
                                    ServicioRegistrarComprobantePago servicioRegistrarPago,
@@ -87,7 +87,7 @@ public class AdministradorController extends ControladorBase {
         this.servicioComprobanteDispensacion = servicioComprobanteDispensacion;
         this.servicioActualizarComprobante = servicioActualizarComprobante;
         this.servicioReportePago = servicioReportePago;
-        this.servicioConsultaComprobanteD = servicioConsultaComprobanteD;
+        this.servicioConsultaComprobante = servicioConsultaComprobante;
         this.servicioConsultaReceta = servicioConsultaReceta;
         this.servicioConsultaPago = servicioConsultaPago;
         this.servicioRegistrarPago = servicioRegistrarPago;
@@ -468,7 +468,7 @@ public class AdministradorController extends ControladorBase {
         model.addAttribute("hasta", hasta);
         model.addAttribute("estados", ComprobanteDispensacion.Estado.values());
         try {
-            model.addAttribute("comprobantes", servicioConsultaComprobanteD.buscarComprobantes(criterio, estado, null, desde, hasta));
+            model.addAttribute("comprobantes", servicioConsultaComprobante.buscarComprobantes(criterio, estado, null, desde, hasta));
         } catch (NegocioException e) {
             model.addAttribute("error", e.getMessage());
         }
@@ -478,9 +478,9 @@ public class AdministradorController extends ControladorBase {
     @PreAuthorize("hasRole('FARMACEUTICO')")
     @GetMapping(COMPROBANTES_D + "/{id}")
     public String verComprobanteDispensacion(@PathVariable Long id, Model model) {
-        ComprobanteDispensacion c = servicioConsultaComprobanteD.validarExistenciaYPermisos(id, null);
+        ComprobanteDispensacion c = servicioConsultaComprobante.validarExistenciaYPermisos(id, null);
         model.addAttribute("c", c);
-        model.addAttribute("pagos", servicioConsultaComprobanteD.pagosDe(c));
+        model.addAttribute("pagos", servicioConsultaComprobante.pagosDe(c));
         return "dispensacion/comprobante";
     }
 
@@ -488,7 +488,7 @@ public class AdministradorController extends ControladorBase {
     @PreAuthorize("hasRole('FARMACEUTICO')")
     @GetMapping(COMPROBANTES_D + "/{id}/registrar")
     public String registrarComprobanteForm(@PathVariable Long id, Model model) {
-        model.addAttribute("c", servicioConsultaComprobanteD.validarExistenciaYPermisos(id, null));
+        model.addAttribute("c", servicioConsultaComprobante.validarExistenciaYPermisos(id, null));
         return "dispensacion/registrar-comprobante";
     }
 
@@ -505,7 +505,7 @@ public class AdministradorController extends ControladorBase {
     @PreAuthorize("hasRole('FARMACEUTICO')")
     @GetMapping(COMPROBANTES_D + "/{id}/actualizar")
     public String actualizarComprobanteForm(@PathVariable Long id, Model model, RedirectAttributes ra) {
-        ComprobanteDispensacion c = servicioConsultaComprobanteD.validarExistenciaYPermisos(id, null);
+        ComprobanteDispensacion c = servicioConsultaComprobante.validarExistenciaYPermisos(id, null);
         if (!c.getDispensacion().isModificable()) {
             ra.addFlashAttribute("error", "El comprobante está " + c.getEstado().name().toLowerCase() + ": cambio no permitido");
             return "redirect:" + COMPROBANTES_D + "/" + id;

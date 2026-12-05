@@ -71,6 +71,18 @@ mvnw.cmd test
 
 Son 14 pruebas. Recorren los flujos de cada módulo y las reglas de negocio RN-01 a RN-07, comprueban el acceso por rol y verifican que todas las vistas se muestran.
 
+### Ver la base de datos (H2)
+
+Con la aplicación corriendo o detenida, `ver-bd.cmd` abre la consola web de H2 en <http://localhost:8082>, ya conectada a `./data/farmacia_hnal` (usuario `sa`, sin contraseña). La base admite las dos conexiones a la vez (`AUTO_SERVER=TRUE`).
+
+### Despliegue en Tomcat (diagrama 5.3)
+
+```bash
+mvnw.cmd package              # genera target/SistemaFarmaciaHNAL.war
+```
+
+Copie `SistemaFarmaciaHNAL.war` a la carpeta `webapps/` de Apache Tomcat 10 con JDK 17, y defina `SPRING_PROFILES_ACTIVE=postgres` y las variables de la tabla anterior. El mismo archivo también arranca solo con `java -jar target/SistemaFarmaciaHNAL.war`.
+
 ## Usuarios de demostración
 
 Todos usan la contraseña **`Farmacia2026`**:

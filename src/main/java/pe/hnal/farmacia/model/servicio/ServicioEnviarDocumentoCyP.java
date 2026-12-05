@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 
 /**
  * CUS-08 Enviar Documento de Costo y Presupuesto.
- * Componente Model del diagrama 4.6.8 (en el diagrama: "ServicioEnciarDocumentoCyP");
+ * Componente Model del diagrama 4.6.8;
  * mensaje 1.1.1 verificarYRegistrarEnvio() del diagrama de secuencia 4.5.8. Accede a tblDocumentoCyP.
  */
 @Service

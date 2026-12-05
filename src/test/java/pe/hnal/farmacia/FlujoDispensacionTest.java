@@ -25,10 +25,10 @@ class FlujoDispensacionTest {
 
     @Autowired ServicioGenerarComprobante generar;
     @Autowired ServicioComprobanteDispensacion registrar;
-    @Autowired ServicioActualizarComprobanteD actualizar;
+    @Autowired ServicioActualizarComprobante actualizar;
     @Autowired ServicioRegistrarComprobantePago registrarPago;
     @Autowired ServicioConsultaComprobantePago consultaPago;
-    @Autowired ServicioConsultaComprobanteDispensacion consultaComprobante;
+    @Autowired ServicioConsultaComprobante consultaComprobante;
     @Autowired ServicioReporteComprobantePago reporte;
     @Autowired ServicioConsultaMedicamentoFaltante faltantes;
     @Autowired RecetaMedicaRepository recetas;

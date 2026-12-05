@@ -12,16 +12,16 @@ import java.util.List;
 
 /**
  * CUS-13 Consultar Comprobante de Dispensación.
- * Mensaje 1.1.1 validarExistenciaYPermisos() del diagrama de secuencia 4.5.13.
+ * Componente Model del diagrama 4.6.13; mensaje 1.1.1 validarExistenciaYPermisos() del diagrama de secuencia 4.5.13.
  * Accede a tblComprobanteDispensacion (y a tblRecetaMedica / tblPacientes por sus asociaciones).
  */
 @Service
-public class ServicioConsultaComprobanteDispensacion {
+public class ServicioConsultaComprobante {
 
     private final ComprobanteDispensacionRepository comprobantes;
     private final ComprobantePagoRepository pagos;
 
-    public ServicioConsultaComprobanteDispensacion(ComprobanteDispensacionRepository comprobantes,
+    public ServicioConsultaComprobante(ComprobanteDispensacionRepository comprobantes,
                                                    ComprobantePagoRepository pagos) {
         this.comprobantes = comprobantes;
         this.pagos = pagos;

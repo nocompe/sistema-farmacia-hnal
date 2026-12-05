@@ -15,18 +15,18 @@ import java.util.Optional;
 
 /**
  * CUS-11 Actualizar Comprobante de Dispensación.
- * Componente Model del diagrama 4.6.11; mensaje 1.1.1 validarComprobanteYPermisos() del diagrama de secuencia 4.5.11
- * (en el diagrama: "validarComrprobanteYPermisos"). Accede a tblComprobanteDispensacion.
+ * Componente Model del diagrama 4.6.11; mensaje 1.1.1 validarComprobanteYPermisos() del diagrama de secuencia 4.5.11.
+ * Accede a tblComprobanteDispensacion.
  */
 @Service
-public class ServicioActualizarComprobanteD {
+public class ServicioActualizarComprobante {
 
     private final ComprobanteDispensacionRepository comprobantes;
     private final ComprobantePagoRepository pagos;
     private final UsuarioRepository usuarios;
     private final DetalleEntrega detalle;
 
-    public ServicioActualizarComprobanteD(ComprobanteDispensacionRepository comprobantes, ComprobantePagoRepository pagos,
+    public ServicioActualizarComprobante(ComprobanteDispensacionRepository comprobantes, ComprobantePagoRepository pagos,
                                           UsuarioRepository usuarios, DetalleEntrega detalle) {
         this.comprobantes = comprobantes;
         this.pagos = pagos;

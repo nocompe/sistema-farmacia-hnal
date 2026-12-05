@@ -12,15 +12,15 @@ import java.util.List;
 
 /**
  * CUS-04 Consultar Documento de Costo y Presupuesto.
- * Mensaje 1.1.1 validarYBuscarDocumento() del diagrama de secuencia 4.5.4. Accede a tblDocumentoCyP.
+ * Componente Model del diagrama 4.6.4; mensaje 1.1.1 validarYBuscarDocumento() del diagrama de secuencia 4.5.4. Accede a tblDocumentoCyP.
  */
 @Service
-public class ServicioConsultaDocumentoCyP {
+public class ServicioConsultarDocumentoCyP {
 
     private final DocumentoCostoPresupuestoRepository documentos;
     private final RegistroProductoRepository productos;
 
-    public ServicioConsultaDocumentoCyP(DocumentoCostoPresupuestoRepository documentos, RegistroProductoRepository productos) {
+    public ServicioConsultarDocumentoCyP(DocumentoCostoPresupuestoRepository documentos, RegistroProductoRepository productos) {
         this.documentos = documentos;
         this.productos = productos;
     }
