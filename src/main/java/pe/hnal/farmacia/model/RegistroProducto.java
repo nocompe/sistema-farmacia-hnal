@@ -11,7 +11,7 @@ import java.time.temporal.ChronoUnit;
 
 /** tblRegistroProducto: catálogo de productos farmacéuticos con su stock. */
 @Entity
-@Table(name = "tblRegistroProducto")
+@Table(name = "tblRegistroProducto", indexes = {@Index(name = "ix_producto_nombre", columnList = "nombre_producto")})
 @Getter @Setter @NoArgsConstructor
 public class RegistroProducto {
 

@@ -26,7 +26,7 @@
         <small>Departamento de Farmacia · Lima, Perú</small>
     </section>
 
-    <section class="form">
+    <section class="form" data-componente="LoginView.html" data-cus="CUS-18 CUS-19 CUS-21">
         <!--
           CUS-18 Iniciar Sesión (especificación 3.5.18, prototipo, actividades 4.4.1.1)
           View "IniciarSesionView" (secuencia 4.5.18) — componentes LoginView.html / Login.java (4.6.18)
@@ -38,9 +38,9 @@
 
             <div class="msg error" th:if="${param.error}">Correo o contraseña incorrectos.</div>
             <div class="msg error" th:if="${param.inactivo}">Su cuenta está inactiva. Comuníquese con el Administrador de Sistema.</div>
-            <div class="msg info" th:if="${param.salida}">La sesión se cerró correctamente.</div>
+            <div class="msg info" th:if="${param.salida}" data-componente="ConfirmacionView.html" data-cus="CUS-23">La sesión se cerró correctamente.</div>
             <div class="msg aviso" th:if="${param.expirada}">Su sesión expiró. Vuelva a iniciar sesión.</div>
-            <div class="msg ok" th:if="${ok}" th:text="${ok}"></div>
+            <div class="msg ok" th:if="${ok}" th:text="${ok}" data-componente="RecuperadoexitosoView.html" data-cus="CUS-21"></div>
 
             <form th:action="@{/login}" method="post">
                 <div class="fila">
@@ -54,7 +54,7 @@
                     </div>
                 </div>
                 <div class="pie">
-                    <button class="btn" type="submit">Iniciar sesión</button>
+                    <button class="btn" type="submit" data-componente="Login.java" data-cus="CUS-18 CUS-20 CUS-22">Iniciar sesión</button>
                     <button class="btn sec" type="reset">Cancelar</button>
                 </div>
             </form>

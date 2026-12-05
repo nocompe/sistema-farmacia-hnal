@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 
 /** tblComprobanteDispensacion (EN-05). Estados: Generado, Pendiente, Atendido, Anulado. */
 @Entity
-@Table(name = "tblComprobanteDispensacion")
+@Table(name = "tblComprobanteDispensacion", indexes = {@Index(name = "ix_comp_disp_estado_fecha", columnList = "estado, fechaEmision")})
 @Getter @Setter @NoArgsConstructor
 public class ComprobanteDispensacion {
 

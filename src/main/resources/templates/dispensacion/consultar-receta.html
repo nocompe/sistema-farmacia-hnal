@@ -8,10 +8,10 @@
   View "ConsultarRecetaView" (secuencia 4.5.14) — componentes ConsultarReceta.java / Filtros.java / Consultar.java / Validacion.view / Receta.view (4.6.14)
   1: SeleccionarOpcionConsultarReceta() → 1.1 AdministradorController.consultarReceta(codigo)
 -->
-<div id="contenido">
+<div id="contenido" data-componente="ConsultarReceta.java">
     <div class="tarjeta prototipo">
         <header class="proto-cab"><h1>Consultar Receta Médica</h1><p class="sub">Permite revisar los medicamentos y las indicaciones de una receta médica.</p></header>
-        <form th:action="@{/dispensacion/recetas}" method="get">
+        <form th:action="@{/dispensacion/recetas}" method="get" data-componente="Filtros.java" data-cus="CUS-14 CUS-09">
             <div class="campos">
                 <div>
                     <label for="codigo">Código de receta / Paciente / DNI</label>
@@ -26,13 +26,13 @@
                 </div>
             </div>
             <div class="pie">
-                <button class="btn" type="submit">Consultar</button>
+                <button class="btn" type="submit" data-componente="Consultar.java">Consultar</button>
                 <a class="btn sec" th:href="@{/dispensacion/recetas}">Cancelar</a>
             </div>
         </form>
     </div>
 
-    <div class="tarjeta">
+    <div class="tarjeta" data-componente="Receta.view">
         <h2>Recetas médicas</h2>
         <div class="tabla-wrap">
             <table>
@@ -48,7 +48,7 @@
                     <td class="num" th:text="${r.detalles.size()}"></td>
                     <td><span th:class="${@fmt.clase(r.estado)}" th:text="${@fmt.estado(r.estado)}"></span></td>
                 </tr>
-                <tr th:if="${#lists.isEmpty(recetas)}"><td colspan="8" class="vacio">La receta no existe o no coincide con el criterio.</td></tr>
+                <tr th:if="${#lists.isEmpty(recetas)}" data-componente="Validacion.view"><td colspan="8" class="vacio">La receta no existe o no coincide con el criterio.</td></tr>
                 </tbody>
             </table>
         </div>

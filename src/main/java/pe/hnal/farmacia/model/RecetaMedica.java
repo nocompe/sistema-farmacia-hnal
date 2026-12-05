@@ -11,7 +11,7 @@ import java.util.List;
 
 /** tblRecetaMedica (EN-03). Estados: Emitida, Validada, Atendida, Anulada. */
 @Entity
-@Table(name = "tblRecetaMedica")
+@Table(name = "tblRecetaMedica", indexes = {@Index(name = "ix_receta_estado_fecha", columnList = "estado, fechaEmision")})
 @Getter @Setter @NoArgsConstructor
 public class RecetaMedica {
 

@@ -8,17 +8,17 @@
   View "EliminarDocView" (secuencia 4.5.7) — componentes EliminarDocumento.java / Filtrar.java / SeleccionarDocumento.java / Eliminar.java / Advertencia.view / DocumentoEliminado.view (4.6.7)
   1: ingresarDatosEliminacion() → 1.1 AdministradorController.eliminarDocumento(datosElim)
 -->
-<div id="contenido">
+<div id="contenido" data-componente="EliminarDocumento.java">
     <div class="tarjeta prototipo">
         <header class="proto-cab"><h1>Eliminar Documento</h1><p class="sub">Permite retirar un documento de costo y presupuesto según los permisos.</p></header>
-        <div class="msg aviso">
+        <div class="msg aviso" data-componente="Advertencia.view">
             La eliminación es lógica: el documento queda <b>anulado</b> y se conserva su registro para trazabilidad.
             No se eliminan documentos aprobados ni vinculados a un informe de compra.
         </div>
         <form th:action="@{/compras/documentos/{id}/eliminar(id=${doc.id})}" method="post"
               data-confirmar="¿Confirma la eliminación (anulación) del documento?">
             <div class="campos">
-                <div>
+                <div data-componente="SeleccionarDocumento.java">
                     <label>Código del documento</label>
                     <input th:value="${doc.codigo + ' · ' + doc.areaSolicitante + ' · ' + @fmt.soles(doc.importeTotal)}" readonly>
                 </div>
@@ -32,7 +32,7 @@
                 </div>
             </div>
             <div class="pie">
-                <button class="btn rojo" type="submit" th:disabled="${!doc.editable}">Eliminar</button>
+                <button class="btn rojo" type="submit" th:disabled="${!doc.editable}" data-componente="Eliminar.java">Eliminar</button>
                 <a class="btn sec" th:href="@{/compras/documentos/{id}(id=${doc.id})}">Cancelar</a>
             </div>
         </form>

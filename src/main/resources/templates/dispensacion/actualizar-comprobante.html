@@ -8,10 +8,10 @@
   View "actualizarCompView" (secuencia 4.5.11) — componentes ActualizarComprobante.java / Filtros.java / Editar.java / Guardar.java / Validacion.view / DatosActualizados.view (4.6.11)
   1: ingresarDatosActualizacion() → 1.1 AdministradorController.actualizarComprobante(datos, motivo)
 -->
-<div id="contenido">
+<div id="contenido" data-componente="ActualizarComprobante.java">
     <div class="tarjeta prototipo" style="max-width:1000px">
         <header class="proto-cab"><h1>Actualizar Comprobante de Dispensación</h1><p class="sub">Permite corregir información permitida de un comprobante de dispensación.</p></header>
-        <div class="msg info" th:if="${pagado}">
+        <div class="msg info" th:if="${pagado}" data-componente="Validacion.view">
             El pago ya fue registrado: solo pueden corregirse las observaciones. Para cambiar cantidades, Caja debe anular primero el comprobante de pago.
         </div>
         <form th:action="@{/dispensacion/comprobantes/{id}/actualizar(id=${c.id})}" method="post">
@@ -47,7 +47,7 @@
                 </div>
             </div>
             <div class="pie">
-                <button class="btn" type="submit">Guardar cambios</button>
+                <button class="btn" type="submit" data-componente="Guardar.java">Guardar cambios</button>
                 <a class="btn sec" th:href="@{/dispensacion/comprobantes/{id}(id=${c.id})}">Cancelar</a>
             </div>
         </form>

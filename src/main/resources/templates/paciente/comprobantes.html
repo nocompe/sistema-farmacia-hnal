@@ -9,10 +9,10 @@
   CUS-15 Consultar Comprobante de Pago (3.5.15, secuencia 4.5.15)          → UsuarioController.consultarComprobantePago()
   Solo se muestran los comprobantes que corresponden al paciente (flujo alterno: se restringe el acceso).
 -->
-<div id="contenido">
+<div id="contenido" data-componente="ConsultarComprobanteD.java ConsultarComprobanteP.java" data-cus="CUS-13 CUS-15">
     <div class="tarjeta prototipo">
         <header class="proto-cab"><h1>Consultar mis comprobantes</h1><p class="sub">Permite consultar la constancia de dispensación de medicamentos.</p></header>
-        <form th:action="@{/paciente/comprobantes}" method="get">
+        <form th:action="@{/paciente/comprobantes}" method="get" data-componente="Filtros.java" data-cus="CUS-13 CUS-15">
             <div class="campos">
                 <div class="ancho">
                     <label for="criterio">N.º comprobante / receta / referencia</label>
@@ -28,13 +28,13 @@
                 </div>
             </div>
             <div class="pie">
-                <button class="btn" type="submit">Buscar</button>
+                <button class="btn" type="submit" data-componente="Buscar.java" data-cus="CUS-13 CUS-15">Buscar</button>
                 <a class="btn sec" th:href="@{/paciente/comprobantes}">Cancelar</a>
             </div>
         </form>
     </div>
 
-    <div class="tarjeta">
+    <div class="tarjeta" data-componente="ComprobanteDispensacion.view" data-cus="CUS-13">
         <h2>Comprobantes de dispensación</h2>
         <div class="tabla-wrap">
             <table>
@@ -48,13 +48,13 @@
                     <td><span th:class="${@fmt.clase(c.estado)}" th:text="${@fmt.estado(c.estado)}"></span></td>
                     <td><a class="btn sec peq" th:href="@{/paciente/dispensacion/{id}(id=${c.id})}">Ver</a></td>
                 </tr>
-                <tr th:if="${dispensaciones == null or #lists.isEmpty(dispensaciones)}"><td colspan="6" class="vacio">No tiene comprobantes de dispensación.</td></tr>
+                <tr th:if="${dispensaciones == null or #lists.isEmpty(dispensaciones)}" data-componente="Validacion.view" data-cus="CUS-13"><td colspan="6" class="vacio">No tiene comprobantes de dispensación.</td></tr>
                 </tbody>
             </table>
         </div>
     </div>
 
-    <div class="tarjeta">
+    <div class="tarjeta" data-componente="ComprobanteP.view" data-cus="CUS-15">
         <h2>Comprobantes de pago</h2>
         <div class="tabla-wrap">
             <table>
@@ -68,7 +68,7 @@
                     <td><span th:class="${@fmt.clase(p.estado)}" th:text="${@fmt.estado(p.estado)}"></span></td>
                     <td><a class="btn sec peq" th:href="@{/paciente/pago/{id}(id=${p.id})}">Ver</a></td>
                 </tr>
-                <tr th:if="${pagos == null or #lists.isEmpty(pagos)}"><td colspan="6" class="vacio">No tiene comprobantes de pago.</td></tr>
+                <tr th:if="${pagos == null or #lists.isEmpty(pagos)}" data-componente="Validacion.view" data-cus="CUS-15"><td colspan="6" class="vacio">No tiene comprobantes de pago.</td></tr>
                 </tbody>
             </table>
         </div>

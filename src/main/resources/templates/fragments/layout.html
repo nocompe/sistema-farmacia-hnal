@@ -19,7 +19,7 @@
             <span><strong>Farmacia HNAL</strong><small>Hospital Nacional Arzobispo Loayza</small></span>
         </a>
 
-        <nav class="menu" aria-label="Menú principal">
+        <nav class="menu" aria-label="Menú principal" data-componente="ModuloDatos.java" data-cus="CUS-20 CUS-22 CUS-23">
             <a th:href="@{/}" data-exacto>Inicio</a>
 
             <!-- Módulo de Gestión de Productos Farmacéuticos (MS-01) -->
@@ -79,8 +79,8 @@
 
     <div class="columna">
         <main class="contenido" id="principal">
-            <div class="msg ok" th:if="${ok}" th:text="${ok}" role="status"></div>
-            <div class="msg error" th:if="${error}" th:text="${error}" role="alert"></div>
+            <div class="msg ok" th:if="${ok}" th:text="${ok}" role="status" data-componente="UsuarioCreadoView.html ConfirmacionView.html" data-cus="CUS-19 CUS-20 CUS-22"></div>
+            <div class="msg error" th:if="${error}" th:text="${error}" role="alert" data-componente="Validacion.view" data-cus="CUS-01 CUS-02 CUS-03 CUS-04 CUS-05 CUS-06 CUS-08 CUS-09 CUS-10 CUS-11 CUS-12 CUS-13 CUS-14 CUS-15 CUS-16 CUS-17"></div>
             <th:block th:replace="${contenido}"></th:block>
         </main>
     </div>

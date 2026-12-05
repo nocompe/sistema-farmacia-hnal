@@ -50,7 +50,7 @@ El Jefe de Farmacia revisa el documento enviado (aprobar u observar, RN-03) en `
 | **CUS-14** Consultar Receta Médica | Farmacéutico | 3.5.14 | 4.3.1.4 | `ConsultarRecetaView` | `consultarReceta(codigo)` | `ServicioConsultaReceta.validarYBuscarReceta()` | ConsultarReceta.java / Filtros.java / Consultar.java / Validacion.view / Receta.view | `dispensacion/consultar-receta` · `GET /dispensacion/recetas` | tblRecetaMedica, tblDetalleReceta, tblMedicoEspecialista, tblPacientes |
 | **CUS-15** Consultar Comprobante de Pago | Caja · Paciente | 3.5.15 | 4.3.1.6 | `ConsultarCompPagoView` | `AdministradorController.consultarComprobantePago()` · `UsuarioController.consultarComprobantePago()` | `ServicioConsultaComprobantePago.verificarReferenciaYPermiso()` | ConsultarComprobanteP.java / Filtros.java / Buscar.java / Validacion.view / ComprobanteP.view | `caja/consultar-pago` · `/caja/comprobantes`; `/paciente/pago/{id}` | tblComprobantePago |
 | **CUS-16** Registrar Comprobante de Pago | Caja | 3.5.16 | 4.3.1.8 | `registrarCompPagoView` | `registrarComprobantePago(datos)` | `ServicioRegistrarComprobantePago.validarYRegistrarPago()` | RegistrarComprobanteP.java / RegistrarPago.java / Validacion.view / RegistroCompleto.view | `caja/registrar-pago` · `/caja/pagar/{atencion}` | tblComprobantePago, tblDispensacion |
-| **CUS-17** Consultar Estado de Medicamentos Faltantes | Farmacéutico (también lo ven los jefes) | 3.5.17 | 4.3.1.9 | `consulEstadoMedicamentoView` | `consultarEstadoMedicamento(criterios)` | `ServicioConsultaMedicamentoFaltante.validarYRecuperarExistencias()` | ConsultarEstadoMedicamentos.java / Filtros.java / ConsultarEstado.java / Validacion.view / InformacionMedicamento.view | `dispensacion/consultar-faltantes` · `GET /dispensacion/faltantes` | tblRegistroProducto, tblDetalleReceta |
+| **CUS-17** Consultar Estado de Medicamentos Faltantes | Farmacéutico (también lo ven los jefes) | 3.5.17 | 4.3.1.9 | `consulEstadoMedicView` | `consultarEstadoMedicamento(criterios)` | `ServicioConsultaMedicamentoFaltante.validarYRecuperarExistencias()` | ConsultarEstadoMedicamentos.java / Filtros.java / ConsultarEstado.java / Validacion.view / InformacionMedicamento.view | `dispensacion/consultar-faltantes` · `GET /dispensacion/faltantes` | tblRegistroProducto, tblDetalleReceta |
 
 ## Módulo de Seguridad
 
@@ -78,6 +78,126 @@ Después de CUS-18, `UsuarioController.resultadoAccesoSegunRol()` (`GET /`) mues
 | RN-07: la entrega registrada descuenta el stock | `ServicioComprobanteDispensacion.validarComprobante()` |
 
 Las pruebas automáticas (`src/test`) recorren estos flujos por CUS: `FlujoCompraTest` (CUS-01 a CUS-08), `FlujoDispensacionTest` (CUS-09 a CUS-17) y `SeguridadYVistasTest` (CUS-18 a CUS-23, acceso por rol y renderizado de todas las vistas).
+
+## Componentes View en las pantallas
+
+Cada componente del paquete View de los diagramas 4.6 está marcado en el HTML (`src/main/resources/templates/`) con el atributo `data-componente="<nombre>"`, así que se encuentra en el código buscando su nombre. Cuando el elemento está en una plantilla que comparten varios CUS, lleva además `data-cus` con los casos de uso a los que corresponde. Los dos atributos no se ven en pantalla.
+
+| CUS | Componente (4.6) | Archivo | Elemento en pantalla |
+|---|---|---|---|
+| CUS-01 | ConsultarInforme.java | `compras/consultar-informe.html` | contenedor principal de la pantalla |
+| CUS-01 | Filtrar.java | `compras/consultar-informe.html` | formulario de filtros (n.º de informe o proveedor, estado, fechas) |
+| CUS-01 | Buscar.java | `compras/consultar-informe.html` | botón Buscar |
+| CUS-01 | Validacion.view | `compras/consultar-informe.html` y `fragments/layout.html` | fila «No se encontraron informes…» y mensaje de error |
+| CUS-01 | InformeCompra.view | `compras/consultar-informe.html` y `compras/informe.html` | tabla de resultados y detalle del informe |
+| CUS-02 | Editar.java | `compras/editar-informe.html` | contenedor principal de la pantalla de edición |
+| CUS-02 | Filtrar.java | `compras/consultar-informe.html` | formulario de filtros con el que se ubica el informe (`data-cus`) |
+| CUS-02 | Guardar.java | `compras/editar-informe.html` | botón Guardar cambios |
+| CUS-02 | Validacion.view | `compras/editar-informe.html` y `fragments/layout.html` | mensajes de error de los campos y mensaje de error |
+| CUS-02 | InformeCompra.view | `compras/informe.html` | detalle del informe actualizado (`data-cus`) |
+| CUS-03 | GuardarInforme.java | `compras/guardar-informe.html` | contenedor principal de la pantalla |
+| CUS-03 | CompletarDatos.java | `compras/guardar-informe.html` | campos del informe (n.º, proveedor, fecha, documento, orden, observaciones) |
+| CUS-03 | Guardar.java | `compras/guardar-informe.html` | botón Guardar informe |
+| CUS-03 | VerificarDatos.java | `compras/guardar-informe.html` | botón Guardar informe (envía los datos a verificar) |
+| CUS-03 | Validacion.view | `compras/guardar-informe.html` y `fragments/layout.html` | aviso RN-01, mensajes de error de los campos y mensaje de error |
+| CUS-03 | InformeCompra.view | `compras/informe.html` | detalle del informe guardado (`data-cus`) |
+| CUS-04 | ConsultarDocumento.java | `compras/consultar-documento.html` | contenedor principal de la pantalla |
+| CUS-04 | Filtrar.java | `compras/consultar-documento.html` | formulario de filtros (n.º o área, estado, fechas) |
+| CUS-04 | Consultar.java | `compras/consultar-documento.html` | botón Consultar |
+| CUS-04 | Validacion.view | `compras/consultar-documento.html` y `fragments/layout.html` | fila «No hay coincidencias…» y mensaje de error |
+| CUS-04 | DocumentoCyP | `compras/consultar-documento.html` y `compras/documento.html` | tabla de resultados y detalle del documento |
+| CUS-05 | GuardarDocumento.java | `compras/guardar-documento.html` | contenedor principal de la pantalla |
+| CUS-05 | CompletarDatos.java | `compras/guardar-documento.html` | campos del documento (área, fecha, observaciones) |
+| CUS-05 | Guardar.java | `compras/guardar-documento.html` | botón Guardar |
+| CUS-05 | Validacion.view | `compras/guardar-documento.html` y `fragments/layout.html` | mensajes de error de los campos y mensaje de error |
+| CUS-05 | DocumentoRegistrado.view | `compras/documento.html` | ficha con los datos del documento registrado (`data-cus`) |
+| CUS-06 | Editar.java | `compras/editar-documento.html` | contenedor principal de la pantalla de edición |
+| CUS-06 | Filtrar.java | `compras/consultar-documento.html` | formulario de filtros con el que se ubica el documento (`data-cus`) |
+| CUS-06 | Actualizar.java | `compras/editar-documento.html` | botón Actualizar |
+| CUS-06 | Validacion.view | `compras/editar-documento.html` y `fragments/layout.html` | mensaje de error del campo y mensaje de error |
+| CUS-06 | DocumentoActualizado | `compras/documento.html` | dato «Última modificación» del documento (`data-cus`) |
+| CUS-07 | EliminarDocumento.java | `compras/eliminar-documento.html` | contenedor principal de la pantalla |
+| CUS-07 | Filtrar.java | `compras/consultar-documento.html` | formulario de filtros con el que se ubica el documento (`data-cus`) |
+| CUS-07 | SeleccionarDocumento.java | `compras/eliminar-documento.html` | campo del documento seleccionado (código, área e importe) |
+| CUS-07 | Eliminar.java | `compras/eliminar-documento.html` | botón Eliminar |
+| CUS-07 | Advertencia.view | `compras/eliminar-documento.html` | aviso de eliminación lógica |
+| CUS-07 | DocumentoEliminado.view | `compras/documento.html` | mensaje «Documento anulado» con el motivo (`data-cus`) |
+| CUS-08 | ExportarDocumento.java | `compras/enviar-documento.html` | contenedor principal de la pantalla |
+| CUS-08 | Destinatario.java | `compras/enviar-documento.html` | campo Destinatario |
+| CUS-08 | Enviar.java | `compras/enviar-documento.html` | botón Enviar |
+| CUS-08 | Validacion.view | `compras/enviar-documento.html` y `fragments/layout.html` | mensajes de error de los campos y mensaje de error |
+| CUS-08 | DocumentoEnviado.view | `compras/documento.html` | dato «Enviado a» (destinatario y fecha de envío) (`data-cus`) |
+| CUS-09 | GenerarComprobante.java | `dispensacion/generar-comprobante.html` | contenedor principal de la pantalla |
+| CUS-09 | Filtros.java | `dispensacion/consultar-receta.html` | formulario de filtros con el que se ubica la receta (`data-cus`) |
+| CUS-09 | SeleccionarReceta.java | `dispensacion/generar-comprobante.html` | campos de la receta seleccionada (n.º y paciente) |
+| CUS-09 | Generar.java | `dispensacion/generar-comprobante.html` | botón Generar |
+| CUS-09 | Validacion.view | `dispensacion/generar-comprobante.html` y `fragments/layout.html` | indicador de stock insuficiente o vencido y mensaje de error |
+| CUS-09 | ComprobanteGenerado.view | `dispensacion/comprobante.html` | comprobante de dispensación generado (`data-cus`) |
+| CUS-10 | RegistrarComprobanteD.java | `dispensacion/registrar-comprobante.html` | contenedor principal de la pantalla |
+| CUS-10 | VerificarDatos.view | `dispensacion/registrar-comprobante.html` | datos del comprobante por verificar (n.º, receta, paciente, estado) |
+| CUS-10 | Registrar.java | `dispensacion/registrar-comprobante.html` | botón Registrar |
+| CUS-10 | Validacion.view | `dispensacion/registrar-comprobante.html` y `fragments/layout.html` | aviso de pago pendiente y mensaje de error |
+| CUS-10 | RegistroCompleto.view | `dispensacion/comprobante.html` | estado del comprobante registrado (`data-cus`) |
+| CUS-11 | ActualizarComprobante.java | `dispensacion/actualizar-comprobante.html` | contenedor principal de la pantalla |
+| CUS-11 | Filtros.java | `dispensacion/consultar-comprobante.html` | formulario de filtros con el que se ubica el comprobante (`data-cus`) |
+| CUS-11 | Editar.java | `dispensacion/comprobante.html` | botón Actualizar Comprobante del detalle (`data-cus`) |
+| CUS-11 | Guardar.java | `dispensacion/actualizar-comprobante.html` | botón Guardar cambios |
+| CUS-11 | Validacion.view | `dispensacion/actualizar-comprobante.html` y `fragments/layout.html` | aviso de pago ya registrado y mensaje de error |
+| CUS-11 | DatosActualizados.view | `dispensacion/comprobante.html` | dato «Última corrección» del comprobante (`data-cus`) |
+| CUS-12 | ReporteComprobanteP.java | `caja/reporte.html` | contenedor principal de la pantalla |
+| CUS-12 | DefinirDatos.java | `caja/reporte.html` | campos de criterios (fechas, medio de pago, estado) |
+| CUS-12 | Generar.java | `caja/reporte.html` | botón Generar reporte |
+| CUS-12 | Validacion.view | `caja/reporte.html` y `fragments/layout.html` | mensaje «No se registraron pagos…» y mensaje de error |
+| CUS-12 | ReportePresentado.view | `caja/reporte.html` | tabla del reporte |
+| CUS-13 | ConsultarComprobanteD.java | `dispensacion/consultar-comprobante.html` y `paciente/comprobantes.html` | contenedor principal de la pantalla (farmacéutico y paciente) |
+| CUS-13 | Filtros.java | `dispensacion/consultar-comprobante.html` y `paciente/comprobantes.html` | formulario de filtros |
+| CUS-13 | Buscar.java | `dispensacion/consultar-comprobante.html` y `paciente/comprobantes.html` | botón Buscar |
+| CUS-13 | Validacion.view | `dispensacion/consultar-comprobante.html`, `paciente/comprobantes.html` y `fragments/layout.html` | fila «No se encontraron comprobantes…» y mensaje de error |
+| CUS-13 | ComprobanteDispensacion.view | `dispensacion/consultar-comprobante.html`, `paciente/comprobantes.html` y `dispensacion/comprobante.html` | tabla de resultados y detalle del comprobante |
+| CUS-14 | ConsultarReceta.java | `dispensacion/consultar-receta.html` | contenedor principal de la pantalla |
+| CUS-14 | Filtros.java | `dispensacion/consultar-receta.html` | formulario de filtros (código, paciente o DNI, estado) |
+| CUS-14 | Consultar.java | `dispensacion/consultar-receta.html` | botón Consultar |
+| CUS-14 | Validacion.view | `dispensacion/consultar-receta.html` y `fragments/layout.html` | fila «La receta no existe…» y mensaje de error |
+| CUS-14 | Receta.view | `dispensacion/consultar-receta.html` y `dispensacion/receta.html` | tabla de resultados y detalle de la receta |
+| CUS-15 | ConsultarComprobanteP.java | `caja/consultar-pago.html` y `paciente/comprobantes.html` | contenedor principal de la pantalla (Caja y paciente) |
+| CUS-15 | Filtros.java | `caja/consultar-pago.html` y `paciente/comprobantes.html` | formulario de filtros |
+| CUS-15 | Buscar.java | `caja/consultar-pago.html` y `paciente/comprobantes.html` | botón Buscar |
+| CUS-15 | Validacion.view | `caja/consultar-pago.html`, `paciente/comprobantes.html` y `fragments/layout.html` | fila «No existe el comprobante buscado» y mensaje de error |
+| CUS-15 | ComprobanteP.view | `caja/consultar-pago.html`, `paciente/comprobantes.html` y `caja/comprobante.html` | tabla de resultados y detalle del comprobante de pago |
+| CUS-16 | RegistrarComprobanteP.java | `caja/registrar-pago.html` | contenedor principal de la pantalla |
+| CUS-16 | RegistrarPago.java | `caja/registrar-pago.html` | formulario de pago (importe, medio de pago, referencia y botón Registrar pago) |
+| CUS-16 | Validacion.view | `fragments/layout.html` | mensaje de error (la pantalla no tiene otro bloque de validación) |
+| CUS-16 | RegistroCompleto.view | `caja/comprobante.html` | comprobante de pago emitido (`data-cus`) |
+| CUS-17 | ConsultarEstadoMedicamentos.java | `dispensacion/consultar-faltantes.html` | contenedor principal de la pantalla |
+| CUS-17 | Filtros.java | `dispensacion/consultar-faltantes.html` | formulario de filtros (medicamento, estado) |
+| CUS-17 | ConsultarEstado.java | `dispensacion/consultar-faltantes.html` | botón Consultar estado |
+| CUS-17 | Validacion.view | `dispensacion/consultar-faltantes.html` y `fragments/layout.html` | fila «No se identificó el producto…» y mensaje de error |
+| CUS-17 | InformacionMedicamento.view | `dispensacion/consultar-faltantes.html` | tabla de existencias y situación |
+| CUS-18 | LoginView.html | `login.html` | panel de inicio de sesión |
+| CUS-18 | Login.java | `login.html` | botón Iniciar sesión |
+| CUS-19 | LoginView.html | `login.html` | panel de inicio de sesión del Administrador (`data-cus`) |
+| CUS-19 | RegistrarUsuario.java | `admin/registrar-usuario.html` | contenedor principal de la pantalla |
+| CUS-19 | ConfirmacionDatos.java | `admin/registrar-usuario.html` | formulario de datos del usuario con el botón Registrar |
+| CUS-19 | UsuarioCreadoView.html | `fragments/layout.html` | mensaje de éxito «Usuario … registrado» (`data-cus`) |
+| CUS-20 | Login.java | `login.html` | botón Iniciar sesión (`data-cus`) |
+| CUS-20 | ModuloDatos.java | `fragments/layout.html` | menú lateral (Administración › Usuarios) (`data-cus`) |
+| CUS-20 | ActualizarDatos.java | `admin/actualizar-usuario.html` | campos de la cuenta (correo, rol, estado, nombres, teléfono) |
+| CUS-20 | ConfirmacionDatos.java | `admin/actualizar-usuario.html` | botón Guardar cambios |
+| CUS-20 | ConfirmacionView.html | `fragments/layout.html` | mensaje de éxito «La cuenta quedó actualizada…» (`data-cus`) |
+| CUS-21 | LoginView.html | `login.html` | panel de inicio de sesión con el enlace «¿Olvidó su contraseña?» (`data-cus`) |
+| CUS-21 | RecuperarContraseña.java | `cuenta/recuperar.html` y `cuenta/restablecer.html` | panel de recuperación (pasos 1 y 3) |
+| CUS-21 | ConfirmacionIdentidad.java | `cuenta/restablecer.html` | campos de código de verificación y nueva contraseña |
+| CUS-21 | InformacioninsuficienteView.html | `cuenta/recuperar.html` y `cuenta/restablecer.html` | mensaje de error (correo inválido, código incorrecto o vencido) |
+| CUS-21 | RecuperadoexitosoView.html | `login.html` | mensaje de éxito «Contraseña restablecida…» (`data-cus`) |
+| CUS-22 | Login.java | `login.html` | botón Iniciar sesión (`data-cus`) |
+| CUS-22 | ModuloDatos.java | `fragments/layout.html` | menú lateral (Mi cuenta › Cambiar Contraseña) (`data-cus`) |
+| CUS-22 | CambiarContraseña.java | `cuenta/clave.html` | contenedor principal de la pantalla |
+| CUS-22 | Confirmacion.java | `cuenta/clave.html` | botón Guardar contraseña |
+| CUS-22 | ConfirmacionView.html | `fragments/layout.html` | mensaje de éxito «La nueva contraseña quedó activa» (`data-cus`) |
+| CUS-23 | ModuloDatos.java | `fragments/layout.html` | menú lateral (Mi cuenta › Cerrar Sesión) (`data-cus`) |
+| CUS-23 | CerrarSesion.java | `salir.html` | contenedor principal de la pantalla Cerrar Sesión |
+| CUS-23 | Confirmacion.java | `salir.html` | botón Cerrar sesión |
+| CUS-23 | ConfirmacionView.html | `login.html` | mensaje «La sesión se cerró correctamente» (`data-cus`) |
 
 ## Correspondencia con el modelo de IBM RSA
 

@@ -3,7 +3,7 @@
       th:replace="~{fragments/layout :: layout(~{::title}, ~{::#contenido})}">
 <head><title>Cambiar Contraseña · Farmacia HNAL</title></head>
 <body>
-<div id="contenido">
+<div id="contenido" data-componente="CambiarContraseña.java">
     <!--
       CUS-22 Cambiar Contraseña (especificación 3.5.22, prototipo, actividades 4.4.1.5)
       View "cambiarPasswView" (secuencia 4.5.22) — componentes Login.java / ModuloDatos.java / CambiarContraseña.java / Confirmacion.java / ConfirmacionView.html (4.6.22)
@@ -31,7 +31,7 @@
                 </div>
             </div>
             <div class="pie">
-                <button class="btn" type="submit">Guardar contraseña</button>
+                <button class="btn" type="submit" data-componente="Confirmacion.java">Guardar contraseña</button>
                 <a class="btn sec" th:href="@{/}">Cancelar</a>
             </div>
         </form>

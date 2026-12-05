@@ -15,7 +15,7 @@ import java.util.List;
  * PENDIENTE_PAGO -> (Caja registra pago) -> POR_ENTREGAR -> (entrega) -> ATENDIDA. ANULADA en cualquier momento previo.
  */
 @Entity
-@Table(name = "tblDispensacion")
+@Table(name = "tblDispensacion", indexes = {@Index(name = "ix_dispensacion_estado_fecha", columnList = "estado, fechaDispensacion")})
 @Getter @Setter @NoArgsConstructor
 public class Dispensacion {
 

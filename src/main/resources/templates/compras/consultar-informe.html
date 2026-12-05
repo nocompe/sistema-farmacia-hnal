@@ -8,10 +8,10 @@
   View "ConsulInformeCompraView" (secuencia 4.5.1) — componentes ConsultarInforme.java / Filtrar.java / Buscar.java / Validacion.view / InformeCompra.view (4.6.1)
   1: IngresarCriteriosBusqueda() → 1.1 AdministradorController.consultarInformeCompra(criterios)
 -->
-<div id="contenido">
+<div id="contenido" data-componente="ConsultarInforme.java">
     <div class="tarjeta prototipo">
         <header class="proto-cab"><h1>Consultar Informe de Compra</h1><p class="sub">Permite consultar informes de compra registrados y revisar su estado.</p></header>
-        <form th:action="@{/compras/informes}" method="get">
+        <form th:action="@{/compras/informes}" method="get" data-componente="Filtrar.java" data-cus="CUS-01 CUS-02">
             <div class="campos">
                 <div>
                     <label for="criterio">N.º de informe / Proveedor</label>
@@ -34,13 +34,13 @@
                 </div>
             </div>
             <div class="pie">
-                <button class="btn" type="submit">Buscar</button>
+                <button class="btn" type="submit" data-componente="Buscar.java">Buscar</button>
                 <a class="btn sec" th:href="@{/compras/informes}">Cancelar</a>
             </div>
         </form>
     </div>
 
-    <div class="tarjeta">
+    <div class="tarjeta" data-componente="InformeCompra.view">
         <div class="cabecera" style="margin-bottom:.6rem">
             <h2>Informes de compra</h2>
             <a class="btn" th:href="@{/compras/informes/nuevo}">Guardar Informe de Compra</a>
@@ -58,7 +58,7 @@
                     <td><span th:class="${@fmt.clase(i.estado)}" th:text="${@fmt.estado(i.estado)}">estado</span></td>
                     <td><a class="btn sec peq" th:href="@{/compras/informes/{id}(id=${i.id})}">Ver</a></td>
                 </tr>
-                <tr th:if="${informes == null or #lists.isEmpty(informes)}"><td colspan="7" class="vacio">No se encontraron informes con los criterios indicados.</td></tr>
+                <tr th:if="${informes == null or #lists.isEmpty(informes)}" data-componente="Validacion.view"><td colspan="7" class="vacio">No se encontraron informes con los criterios indicados.</td></tr>
                 </tbody>
             </table>
         </div>

@@ -8,10 +8,10 @@
   View "ConsultarCompPagoView" (secuencia 4.5.15) — componentes ConsultarComprobanteP.java / Filtros.java / Buscar.java / Validacion.view / ComprobanteP.view (4.6.15)
   1: ingresarReferenciaYBuscar → 1.1 AdministradorController.consultarComprobantePago()
 -->
-<div id="contenido">
+<div id="contenido" data-componente="ConsultarComprobanteP.java">
     <div class="tarjeta prototipo">
         <header class="proto-cab"><h1>Consultar Comprobante de Pago</h1><p class="sub">Permite consultar un comprobante y verificar el estado de un pago.</p></header>
-        <form th:action="@{/caja/comprobantes}" method="get">
+        <form th:action="@{/caja/comprobantes}" method="get" data-componente="Filtros.java">
             <div class="campos">
                 <div>
                     <label for="criterio">N.º comprobante / Paciente / Referencia</label>
@@ -40,13 +40,13 @@
                 </div>
             </div>
             <div class="pie">
-                <button class="btn" type="submit">Buscar</button>
+                <button class="btn" type="submit" data-componente="Buscar.java">Buscar</button>
                 <a class="btn sec" th:href="@{/caja/comprobantes}">Cancelar</a>
             </div>
         </form>
     </div>
 
-    <div class="tarjeta">
+    <div class="tarjeta" data-componente="ComprobanteP.view">
         <h2>Comprobantes de pago</h2>
         <div class="tabla-wrap">
             <table>
@@ -62,7 +62,7 @@
                     <td><span th:class="${@fmt.clase(p.estado)}" th:text="${@fmt.estado(p.estado)}"></span></td>
                     <td><a class="btn sec peq" th:href="@{/caja/comprobantes/{id}(id=${p.id})}">Ver</a></td>
                 </tr>
-                <tr th:if="${pagos == null or #lists.isEmpty(pagos)}"><td colspan="8" class="vacio">No existe el comprobante buscado.</td></tr>
+                <tr th:if="${pagos == null or #lists.isEmpty(pagos)}" data-componente="Validacion.view"><td colspan="8" class="vacio">No existe el comprobante buscado.</td></tr>
                 </tbody>
             </table>
         </div>

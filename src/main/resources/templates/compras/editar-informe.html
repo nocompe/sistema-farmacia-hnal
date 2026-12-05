@@ -8,7 +8,7 @@
   View "EditarInformeCompraView" (secuencia 4.5.2) — componentes Editar.java / Filtrar.java / Guardar.java / Validacion.view / InformeCompra.view (4.6.2)
   1: ingresarDatosEdicion() → 1.1 AdministradorController.editarInformeCompra(datos)
 -->
-<div id="contenido">
+<div id="contenido" data-componente="Editar.java">
     <div class="tarjeta prototipo">
         <header class="proto-cab"><h1>Editar Informe de Compra</h1><p class="sub">Permite modificar los datos autorizados de un informe de compra existente.</p></header>
         <form th:action="@{/compras/informes/{id}/editar(id=${informe.id})}" th:object="${form}" method="post">
@@ -22,7 +22,7 @@
                 <div>
                     <label for="proveedor">Proveedor</label>
                     <input id="proveedor" th:field="*{proveedor}" maxlength="120" required>
-                    <div class="campo-error" th:errors="*{proveedor}"></div>
+                    <div class="campo-error" data-componente="Validacion.view" th:errors="*{proveedor}"></div>
                 </div>
                 <div>
                     <label for="observaciones">Observaciones</label>
@@ -31,7 +31,7 @@
                 <div>
                     <label for="fechaCompra">Fecha de compra</label>
                     <input id="fechaCompra" type="date" th:field="*{fechaCompra}" required>
-                    <div class="campo-error" th:errors="*{fechaCompra}"></div>
+                    <div class="campo-error" data-componente="Validacion.view" th:errors="*{fechaCompra}"></div>
                     <label for="ordenReferencia" style="margin-top:.8rem">Orden / referencia</label>
                     <input id="ordenReferencia" th:field="*{ordenReferencia}" maxlength="40">
                 </div>
@@ -42,7 +42,7 @@
                 </div>
             </div>
             <div class="pie">
-                <button class="btn" type="submit">Guardar cambios</button>
+                <button class="btn" type="submit" data-componente="Guardar.java">Guardar cambios</button>
                 <a class="btn sec" th:href="@{/compras/informes/{id}(id=${informe.id})}">Cancelar</a>
             </div>
         </form>

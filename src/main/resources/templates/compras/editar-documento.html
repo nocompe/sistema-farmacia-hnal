@@ -8,7 +8,7 @@
   View "EditarDocView" (secuencia 4.5.6) — componentes Editar.java / Filtrar.java / Actualizar.java / Validacion.view / DocumentoActualizado (4.6.6)
   1: IngresarDatosEdicion → 1.1 AdministradorController.editarDocumento(datos)
 -->
-<div id="contenido">
+<div id="contenido" data-componente="Editar.java">
     <div class="tarjeta prototipo" style="max-width:1100px">
         <header class="proto-cab"><h1>Editar Documento</h1><p class="sub">Permite actualizar los datos de un documento de costo y presupuesto.</p></header>
         <div class="msg aviso" th:if="${doc.observacionRevision}">
@@ -23,7 +23,7 @@
                 <div>
                     <label for="areaSolicitante">Área solicitante</label>
                     <input id="areaSolicitante" th:field="*{areaSolicitante}" maxlength="60" required>
-                    <div class="campo-error" th:errors="*{areaSolicitante}"></div>
+                    <div class="campo-error" data-componente="Validacion.view" th:errors="*{areaSolicitante}"></div>
                 </div>
                 <div>
                     <label for="fecha">Fecha</label>
@@ -44,7 +44,7 @@
                 </div>
             </div>
             <div class="pie">
-                <button class="btn" type="submit">Actualizar</button>
+                <button class="btn" type="submit" data-componente="Actualizar.java">Actualizar</button>
                 <a class="btn sec" th:href="@{/compras/documentos/{id}(id=${doc.id})}">Cancelar</a>
             </div>
         </form>

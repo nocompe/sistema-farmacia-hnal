@@ -8,11 +8,11 @@
   View "GuardarDocumentoView" (secuencia 4.5.5) — componentes GuardarDocumento.java / CompletarDatos.java / Guardar.java / Validacion.view / DocumentoRegistrado.view (4.6.5)
   1: ingresarDatosDocumento() → 1.1 AdministradorController.guardarDocumento(datos)
 -->
-<div id="contenido">
+<div id="contenido" data-componente="GuardarDocumento.java">
     <div class="tarjeta prototipo" style="max-width:1100px">
         <header class="proto-cab"><h1>Guardar Documento</h1><p class="sub">Permite guardar un documento de costo y presupuesto en el sistema.</p></header>
         <form th:action="@{/compras/documentos/nuevo}" th:object="${form}" method="post">
-            <div class="campos">
+            <div class="campos" data-componente="CompletarDatos.java">
                 <div>
                     <label>Código del documento</label>
                     <input value="Se asigna al guardar (DCP-AAAA-NNNNN)" readonly>
@@ -20,12 +20,12 @@
                 <div>
                     <label for="areaSolicitante">Área solicitante</label>
                     <input id="areaSolicitante" th:field="*{areaSolicitante}" maxlength="60" required placeholder="Farmacia de Emergencia">
-                    <div class="campo-error" th:errors="*{areaSolicitante}"></div>
+                    <div class="campo-error" data-componente="Validacion.view" th:errors="*{areaSolicitante}"></div>
                 </div>
                 <div>
                     <label for="fecha">Fecha</label>
                     <input id="fecha" type="date" th:field="*{fecha}" required>
-                    <div class="campo-error" th:errors="*{fecha}"></div>
+                    <div class="campo-error" data-componente="Validacion.view" th:errors="*{fecha}"></div>
                 </div>
                 <div>
                     <label for="observaciones">Observaciones</label>
@@ -35,7 +35,7 @@
             <h3 style="margin-top:1.2rem">Partidas (concepto, costo unitario y cantidad)</h3>
             <th:block th:replace="~{compras/partidas :: tabla('Costo unitario')}"></th:block>
             <div class="pie">
-                <button class="btn" type="submit">Guardar</button>
+                <button class="btn" type="submit" data-componente="Guardar.java">Guardar</button>
                 <a class="btn sec" th:href="@{/compras/documentos}">Cancelar</a>
             </div>
         </form>

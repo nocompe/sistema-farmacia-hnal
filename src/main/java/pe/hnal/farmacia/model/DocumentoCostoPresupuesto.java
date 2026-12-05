@@ -16,7 +16,7 @@ import java.util.List;
  * Estados: Elaborado -> Enviado (en revisión) -> Aprobado | Rechazado (observado). Anulado = eliminación lógica (CUS-07).
  */
 @Entity
-@Table(name = "tblDocumentoCyP")
+@Table(name = "tblDocumentoCyP", indexes = {@Index(name = "ix_documento_estado_fecha", columnList = "estado, fecha")})
 @Getter @Setter @NoArgsConstructor
 public class DocumentoCostoPresupuesto {
 

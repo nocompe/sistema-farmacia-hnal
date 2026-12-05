@@ -8,10 +8,10 @@
   View "regUsuarioView" (secuencia 4.5.19) — componentes LoginView.html / RegistrarUsuario.java / ConfirmacionDatos.java / UsuarioCreadoView.html (4.6.19)
   1: ingresarDatosUsuario() → 1.1 UsuarioController.registrarUsuario(Usuario usu)
 -->
-<div id="contenido">
+<div id="contenido" data-componente="RegistrarUsuario.java">
     <div class="tarjeta prototipo" style="max-width:760px">
         <header class="proto-cab"><h1>Registrar Usuario</h1><p class="sub">Permite crear una cuenta y asignar el rol correspondiente.</p></header>
-        <form th:action="@{/admin/usuarios/nuevo}" th:object="${form}" method="post">
+        <form th:action="@{/admin/usuarios/nuevo}" th:object="${form}" method="post" data-componente="ConfirmacionDatos.java">
             <div class="campos">
                 <div>
                     <label for="nombres">Nombres</label>

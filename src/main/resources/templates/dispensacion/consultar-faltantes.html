@@ -5,13 +5,13 @@
 <body>
 <!--
   CUS-17 Consultar Estado de Medicamentos Faltantes (especificación 3.5.17, prototipo, actividades 4.3.1.9)
-  View "consulEstadoMedicamentoView" (secuencia 4.5.17) — componentes ConsultarEstadoMedicamentos.java / Filtros.java / ConsultarEstado.java / Validacion.view / InformacionMedicamento.view (4.6.17)
+  View "consulEstadoMedicView" (secuencia 4.5.17) — componentes ConsultarEstadoMedicamentos.java / Filtros.java / ConsultarEstado.java / Validacion.view / InformacionMedicamento.view (4.6.17)
   1: ingresarCriteriosMedicamento() → 1.1 AdministradorController.consultarEstadoMedicamento(criterios)
 -->
-<div id="contenido">
+<div id="contenido" data-componente="ConsultarEstadoMedicamentos.java">
     <div class="tarjeta prototipo">
         <header class="proto-cab"><h1>Consultar Estado de Medicamentos Faltantes</h1><p class="sub">Permite consultar la situación de medicamentos no disponibles.</p></header>
-        <form th:action="@{/dispensacion/faltantes}" method="get">
+        <form th:action="@{/dispensacion/faltantes}" method="get" data-componente="Filtros.java">
             <div class="campos">
                 <div>
                     <label for="medicamento">Medicamento</label>
@@ -29,13 +29,13 @@
                 </div>
             </div>
             <div class="pie">
-                <button class="btn" type="submit">Consultar estado</button>
+                <button class="btn" type="submit" data-componente="ConsultarEstado.java">Consultar estado</button>
                 <a class="btn sec" th:href="@{/dispensacion/faltantes}">Cancelar</a>
             </div>
         </form>
     </div>
 
-    <div class="tarjeta">
+    <div class="tarjeta" data-componente="InformacionMedicamento.view">
         <h2>Existencias y situación</h2>
         <p class="muted">Cantidad faltante: lo prescrito en recetas pendientes de entrega que el stock actual no cubre.</p>
         <div class="tabla-wrap">
@@ -52,7 +52,7 @@
                     <td th:text="${@fmt.fecha(p.fechaVencimiento)}"></td>
                     <td><span th:class="${@fmt.clase(p.estadoStock)}" th:text="${p.estadoStock}"></span></td>
                 </tr>
-                <tr th:if="${#lists.isEmpty(productos)}"><td colspan="8" class="vacio">No se identificó el producto o no presenta alertas.</td></tr>
+                <tr th:if="${#lists.isEmpty(productos)}" data-componente="Validacion.view"><td colspan="8" class="vacio">No se identificó el producto o no presenta alertas.</td></tr>
                 </tbody>
             </table>
         </div>

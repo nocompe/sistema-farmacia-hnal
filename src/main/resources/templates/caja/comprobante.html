@@ -4,7 +4,7 @@
 <head><title>Comprobante de Pago · Farmacia HNAL</title></head>
 <body>
 <!-- CUS-15 paso 4 (ComprobanteP.view, 4.6.15): fecha, importe, medio de pago y estado. Para el paciente es de solo lectura. -->
-<div id="contenido">
+<div id="contenido" data-componente="ComprobanteP.view" data-cus="CUS-15">
     <div class="cabecera no-print">
         <div class="migas" th:unless="${soloLectura}"><a th:href="@{/caja/comprobantes}">Consultar Comprobante de Pago</a> › Detalle</div>
         <div class="migas" th:if="${soloLectura}"><a th:href="@{/paciente/comprobantes}">Mis comprobantes</a> › Comprobante de pago</div>
@@ -13,7 +13,7 @@
 
     <div class="msg error" th:if="${p.estado.name() == 'ANULADO'}"><b>Comprobante anulado.</b> Motivo: <span th:text="${p.motivoAnulacion}"></span></div>
 
-    <div class="tarjeta comprobante">
+    <div class="tarjeta comprobante" data-componente="RegistroCompleto.view" data-cus="CUS-16">
         <div class="encab">
             <div>
                 <b>Hospital Nacional Arzobispo Loayza</b><br>

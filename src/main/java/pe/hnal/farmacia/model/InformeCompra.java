@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
  * Al aprobarse se registra la recepción de los productos y se actualiza el stock.
  */
 @Entity
-@Table(name = "tblInformeCompra")
+@Table(name = "tblInformeCompra", indexes = {@Index(name = "ix_informe_estado_fecha", columnList = "estado, fechaCompra")})
 @Getter @Setter @NoArgsConstructor
 public class InformeCompra {
 

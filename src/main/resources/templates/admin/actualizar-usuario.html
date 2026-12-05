@@ -13,7 +13,7 @@
         <header class="proto-cab"><h1>Actualizar Usuario</h1><p class="sub">Permite modificar datos y roles permitidos de una cuenta.</p></header>
         <form th:action="@{/admin/usuarios/{id}/editar(id=${form.id})}" th:object="${form}" method="post">
             <input type="hidden" th:field="*{dni}">
-            <div class="campos">
+            <div class="campos" data-componente="ActualizarDatos.java">
                 <div>
                     <label>Código de usuario</label>
                     <input th:value="${'USU-' + #numbers.formatInteger(form.id, 4) + ' · DNI ' + form.dni}" readonly>
@@ -52,7 +52,7 @@
                 </div>
             </div>
             <div class="pie">
-                <button class="btn" type="submit">Guardar cambios</button>
+                <button class="btn" type="submit" data-componente="ConfirmacionDatos.java">Guardar cambios</button>
                 <a class="btn sec" th:href="@{/admin/usuarios}">Cancelar</a>
             </div>
         </form>

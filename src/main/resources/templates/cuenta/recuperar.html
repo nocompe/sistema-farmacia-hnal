@@ -15,10 +15,10 @@
           View "recuperarPassView" (secuencia 4.5.21) — componentes LoginView.html / RecuperarContraseña.java / ConfirmacionIdentidad.java / InformacioninsuficienteView.html / RecuperadoexitosoView.html (4.6.21)
           1: ingresarYSolicitarRecuperacion() → 1.1 UsuarioController.SolicitarCodigo(correo) → 1.1.1 validarCorreoYProcesar()
         -->
-        <div class="caja">
+        <div class="caja" data-componente="RecuperarContraseña.java">
             <h2>Recuperar Contraseña</h2>
             <p class="muted">Ingrese su correo electrónico. Le enviaremos un código de verificación para restablecer su contraseña.</p>
-            <div class="msg error" th:if="${error}" th:text="${error}"></div>
+            <div class="msg error" th:if="${error}" th:text="${error}" data-componente="InformacioninsuficienteView.html"></div>
             <form th:action="@{/recuperar}" method="post">
                 <div class="fila">
                     <div>

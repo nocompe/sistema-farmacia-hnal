@@ -8,15 +8,15 @@
   View "RegistrarCompView" (secuencia 4.5.10) — componentes RegistrarComprobanteD.java / VerificarDatos.view / Registrar.java / Validacion.view / RegistroCompleto.view (4.6.10)
   1: seleccionarOpcionRegistrarComprobante() → 1.1 AdministradorController.registrarComprobante(datosEntrega)
 -->
-<div id="contenido">
+<div id="contenido" data-componente="RegistrarComprobanteD.java">
     <div class="tarjeta prototipo" style="max-width:1000px">
         <header class="proto-cab"><h1>Registrar Comprobante de Dispensación</h1><p class="sub">Permite registrar el comprobante generado para dejar constancia de la dispensación.</p></header>
-        <div class="msg aviso" th:if="${c.dispensacion.estado.name() == 'PENDIENTE_PAGO'}">
+        <div class="msg aviso" th:if="${c.dispensacion.estado.name() == 'PENDIENTE_PAGO'}" data-componente="Validacion.view">
             Entrega incompleta: el comprobante tiene un pago pendiente en Caja (RN-06). No puede registrarse todavía.
         </div>
         <form th:action="@{/dispensacion/comprobantes/{id}/registrar(id=${c.id})}" method="post"
               data-confirmar="¿Confirma que entregó los medicamentos al paciente? Se descontará el stock.">
-            <div class="campos">
+            <div class="campos" data-componente="VerificarDatos.view">
                 <div><label>N.º de comprobante</label><input th:value="${c.numeroComprobante}" readonly></div>
                 <div><label>Receta médica</label><input th:value="${c.dispensacion.receta.codigoReceta + ' · ' + @fmt.estado(c.dispensacion.receta.estado)}" readonly></div>
                 <div><label>Paciente</label><input th:value="${c.dispensacion.receta.paciente.nombreCompleto + ' · DNI ' + c.dispensacion.receta.paciente.dni}" readonly></div>
@@ -35,7 +35,7 @@
                 </tbody>
             </table>
             <div class="pie">
-                <button class="btn" type="submit" th:disabled="${c.dispensacion.estado.name() != 'POR_ENTREGAR'}">Registrar</button>
+                <button class="btn" type="submit" data-componente="Registrar.java" th:disabled="${c.dispensacion.estado.name() != 'POR_ENTREGAR'}">Registrar</button>
                 <a class="btn sec" th:href="@{/dispensacion/comprobantes/{id}(id=${c.id})}">Cancelar</a>
             </div>
         </form>

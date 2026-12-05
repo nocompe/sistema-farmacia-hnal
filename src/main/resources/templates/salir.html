@@ -3,7 +3,7 @@
       th:replace="~{fragments/layout :: layout(~{::title}, ~{::#contenido})}">
 <head><title>Cerrar Sesión · Farmacia HNAL</title></head>
 <body>
-<div id="contenido">
+<div id="contenido" data-componente="CerrarSesion.java">
     <!--
       CUS-23 Cerrar Sesión (especificación 3.5.23, prototipo, actividades 4.4.1.6)
       View "CerrarSesionView" (secuencia 4.5.23) — componentes ModuloDatos.java / CerrarSesion.java / Confirmacion.java / ConfirmacionView.html (4.6.23)
@@ -14,7 +14,7 @@
         <p style="text-align:center;font-size:1.05rem">¿Desea cerrar la sesión?</p>
         <p class="muted" style="text-align:center">Se finalizará su acceso a las funcionalidades del sistema y volverá a la pantalla de inicio de sesión.</p>
         <form th:action="@{/salir}" method="post" class="pie">
-            <button class="btn" type="submit">Cerrar sesión</button>
+            <button class="btn" type="submit" data-componente="Confirmacion.java">Cerrar sesión</button>
             <a class="btn sec" th:href="@{/}">Cancelar</a>
         </form>
     </div>

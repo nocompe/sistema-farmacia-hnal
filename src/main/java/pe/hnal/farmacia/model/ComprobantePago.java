@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 
 /** tblComprobantePago (EN-04). Estados: Generado, Pagado, Anulado. */
 @Entity
-@Table(name = "tblComprobantePago")
+@Table(name = "tblComprobantePago", indexes = {@Index(name = "ix_comp_pago_estado_fecha", columnList = "estado, fechaEmision")})
 @Getter @Setter @NoArgsConstructor
 public class ComprobantePago {
 

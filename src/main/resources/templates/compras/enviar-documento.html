@@ -8,7 +8,7 @@
   View "enviarDocCostosyPresView" (secuencia 4.5.8) — componentes ExportarDocumento.java / Destinatario.java / Enviar.java / Validacion.view / DocumentoEnviado.view (4.6.8)
   1: ingresarDatosEnvio() → 1.1 AdministradorController.enviarDocumento(datosEnvio)
 -->
-<div id="contenido">
+<div id="contenido" data-componente="ExportarDocumento.java">
     <div class="tarjeta prototipo">
         <header class="proto-cab"><h1>Enviar Documento de Costo y Presupuesto</h1><p class="sub">Permite remitir el documento de costo y presupuesto a su destinatario.</p></header>
         <form th:action="@{/compras/documentos/{id}/enviar(id=${doc.id})}" th:object="${envio}" method="post">
@@ -17,18 +17,18 @@
                     <label>Documento seleccionado</label>
                     <input th:value="${doc.codigo + ' · ' + @fmt.soles(doc.importeTotal) + ' · ' + @fmt.estado(doc.estado)}" readonly>
                 </div>
-                <div>
+                <div data-componente="Destinatario.java">
                     <label for="destinatario">Destinatario</label>
                     <input id="destinatario" th:field="*{destinatario}" list="destinatarios" maxlength="100" required>
                     <datalist id="destinatarios">
                         <option value="Jefe de Departamento de Farmacia"></option>
                     </datalist>
-                    <div class="campo-error" th:errors="*{destinatario}"></div>
+                    <div class="campo-error" data-componente="Validacion.view" th:errors="*{destinatario}"></div>
                 </div>
                 <div>
                     <label for="asunto">Asunto</label>
                     <input id="asunto" th:field="*{asunto}" maxlength="150" required>
-                    <div class="campo-error" th:errors="*{asunto}"></div>
+                    <div class="campo-error" data-componente="Validacion.view" th:errors="*{asunto}"></div>
                 </div>
                 <div>
                     <label for="observaciones">Mensaje</label>
@@ -36,7 +36,7 @@
                 </div>
             </div>
             <div class="pie">
-                <button class="btn" type="submit" th:disabled="${!doc.editable}">Enviar</button>
+                <button class="btn" type="submit" th:disabled="${!doc.editable}" data-componente="Enviar.java">Enviar</button>
                 <a class="btn sec" th:href="@{/compras/documentos/{id}(id=${doc.id})}">Cancelar</a>
             </div>
         </form>

@@ -5,7 +5,7 @@
 <body>
 <!-- Comprobante de dispensación (ComprobanteGenerado.view / RegistroCompleto.view). CUS-13 paso 4: datos de la dispensación y su estado.
      Para el farmacéutico extiende a CUS-10 Registrar y CUS-11 Actualizar; para el paciente es de solo lectura. -->
-<div id="contenido">
+<div id="contenido" data-componente="ComprobanteDispensacion.view" data-cus="CUS-13">
     <div class="cabecera no-print">
         <div class="migas" th:unless="${soloLectura}"><a th:href="@{/dispensacion/comprobantes}">Consultar Comprobante de Dispensación</a> › Detalle</div>
         <div class="migas" th:if="${soloLectura}"><a th:href="@{/paciente/comprobantes}">Mis comprobantes</a> › Comprobante de dispensación</div>
@@ -13,7 +13,7 @@
             <th:block th:unless="${soloLectura}">
                 <a th:if="${c.dispensacion.estado.name() == 'POR_ENTREGAR'}" class="btn"
                    th:href="@{/dispensacion/comprobantes/{id}/registrar(id=${c.id})}">Registrar Comprobante de Dispensación</a>
-                <a th:if="${c.dispensacion.modificable}" class="btn sec"
+                <a th:if="${c.dispensacion.modificable}" class="btn sec" data-componente="Editar.java" data-cus="CUS-11"
                    th:href="@{/dispensacion/comprobantes/{id}/actualizar(id=${c.id})}">Actualizar Comprobante</a>
             </th:block>
             <button class="btn sec" type="button" onclick="window.print()">Imprimir</button>
@@ -24,7 +24,7 @@
         Pendiente de pago: el paciente debe pagar <b th:text="${@fmt.soles(c.dispensacion.montoAPagar)}"></b> en Caja antes de la entrega (RN-06).
     </div>
 
-    <div class="tarjeta comprobante">
+    <div class="tarjeta comprobante" data-componente="ComprobanteGenerado.view" data-cus="CUS-09">
         <div class="encab">
             <div>
                 <b>Hospital Nacional Arzobispo Loayza</b><br>
@@ -33,7 +33,7 @@
             </div>
             <div class="nro">
                 <b th:text="${c.numeroComprobante}">CD</b>
-                <span th:class="${@fmt.clase(c.estado)}" th:text="${@fmt.estado(c.estado)}"></span><br>
+                <span th:class="${@fmt.clase(c.estado)}" th:text="${@fmt.estado(c.estado)}" data-componente="RegistroCompleto.view" data-cus="CUS-10"></span><br>
                 <small th:text="${@fmt.fecha(c.fechaEmision)}"></small>
             </div>
         </div>
@@ -64,7 +64,7 @@
             </tfoot>
         </table>
         <p th:if="${c.dispensacion.observaciones}" style="margin-top:1rem"><b>Observaciones:</b> <span th:text="${c.dispensacion.observaciones}"></span></p>
-        <p th:if="${c.motivoCorreccion}" class="muted">
+        <p th:if="${c.motivoCorreccion}" class="muted" data-componente="DatosActualizados.view" data-cus="CUS-11">
             <b>Última corrección:</b> <span th:text="${c.motivoCorreccion}"></span>
             <span th:if="${c.responsableCorreccion}" th:text="' — ' + ${c.responsableCorreccion.nombreCompleto} + ', ' + ${@fmt.fecha(c.fechaCorreccion)}"></span>
         </p>

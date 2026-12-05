@@ -8,7 +8,7 @@
   View "registrarCompPagoView" (secuencia 4.5.16) — componentes RegistrarComprobanteP.java / RegistrarPago.java / Validacion.view / RegistroCompleto.view (4.6.16)
   1: ingresarDatosPago() → 1.1 AdministradorController.registrarComprobantePago(datos)
 -->
-<div id="contenido">
+<div id="contenido" data-componente="RegistrarComprobanteP.java">
     <div class="tarjeta prototipo">
         <header class="proto-cab"><h1>Registrar Comprobante de Pago</h1><p class="sub">Permite registrar un pago y emitir el comprobante correspondiente.</p></header>
         <table style="margin-bottom:1rem">
@@ -22,7 +22,7 @@
             </tbody>
             <tfoot><tr><td colspan="2">Total a pagar</td><td class="num" th:text="${@fmt.soles(d.montoAPagar)}"></td></tr></tfoot>
         </table>
-        <form th:action="@{/caja/pagar/{id}(id=${d.id})}" method="post">
+        <form th:action="@{/caja/pagar/{id}(id=${d.id})}" method="post" data-componente="RegistrarPago.java">
             <div class="campos">
                 <div>
                     <label>N.º de atención</label>

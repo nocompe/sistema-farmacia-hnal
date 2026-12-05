@@ -10,10 +10,10 @@
   1: IngresarCriteriosConsulta() → 1.1 AdministradorController.consultarDocumento(criterios)
   Extendido por CUS-05 al CUS-08 (Guardar, Editar, Eliminar y Enviar Documento).
 -->
-<div id="contenido">
+<div id="contenido" data-componente="ConsultarDocumento.java">
     <div class="tarjeta prototipo">
         <header class="proto-cab"><h1>Consultar Documento de Costo y Presupuesto</h1><p class="sub">Permite consultar los documentos de costo y presupuesto de las adquisiciones.</p></header>
-        <form th:action="@{/compras/documentos}" method="get">
+        <form th:action="@{/compras/documentos}" method="get" data-componente="Filtrar.java" data-cus="CUS-04 CUS-06 CUS-07">
             <div class="campos">
                 <div>
                     <label for="criterio">N.º documento / Área solicitante</label>
@@ -36,13 +36,13 @@
                 </div>
             </div>
             <div class="pie">
-                <button class="btn" type="submit">Consultar</button>
+                <button class="btn" type="submit" data-componente="Consultar.java">Consultar</button>
                 <a class="btn sec" th:href="@{/compras/documentos}">Cancelar</a>
             </div>
         </form>
     </div>
 
-    <div class="tarjeta">
+    <div class="tarjeta" data-componente="DocumentoCyP">
         <div class="cabecera" style="margin-bottom:.6rem">
             <h2>Documentos de costo y presupuesto</h2>
             <a sec:authorize="hasRole('JEFE_COMPRAS')" class="btn" th:href="@{/compras/documentos/nuevo}">Guardar Documento</a>
@@ -60,7 +60,7 @@
                     <td><span th:class="${@fmt.clase(d.estado)}" th:text="${@fmt.estado(d.estado)}"></span></td>
                     <td><a class="btn sec peq" th:href="@{/compras/documentos/{id}(id=${d.id})}">Ver</a></td>
                 </tr>
-                <tr th:if="${documentos == null or #lists.isEmpty(documentos)}"><td colspan="7" class="vacio">No hay coincidencias para los criterios indicados.</td></tr>
+                <tr th:if="${documentos == null or #lists.isEmpty(documentos)}" data-componente="Validacion.view"><td colspan="7" class="vacio">No hay coincidencias para los criterios indicados.</td></tr>
                 </tbody>
             </table>
         </div>

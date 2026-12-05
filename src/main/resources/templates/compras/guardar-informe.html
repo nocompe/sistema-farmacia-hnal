@@ -8,28 +8,28 @@
   View "guardarInformeCompraView" (secuencia 4.5.3) — componentes GuardarInforme.java / CompletarDatos.java / Guardar.java / VerificarDatos.java / Validacion.view / InformeCompra.view (4.6.3)
   1: ingresarDatosInforme() → 1.1 AdministradorController.guardarInformeCompra(datos)
 -->
-<div id="contenido">
+<div id="contenido" data-componente="GuardarInforme.java">
     <div class="tarjeta prototipo">
         <header class="proto-cab"><h1>Guardar Informe de Compra</h1><p class="sub">Permite registrar y almacenar un informe de compra.</p></header>
-        <div class="msg aviso" th:if="${#lists.isEmpty(documentos)}">
+        <div class="msg aviso" th:if="${#lists.isEmpty(documentos)}" data-componente="Validacion.view">
             No hay documentos de costo y presupuesto aprobados pendientes de informe. Toda compra requiere un documento aprobado (RN-01).
         </div>
         <form th:action="@{/compras/informes/nuevo}" th:object="${form}" method="post">
-            <div class="campos">
+            <div class="campos" data-componente="CompletarDatos.java">
                 <div>
                     <label for="numeroInforme">N.º de informe</label>
                     <input id="numeroInforme" th:field="*{numeroInforme}" maxlength="15" required placeholder="IC-2026-002">
-                    <div class="campo-error" th:errors="*{numeroInforme}"></div>
+                    <div class="campo-error" data-componente="Validacion.view" th:errors="*{numeroInforme}"></div>
                 </div>
                 <div>
                     <label for="proveedor">Proveedor</label>
                     <input id="proveedor" th:field="*{proveedor}" maxlength="120" required>
-                    <div class="campo-error" th:errors="*{proveedor}"></div>
+                    <div class="campo-error" data-componente="Validacion.view" th:errors="*{proveedor}"></div>
                 </div>
                 <div>
                     <label for="fechaCompra">Fecha</label>
                     <input id="fechaCompra" type="date" th:field="*{fechaCompra}" required>
-                    <div class="campo-error" th:errors="*{fechaCompra}"></div>
+                    <div class="campo-error" data-componente="Validacion.view" th:errors="*{fechaCompra}"></div>
                 </div>
                 <div>
                     <label for="documentoId">Detalle de compra (documento de costo y presupuesto aprobado)</label>
@@ -38,7 +38,7 @@
                         <option th:each="d : ${documentos}" th:value="${d.id}"
                                 th:text="${d.codigo + ' · ' + d.areaSolicitante + ' · ' + @fmt.soles(d.importeTotal)}"></option>
                     </select>
-                    <div class="campo-error" th:errors="*{documentoId}"></div>
+                    <div class="campo-error" data-componente="Validacion.view" th:errors="*{documentoId}"></div>
                 </div>
                 <div>
                     <label for="ordenReferencia">Orden / referencia</label>
@@ -50,7 +50,7 @@
                 </div>
             </div>
             <div class="pie">
-                <button class="btn" type="submit">Guardar informe</button>
+                <button class="btn" type="submit" data-componente="Guardar.java VerificarDatos.java">Guardar informe</button>
                 <a class="btn sec" th:href="@{/compras/informes}">Cancelar</a>
             </div>
         </form>
