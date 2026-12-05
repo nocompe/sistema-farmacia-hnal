@@ -63,6 +63,19 @@ mvnw.cmd spring-boot:run -Dspring-boot.run.profiles=postgres
 | `MAIL_HOST`, `MAIL_PORT`, `MAIL_USER`, `MAIL_PASSWORD` | Vacío. Sin SMTP, el código de recuperación (CUS-21) se muestra en pantalla (modo demostración). |
 | `DEMO_DATA` | `true`. Carga los datos de demostración si la base está vacía. |
 
+### Con XAMPP (MySQL / MariaDB)
+
+Para probarlo en local con el MySQL de XAMPP. La base oficial del proyecto sigue siendo PostgreSQL.
+
+1. En el panel de XAMPP, pulse **Start** en *MySQL*.
+2. Ejecute:
+
+```bash
+mvnw.cmd spring-boot:run -Dspring-boot.run.profiles=mysql
+```
+
+La base `farmacia_hnal` se crea sola, con sus 15 tablas y los datos de demostración. Se puede ver en phpMyAdmin: <http://localhost/phpmyadmin> (requiere que *Apache* también esté en Start). Usa `root` sin contraseña, como viene XAMPP; si le puso contraseña, defina `DB_PASSWORD`.
+
 ### Pruebas
 
 ```bash
